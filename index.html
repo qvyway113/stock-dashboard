@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球財經 × 台股三個月動能儀表板 (Pro 終端機版)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #020617; /* slate-950 */
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 8%, rgba(239, 68, 68, 0.06), transparent 35%);
+      min-height: 100vh;
+    }
+
+    /* 細緻深色捲軸 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* 三色燈號呼吸發光特效 */
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 0 18px 4px rgba(239, 68, 68, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 32px 10px rgba(239, 68, 68, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.7); transform: scale(1.04); }
+    }
+    @keyframes pulse-blue {
+      0%, 100% { box-shadow: 0 0 18px 4px rgba(59, 130, 246, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 32px 10px rgba(59, 130, 246, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.7); transform: scale(1.04); }
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 18px 4px rgba(34, 197, 94, 0.75), inset 0 0 10px rgba(255, 255, 255, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 32px 10px rgba(34, 197, 94, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.7); transform: scale(1.04); }
+    }
+
+    .lamp-active-red {
+      background: radial-gradient(circle at 35% 35%, #fca5a5, #ef4444 55%, #991b1b 100%);
+      animation: pulse-red 2.2s infinite ease-in-out;
+    }
+    .lamp-active-blue {
+      background: radial-gradient(circle at 35% 35%, #93c5fd, #3b82f6 55%, #1d4ed8 100%);
+      animation: pulse-blue 2.2s infinite ease-in-out;
+    }
+    .lamp-active-green {
+      background: radial-gradient(circle at 35% 35%, #86efac, #22c55e 55%, #15803d 100%);
+      animation: pulse-green 2.2s infinite ease-in-out;
+    }
+    .lamp-inactive {
+      background: radial-gradient(circle at 35% 35%, #334155, #1e293b 65%, #0f172a 100%);
+      opacity: 0.32;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    /* 滑桿樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(34,197,94,0.45) 0%, rgba(59,130,246,0.45) 50%, rgba(239,68,68,0.45) 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      background: #f8fafc;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* 日期選擇器深色配色修正 */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+
+    /* 資料更新閃爍提示特效 */
+    @keyframes flash-highlight {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); border-color: rgba(56, 189, 248, 0.85); }
+      100% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); border-color: rgb(30, 41, 59); }
+    }
+    .flash-updated {
+      animation: flash-highlight 0.9s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-500/40 flex items-center justify-center shadow-lg shadow-sky-500/10 shrink-0">
+          <i class="fa-solid fa-chart-line text-sky-400 text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
+            全球財經 × 台股三個月動能儀表板
+            <span id="dataSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30">
+              <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+              內建基準資料 (2026/12/08)
+            </span>
+          </h1>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 mt-0.5">
+            <span><i class="fa-solid fa-globe text-sky-400 mr-1"></i>美國總經權重 60% × 全球產業新聞 × 台股籌碼戰情</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側功能按鈕列 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnRefreshAll" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition-all active:scale-95">
+          <i id="iconRefreshAll" class="fa-solid fa-arrows-rotate"></i>
+          重新同步資料
+        </button>
+        <button id="btnOpenApiKey" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition-all active:scale-95">
+          <span id="apiKeyStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <i class="fa-solid fa-key text-amber-400"></i>
+          API Key 設定
+        </button>
+        <button id="btnOpenAiReport" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white shadow-lg shadow-sky-900/40 transition-all active:scale-95">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          AI 綜合盤勢解讀
+        </button>
+        <button id="btnOpenAddNews" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-all active:scale-95">
+          <i class="fa-solid fa-plus text-sky-400"></i>
+          新增新聞 / AI 判讀
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主要內容區 ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 燈號定義說明條 -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-900/70 border border-slate-800 rounded-2xl p-3 text-xs">
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20">
+        <span class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)] shrink-0"></span>
+        <div><span class="font-bold text-red-400">紅燈（65～100分）</span><span class="text-slate-300 ml-1">三個月內台股上漲動能強</span></div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
+        <span class="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.9)] shrink-0"></span>
+        <div><span class="font-bold text-blue-400">藍燈（36～64分）</span><span class="text-slate-300 ml-1">溫溫的和持平（區間震盪）</span></div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-green-500/10 border border-green-500/20">
+        <span class="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.9)] shrink-0"></span>
+        <div><span class="font-bold text-green-400">綠燈（0～35分）</span><span class="text-slate-300 ml-1">可能下跌機率比較高</span></div>
+      </div>
+    </div>
+
+    <!-- ==================== 1. 核心燈號主視覺與五大維度雷達圖 ==================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 左側：三色燈號座 -->
+      <div id="heroSignalCard" class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl transition-colors duration-500">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+          <!-- 燈號座 -->
+          <div class="flex sm:flex-col items-center justify-center gap-4 bg-slate-950 border border-slate-800 rounded-3xl px-5 py-4 sm:py-5 shadow-inner shrink-0">
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampRed" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full lamp-inactive transition-all duration-500"></div>
+              <span class="text-[10px] font-semibold text-slate-400">紅燈</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampBlue" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full lamp-active-blue transition-all duration-500"></div>
+              <span class="text-[10px] font-semibold text-slate-400">藍燈</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="lampGreen" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full lamp-inactive transition-all duration-500"></div>
+              <span class="text-[10px] font-semibold text-slate-400">綠燈</span>
+            </div>
+          </div>
+
+          <!-- 資訊內容 -->
+          <div class="flex-1 w-full space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">未來三個月台股預估燈號</div>
+                <div class="flex items-center gap-2.5 mt-1">
+                  <h2 id="signalTitle" class="text-2xl sm:text-3xl font-black tracking-tight text-blue-400">藍燈・溫和持平</h2>
+                  <span id="signalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">區間震盪</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-slate-400">綜合動能分數</div>
+                <div class="flex items-baseline justify-end gap-1">
+                  <span id="totalScoreDisplay" class="text-4xl sm:text-5xl font-black font-mono text-white">52</span>
+                  <span class="text-sm text-slate-400 font-mono">/ 100</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 走勢機率條 -->
+            <div class="space-y-2 pt-1">
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-red-400">上漲動能 <strong id="probUpText" class="font-mono">32%</strong></span>
+                <span class="text-blue-400">持平震盪 <strong id="probFlatText" class="font-mono">46%</strong></span>
+                <span class="text-green-400">下跌機率 <strong id="probDownText" class="font-mono">22%</strong></span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-slate-950 overflow-hidden flex border border-slate-800">
+                <div id="probUpBar" class="h-full bg-gradient-to-r from-red-600 to-red-400 transition-all duration-500" style="width: 32%"></div>
+                <div id="probFlatBar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-500" style="width: 46%"></div>
+                <div id="probDownBar" class="h-full bg-gradient-to-r from-green-600 to-emerald-400 transition-all duration-500" style="width: 22%"></div>
+              </div>
+            </div>
+
+            <!-- 多空摘要 -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-1">
+              <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-scale-balanced text-sky-400"></i>
+                核心多空拉鋸摘要
+              </div>
+              <p id="tugOfWarSummary" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+              <span>已納入新聞：<strong id="activeNewsCount" class="text-slate-200 font-mono">10</strong> / <span id="totalNewsCount" class="font-mono">10</span> 則</span>
+              <span>新聞加權：<strong id="newsScoreContrib" class="text-sky-400 font-mono">+0.0</strong>｜美國模擬：<strong id="usSimContrib" class="text-amber-400 font-mono">-2.0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：五大維度雷達圖 -->
+      <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-crosshairs text-sky-400"></i>
+            五大總經與產業維度得分
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">權重配置：美國核心 60%・台灣 20%・國際與資金 20%</p>
+        </div>
+        <div class="relative h-56 w-full flex items-center justify-center my-1">
+          <canvas id="dimensionRadarChart"></canvas>
+        </div>
+        <div id="dimensionMiniCards" class="grid grid-cols-5 gap-1.5 text-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 台美核心總經與台股籌碼戰情看板 (8大指標卡片) ==================== -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-gauge-high text-sky-400"></i>
+            台美總經與台股籌碼戰情看板
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">即時追蹤美國就業通膨、美台製造業景氣、台股融資槓桿水位與外資連五日動向</p>
+        </div>
+        <span class="text-[11px] font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg">
+          <i class="fa-regular fa-clock mr-1 text-sky-400"></i>基準時點：2026/12/08 盤後
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- 卡片 1: 美國非農就業 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🇺🇸 美國非農就業 (NFP 11月)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">偏弱降溫</span>
+          </div>
+          <div id="kpiNfpVal" class="text-2xl sm:text-3xl font-black font-mono text-green-400 tracking-tight">-6,000 <span class="text-sm font-sans font-semibold text-slate-400">人</span></div>
+          <div id="kpiNfpSub" class="text-[11px] text-slate-400 flex justify-between border-t border-slate-800/80 pt-2">
+            <span>前值 +14.4萬 / 預期 +9萬</span>
+            <span class="font-mono text-slate-500">12/04公布</span>
+          </div>
+        </div>
+
+        <!-- 卡片 2: 美國失業率 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🇺🇸 美國失業率 (11月)</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">低檔緊俏</span>
+          </div>
+          <div id="kpiUnempVal" class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">4.0%</div>
+          <div id="kpiUnempSub" class="text-[11px] text-slate-400 flex justify-between border-t border-slate-800/80 pt-2">
+            <span>前值 4.1%（月減 0.1%）</span>
+            <span class="font-mono text-slate-500">就業具韌性</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3: 美國 CPI 年增率 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🇺🇸 美國 CPI 年增率</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/15 text-green-400 border border-green-500/30">通膨具黏性</span>
+          </div>
+          <div id="kpiCpiVal" class="text-2xl sm:text-3xl font-black font-mono text-green-400 tracking-tight">3.74%</div>
+          <div id="kpiCpiSub" class="text-[11px] text-slate-400 flex justify-between border-t border-slate-800/80 pt-2">
+            <span>前值 3.40%（升溫）</span>
+            <span class="font-mono text-amber-400/90">12/10公布11月</span>
+          </div>
+        </div>
+
+        <!-- 卡片 4: 製造業 PMI 指數 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🏭 製造業 PMI 指數</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-400 border border-red-500/30">雙雙擴張 (&gt;50)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/80">
+              <div class="text-[10px] text-slate-400">🇺🇸 美國 ISM</div>
+              <div id="kpiUsPmi" class="text-xl font-black font-mono text-red-400">55.4</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800/80">
+              <div class="text-[10px] text-slate-400">🇹🇼 台灣 PMI</div>
+              <div id="kpiTwPmi" class="text-xl font-black font-mono text-red-400">58.6</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-400 flex justify-between border-t border-slate-800/80 pt-1.5">
+            <span>美前值 55.5</span>
+            <span class="text-red-300">景氣榮枯線 50 之上</span>
+          </div>
+        </div>
+
+        <!-- 卡片 5: 台股大盤融資餘額 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🇹🇼 台股大盤融資餘額</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">高檔微降</span>
+          </div>
+          <div id="kpiMarginBal" class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">4,369.81 <span class="text-sm font-sans font-semibold text-slate-400">億</span></div>
+          <div id="kpiMarginBalSub" class="text-[11px] flex justify-between border-t border-slate-800/80 pt-2">
+            <span class="text-slate-400">日增減</span>
+            <span class="font-mono font-bold text-green-400">-9.11 億（微幅減碼）</span>
+          </div>
+        </div>
+
+        <!-- 卡片 6: 台股大盤融資維持率 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🛡️ 大盤融資維持率</span>
+            <span id="kpiMarginRatioBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30">安全水位 (&gt;165%)</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div id="kpiMarginRatio" class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">169.67%</div>
+            <span class="text-[11px] font-mono text-slate-400">前日 175.55%</span>
+          </div>
+          <!-- 維持率安全色條 -->
+          <div class="space-y-1 pt-1 border-t border-slate-800/80">
+            <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden flex">
+              <div class="w-[35%] bg-green-500/80" title="<140% 追繳風險"></div>
+              <div class="w-[30%] bg-amber-500/80" title="150-165% 警戒區"></div>
+              <div class="w-[35%] bg-red-500/80" title=">165% 安全水位"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+              <span>130%追繳</span>
+              <span>160%警戒</span>
+              <span class="text-red-300">169.7%安全</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 7: 台指期夜盤 (支援即時更新) -->
+        <div id="cardTxNight" class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="text-xs font-semibold text-slate-400">🌙 台指期夜盤</span>
+            <div class="flex items-center gap-1.5">
+              <span id="kpiTxSourceBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">本機基準</span>
+              <button id="btnRefreshTxNight" type="button" title="即時抓取最新夜盤指數" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-sky-500/15 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 transition-all active:scale-95">
+                <i id="iconRefreshTxNight" class="fa-solid fa-rotate"></i>
+                即時更新
+              </button>
+            </div>
+          </div>
+          <div class="flex items-baseline flex-wrap gap-2">
+            <span id="kpiTxNight" class="text-2xl sm:text-3xl font-black font-mono text-green-400 tracking-tight">38,534</span>
+            <span id="kpiTxNightChg" class="text-xs sm:text-sm font-mono font-bold text-green-400">▼ 377 (-0.97%)</span>
+          </div>
+          <div id="kpiTxHighLow" class="text-[10px] font-mono text-slate-400 flex items-center justify-between bg-slate-950/60 px-2 py-1 rounded-lg border border-slate-800/70">
+            <span>高 <strong class="text-slate-200">38,920</strong> / 低 <strong class="text-slate-200">38,480</strong></span>
+            <span>量 <strong class="text-slate-200">48,920</strong></span>
+          </div>
+          <div class="text-[10px] text-slate-500 flex justify-between items-center border-t border-slate-800/80 pt-1.5">
+            <span>更新時間</span>
+            <span id="kpiTxUpdatedAt" class="font-mono text-slate-400">2026-12-08 23:55:00</span>
+          </div>
+        </div>
+
+        <!-- 卡片 8: 連續五天外資法人買賣超 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-2 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">🏦 連五日外資買賣超</span>
+            <span id="kpi5dTotalBadge" class="text-[11px] font-mono font-bold text-green-400">合計 -497.51億</span>
+          </div>
+          <div class="h-20 w-full">
+            <canvas id="mini5DayChart"></canvas>
+          </div>
+          <div id="kpi5dList" class="grid grid-cols-5 gap-1 text-center text-[9px] font-mono border-t border-slate-800/80 pt-1.5">
+            <!-- 由 JS 填入五日明細 -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. 2026/1/1 以來外資累計買賣超與自訂區間分析模組 ==================== -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-money-bill-trend-up text-sky-400"></i>
+            2026 年外資法人累計買賣超與自訂區間分析
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">自由選擇日期區間或點擊快捷按鈕，即時計算外資累計買賣超金額（紅柱買超／綠柱賣超）與籌碼曲線</p>
+        </div>
+
+        <!-- 日期區間選擇器 -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <label for="dateStart" class="text-[11px] text-slate-400">起</label>
+            <input id="dateStart" type="date" value="2026-01-01" min="2026-01-01" max="2026-12-08" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <span class="text-slate-600 text-xs">～</span>
+          <div class="flex items-center gap-1.5">
+            <label for="dateEnd" class="text-[11px] text-slate-400">迄</label>
+            <input id="dateEnd" type="date" value="2026-12-08" min="2026-01-01" max="2026-12-08" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 一鍵快捷區間按鈕 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setForeignRange('ytd')" data-range="ytd" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white shadow transition-all">2026/1/1 至今 (YTD)</button>
+        <button onclick="setForeignRange('5d')" data-range="5d" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">近 5 日</button>
+        <button onclick="setForeignRange('1m')" data-range="1m" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">近 1 個月</button>
+        <button onclick="setForeignRange('3m')" data-range="3m" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">近 3 個月</button>
+        <button onclick="setForeignRange('h1')" data-range="h1" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">2026 上半年</button>
+        <button onclick="setForeignRange('h2')" data-range="h2" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">2026 下半年</button>
+      </div>
+
+      <!-- 區間統計大看板 + 4 項細部指標 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="foreignTotalBanner" class="lg:col-span-5 bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex flex-col justify-center">
+          <div class="text-xs font-semibold text-slate-300 flex items-center justify-between">
+            <span id="foreignRangeLabel">區間累計（2026-01-01 ～ 2026-12-08）</span>
+            <span id="foreignDirectionTag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-500/20 text-green-400">🟢 區間累計賣超</span>
+          </div>
+          <div id="foreignTotalAmount" class="text-3xl sm:text-4xl font-black font-mono text-green-400 mt-1.5 tracking-tight">
+            -34,976.86 <span class="text-base font-sans font-bold">億</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+            <span class="text-[11px] text-slate-400">區間交易日數</span>
+            <span id="statTradeDays" class="text-xl font-black font-mono text-white mt-1">225 <span class="text-xs font-sans text-slate-400">日</span></span>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+            <span class="text-[11px] text-slate-400">買超 / 賣超天數</span>
+            <div class="text-sm font-bold font-mono mt-1">
+              <span id="statBuyDays" class="text-red-400">88</span> <span class="text-slate-600">/</span> <span id="statSellDays" class="text-green-400">137</span>
+            </div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+            <span class="text-[11px] text-slate-400">單日最大買超</span>
+            <span id="statMaxBuy" class="text-lg font-black font-mono text-red-400 mt-1">+0.00億</span>
+            <span id="statMaxBuyDate" class="text-[10px] font-mono text-slate-500">--</span>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+            <span class="text-[11px] text-slate-400">單日最大賣超</span>
+            <span id="statMaxSell" class="text-lg font-black font-mono text-green-400 mt-1">-0.00億</span>
+            <span id="statMaxSellDate" class="text-[10px] font-mono text-slate-500">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙軸互動圖表 -->
+      <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-3 sm:p-4">
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="foreignFlowChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 美國經濟情境模擬器 ==================== -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span>🇺🇸</span> 美國經濟情境模擬器
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">即時連動燈號</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">微調美國利率、通膨、AI 資本支出與美元動向，即時觀察台股三個月動能燈號變化</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="applyScenario('baseline')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border border-blue-500/30 transition-all">目前基準 (2026/12)</button>
+          <button onclick="applyScenario('bull')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 transition-all">情境A：Fed 轉鴿＋AI 續強 (紅燈)</button>
+          <button onclick="applyScenario('bear')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-green-500/15 hover:bg-green-500/25 text-green-300 border border-green-500/30 transition-all">情境B：美日齊升息＋通膨失控 (綠燈)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5">
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="sliderFed" class="text-sm font-semibold text-slate-200"><i class="fa-solid fa-landmark text-sky-400 mr-1.5"></i>1. Fed 利率政策立場</label>
+            <span id="valFed" class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300">-5</span>
+          </div>
+          <input id="sliderFed" type="range" min="-10" max="10" step="1" value="-5" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span class="text-green-400/90">超鷹連續升息 (-10)</span>
+            <span>鷹派升息1碼 (0)</span>
+            <span class="text-red-400/90">轉鴿停止升息 (+10)</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="sliderInflation" class="text-sm font-semibold text-slate-200"><i class="fa-solid fa-fire text-orange-400 mr-1.5"></i>2. 美國通膨與就業韌性</label>
+            <span id="valInflation" class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300">-2</span>
+          </div>
+          <input id="sliderInflation" type="range" min="-10" max="10" step="1" value="-2" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span class="text-green-400/90">停滯性通膨 (-10)</span>
+            <span>溫和降溫 (0)</span>
+            <span class="text-red-400/90">完美軟著陸 (+10)</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="sliderAI" class="text-sm font-semibold text-slate-200"><i class="fa-solid fa-microchip text-purple-400 mr-1.5"></i>3. 美股科技股與 AI 資本支出動能</label>
+            <span id="valAI" class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-red-400">+7</span>
+          </div>
+          <input id="sliderAI" type="range" min="-10" max="10" step="1" value="7" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span class="text-green-400/90">估值修正 (-10)</span>
+            <span>穩健擴張 (0)</span>
+            <span class="text-red-400/90">全面爆發 (+10)</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="sliderUSD" class="text-sm font-semibold text-slate-200"><i class="fa-solid fa-dollar-sign text-emerald-400 mr-1.5"></i>4. 美元強弱與外資動向</label>
+            <span id="valUSD" class="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300">-4</span>
+          </div>
+          <input id="sliderUSD" type="range" min="-10" max="10" step="1" value="-4" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span class="text-green-400/90">強勢美元/外資撤離 (-10)</span>
+            <span>區間震盪 (0)</span>
+            <span class="text-red-400/90">美元轉弱/外資回補 (+10)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 世界各國新聞情報收集中心 ==================== -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-newspaper text-sky-400"></i>
+            世界各國新聞情報收集中心
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">可依國家與多空方向篩選，點擊開關即可即時納入或排除動能計算</p>
+        </div>
+        <div id="sentimentFilters" class="inline-flex flex-wrap items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button data-sentiment="all" class="sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white transition-all">全部方向</button>
+          <button data-sentiment="red" class="sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-red-300 transition-all">🔴 偏多推升</button>
+          <button data-sentiment="blue" class="sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-blue-300 transition-all">🔵 中性觀望</button>
+          <button data-sentiment="green" class="sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-green-300 transition-all">🟢 偏空風險</button>
+        </div>
+      </div>
+
+      <div id="countryFilters" class="flex flex-wrap items-center gap-2">
+        <button data-country="all" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white shadow transition-all">全部國家</button>
+        <button data-country="US" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇺🇸 美國</button>
+        <button data-country="JP" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇯🇵 日本</button>
+        <button data-country="EU" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇪🇺 歐洲</button>
+        <button data-country="KR" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇰🇷 南韓</button>
+        <button data-country="CN" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇨🇳 中國</button>
+        <button data-country="TW" class="country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">🇹🇼 台灣</button>
+      </div>
+
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8">
+    <p>免責聲明：本儀表板為總體經濟、籌碼與新聞情緒量化模擬工具，燈號預估僅供研究參考，不構成任何投資建議。支援更名為 index.html 直接部署至 GitHub Pages。</p>
+  </footer>
+
+  <!-- ==================== Modal 1: 安全的 Gemini API Key 設定視窗 ==================== -->
+  <div id="apiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-key text-amber-400"></i>
+          Gemini API Key 安全設定
+        </h3>
+        <button onclick="closeModal('apiKeyModal')" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs text-sky-200 leading-relaxed flex gap-2.5">
+          <i class="fa-solid fa-shield-halved text-sky-400 text-base mt-0.5 shrink-0"></i>
+          <span><strong>GitHub Pages 安全架構：</strong>金鑰僅儲存於您目前瀏覽器的 <code class="font-mono bg-slate-950 px-1 rounded">localStorage</code> 中，絕不會寫入網頁原始碼或上傳至 GitHub。</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">個人 Gemini API Key</label>
+          <div class="relative">
+            <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-3 pr-10 py-2.5 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+              <i id="eyeIcon" class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">選擇 AI 模型</label>
+          <select id="selectGeminiModel" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sky-500">
+            <option value="gemini-2.5-flash">gemini-2.5-flash（預設・快速且免費額度高）</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro（深度總經推論）</option>
+          </select>
+        </div>
+
+        <div id="apiTestResult" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
+      </div>
+      <div class="px-5 py-4 bg-slate-950/60 border-t border-slate-800 flex flex-wrap justify-between gap-2">
+        <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-500/10 border border-red-500/30 transition-all">
+          <i class="fa-solid fa-trash-can mr-1"></i>清除金鑰
+        </button>
+        <div class="flex gap-2">
+          <button id="btnTestApi" onclick="testApiConnection()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+            <i class="fa-solid fa-plug-circle-check mr-1 text-sky-400"></i>測試連線
+          </button>
+          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-lg transition-all">
+            儲存金鑰
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2: 新增自訂新聞 / AI 判讀 ==================== -->
+  <div id="addNewsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-robot text-sky-400"></i>
+          新增國際新聞・AI 智慧判讀
+        </h3>
+        <button onclick="closeModal('addNewsModal')" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">新聞來源國家 / 地區</label>
+          <select id="inputNewsCountry" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500">
+            <option value="US">🇺🇸 美國（核心權重）</option>
+            <option value="TW">🇹🇼 台灣</option>
+            <option value="JP">🇯🇵 日本</option>
+            <option value="EU">🇪🇺 歐洲</option>
+            <option value="KR">🇰🇷 南韓</option>
+            <option value="CN">🇨🇳 中國</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">新聞標題</label>
+          <input id="inputNewsTitle" type="text" placeholder="例如：輝達宣布新一代 AI 晶片提前量產，台積電 CoWoS 產能全滿" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">新聞摘要或內文（選填）</label>
+          <textarea id="inputNewsContent" rows="4" placeholder="貼上新聞重點內容..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+        <div id="addNewsStatus" class="hidden text-xs px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 flex items-center gap-2">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span>正在透過 Gemini AI 分析對台灣產業與股市三個月內的影響...</span>
+        </div>
+      </div>
+      <div class="px-5 py-4 bg-slate-950/60 border-t border-slate-800 flex justify-end gap-2.5">
+        <button onclick="closeModal('addNewsModal')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition-all">取消</button>
+        <button id="btnSubmitNews" onclick="analyzeAndAddNews()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-lg transition-all">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          AI 分析並加入儀表板
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3: AI 綜合盤勢解讀報告 ==================== -->
+  <div id="aiReportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+          AI 未來三個月台股綜合盤勢與風險提示報告
+        </h3>
+        <button onclick="closeModal('aiReportModal')" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="aiReportBody" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-200 leading-relaxed"></div>
+      <div class="px-5 py-3.5 bg-slate-950/60 border-t border-slate-800 flex justify-between items-center shrink-0">
+        <span id="aiReportSourceBadge" class="text-[11px] text-slate-400">由 Gemini AI 即時生成</span>
+        <button onclick="closeModal('aiReportModal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition-all">關閉報告</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知容器 -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 全域常數、狀態與國家權重設定
+    // =========================================================================
+    const LS_API_KEY = 'tw_stock_dash_gemini_api_key';
+    const LS_MODEL_KEY = 'tw_stock_dash_gemini_model';
+
+    const COUNTRY_META = {
+      US: { name: '美國', flag: '🇺🇸', weight: 1.5 },
+      TW: { name: '台灣', flag: '🇹🇼', weight: 1.2 },
+      JP: { name: '日本', flag: '🇯🇵', weight: 1.0 },
+      EU: { name: '歐洲', flag: '🇪🇺', weight: 0.9 },
+      KR: { name: '南韓', flag: '🇰🇷', weight: 1.0 },
+      CN: { name: '中國', flag: '🇨🇳', weight: 0.9 }
+    };
+
+    const simState = {
+      fed: -5,
+      inflation: -2,
+      ai: 7,
+      usd: -4
+    };
+
+    let filterCountry = 'all';
+    let filterSentiment = 'all';
+    let radarChart = null;
+    let mini5DayChart = null;
+    let foreignFlowChart = null;
+
+    // =========================================================================
+    // 2. 內建基準資料 (2026/12/08 新聞情報與 2026 全年外資買賣超序列)
+    // =========================================================================
+    let newsList = [
+      {
+        id: 'n_1', country: 'US', date: '2026/12/08',
+        title: '美國 11 月非農意外轉負 6,000 人，失業率維持 4.0% 低檔',
+        summary: '就業動能出現降溫訊號但勞動市場仍具韌性，市場觀望聯準會年底利率點陣圖是否釋出放緩緊縮訊號。',
+        impact: -2, direction: 'blue', dimension: 'usRate',
+        sectors: ['美債殖利率', '金融股', '權值股'], enabled: true
+      },
+      {
+        id: 'n_2', country: 'US', date: '2026/12/07',
+        title: '美國 CPI 年增率攀升至 3.74%，通膨黏性壓抑高估值科技股',
+        summary: '服務業與住房通膨居高不下，強化市場對聯準會維持高利率更長時間（Higher for Longer）的預期。',
+        impact: -6, direction: 'green', dimension: 'usRate',
+        sectors: ['高估值科技', '成長股', '資金成本'], enabled: true
+      },
+      {
+        id: 'n_3', country: 'US', date: '2026/12/06',
+        title: '北美四大雲端巨頭上修 2027 年 AI 資本支出，水冷與先進封裝訂單滿載',
+        summary: '微軟、Meta、Google 與亞馬遜同步擴大次世代 AI 伺服器採購，直接挹注台灣 ODM 與晶圓代工供應鏈。',
+        impact: 8, direction: 'red', dimension: 'usAI',
+        sectors: ['AI伺服器', 'CoWoS封裝', '散熱模組'], enabled: true
+      },
+      {
+        id: 'n_4', country: 'TW', date: '2026/12/08',
+        title: '台灣 11 月製造業 PMI 躍升至 58.6，AI 與資通出口連創歷史新高',
+        summary: '受惠先進製程與高階伺服器出貨旺季，台灣外銷訂單與出口動能維持強勁紅燈水準，支撐台股下檔基本面。',
+        impact: 8, direction: 'red', dimension: 'twFund',
+        sectors: ['半導體', '電子代工', '出口權值'], enabled: true
+      },
+      {
+        id: 'n_5', country: 'TW', date: '2026/12/08',
+        title: '外資連五日調節台股近 500 億元，大盤融資維持率仍守 169.6% 安全水位',
+        summary: '外資受美元偏強影響持續提款權值股，但內資投信與融資籌碼結構相對穩定，大盤呈現高檔區間震盪。',
+        impact: -4, direction: 'green', dimension: 'fxFlow',
+        sectors: ['外資籌碼', '台股權值', '台幣匯率'], enabled: true
+      },
+      {
+        id: 'n_6', country: 'JP', date: '2026/12/05',
+        title: '日本央行釋出年底再升息訊號，日圓套利交易平倉風險升溫',
+        summary: '日銀關注薪資通膨正向循環，若進一步收緊貨幣政策，恐引發亞洲股市短線資金波動。',
+        impact: -4, direction: 'green', dimension: 'globalSync',
+        sectors: ['日圓套利', '亞股資金', '壽險金融'], enabled: true
+      },
+      {
+        id: 'n_7', country: 'KR', date: '2026/12/05',
+        title: '南韓 11 月半導體出口年增逾三成，HBM4 記憶體供不應求',
+        summary: 'AI 記憶體需求外溢效應顯著，帶動台灣封測、載板與記憶體模組廠同步受惠。',
+        impact: 5, direction: 'red', dimension: 'globalSync',
+        sectors: ['HBM記憶體', 'IC載板', '封測廠'], enabled: true
+      },
+      {
+        id: 'n_8', country: 'EU', date: '2026/12/04',
+        title: '歐洲央行維持寬鬆降息步調，工業與車用晶片庫存去化接近尾聲',
+        summary: '歐洲製造業景氣築底回溫，有助於台灣成熟製程晶圓代工與車用電子供應鏈營運回穩。',
+        impact: 2, direction: 'blue', dimension: 'globalSync',
+        sectors: ['車用電子', '成熟製程', '工業電腦'], enabled: true
+      },
+      {
+        id: 'n_9', country: 'CN', date: '2026/12/04',
+        title: '中國推出新一輪消費電子與新能源車補貼，內需刺激力道待觀察',
+        summary: '政策有助短線拉抬手機與面板備貨需求，但房市與通縮壓力仍使傳產原物料族群表現受限。',
+        impact: 0, direction: 'blue', dimension: 'globalSync',
+        sectors: ['消費電子', '面板', '塑化鋼鐵'], enabled: true
+      },
+      {
+        id: 'n_10', country: 'US', date: '2026/12/03',
+        title: '美國 ISM 製造業 PMI 站穩 55.4 擴張區間，新訂單指數表現亮眼',
+        summary: '美國實體經濟維持擴張動能，降低硬著陸風險，為台灣科技與工業出口提供穩定支撐。',
+        impact: 4, direction: 'red', dimension: 'usAI',
+        sectors: ['美國內需', '網通設備', '重電族群'], enabled: true
+      }
+    ];
+
+    function generateInitialForeignFlowData() {
+      const last5Fixed = [
+        { date: '2026-12-02', value: -142.35 },
+        { date: '2026-12-03', value: 86.42 },
+        { date: '2026-12-04', value: -198.60 },
+        { date: '2026-12-07', value: -112.18 },
+        { date: '2026-12-08', value: -130.80 }
+      ];
+      const targetYtdTotal = -34976.86;
+      const last5Sum = last5Fixed.reduce((a, b) => a + b.value, 0); // -497.51
+      const targetPriorSum = targetYtdTotal - last5Sum;
+
+      // 產生 2026-01-02 至 2026-12-01 的交易日（排除週末與主要連續假日）
+      const holidays = new Set([
+        '2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20',
+        '2026-02-27', '2026-04-03', '2026-04-06', '2026-05-01', '2026-06-19', '2026-09-25', '2026-10-09'
+      ]);
+      const priorDays = [];
+      const cur = new Date(2026, 0, 2);
+      const end = new Date(2026, 11, 1);
+      while (cur <= end) {
+        const day = cur.getDay();
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        const dateStr = `${y}-${m}-${d}`;
+        if (day !== 0 && day !== 6 && !holidays.has(dateStr)) {
+          priorDays.push(dateStr);
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      // 使用確定性波動序列並精準校準至 YTD 總和 -34,976.86 億
+      let rawSum = 0;
+      const rawValues = priorDays.map((_, i) => {
+        const wave = Math.sin(i * 0.42) * 240 + Math.cos(i * 0.17) * 160 + Math.sin(i * 1.13) * 110;
+        const val = Number((wave - 150).toFixed(2));
+        rawSum += val;
+        return val;
+      });
+
+      const avgAdj = (targetPriorSum - rawSum) / priorDays.length;
+      let runningPrior = 0;
+      const series = priorDays.map((date, i) => {
+        let val = Number((rawValues[i] + avgAdj).toFixed(2));
+        if (i === priorDays.length - 1) {
+          val = Number((targetPriorSum - runningPrior).toFixed(2));
+        } else {
+          runningPrior += val;
+        }
+        return { date, value: val };
+      });
+
+      return series.concat(last5Fixed);
+    }
+
+    let foreignFlowData = generateInitialForeignFlowData();
+
+    // =========================================================================
+    // 3. GitHub Actions 自動同步資料 (./data/dashboard_data.json) 與夜盤即時更新
+    // =========================================================================
+    const COUNTRY_NAME_TO_CODE = {
+      '美國': 'US', '台灣': 'TW', '日本': 'JP', '歐洲': 'EU', '南韓': 'KR', '中國': 'CN',
+      'US': 'US', 'TW': 'TW', 'JP': 'JP', 'EU': 'EU', 'KR': 'KR', 'CN': 'CN'
+    };
+
+    function formatNowTimestamp() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    function updateTxNightCardUI(tx) {
+      if (!tx || tx.price == null) return;
+      const price = Number(tx.price);
+      const chg = Number(tx.change || 0);
+      const pct = tx.change_pct != null ? Number(tx.change_pct) : (price ? (chg / (price - chg)) * 100 : 0);
+      const isUp = chg > 0;
+      const isDown = chg < 0;
+      const colorClass = isUp ? 'text-red-400' : (isDown ? 'text-green-400' : 'text-slate-200');
+      const arrow = isUp ? '▲' : (isDown ? '▼' : '—');
+      const sign = isUp ? '+' : '';
+
+      const priceEl = document.getElementById('kpiTxNight');
+      const chgEl = document.getElementById('kpiTxNightChg');
+      priceEl.className = `text-2xl sm:text-3xl font-black font-mono tracking-tight ${colorClass}`;
+      priceEl.textContent = Math.round(price).toLocaleString('en-US');
+
+      chgEl.className = `text-xs sm:text-sm font-mono font-bold ${colorClass}`;
+      chgEl.textContent = `${arrow} ${Math.abs(Math.round(chg)).toLocaleString('en-US')} (${sign}${pct.toFixed(2)}%)`;
+
+      if (tx.high != null || tx.low != null || tx.volume != null) {
+        const hi = tx.high != null ? Math.round(Number(tx.high)).toLocaleString('en-US') : '--';
+        const lo = tx.low != null ? Math.round(Number(tx.low)).toLocaleString('en-US') : '--';
+        const vol = tx.volume != null ? Math.round(Number(tx.volume)).toLocaleString('en-US') : '--';
+        document.getElementById('kpiTxHighLow').innerHTML = `<span>高 <strong class="text-slate-200">${hi}</strong> / 低 <strong class="text-slate-200">${lo}</strong></span><span>量 <strong class="text-slate-200">${vol}</strong></span>`;
+      }
+
+      if (tx.updated_at) {
+        document.getElementById('kpiTxUpdatedAt').textContent = tx.updated_at;
+      }
+      if (tx.source) {
+        const srcBadge = document.getElementById('kpiTxSourceBadge');
+        srcBadge.textContent = tx.source;
+        const isLive = tx.source.includes('即時');
+        srcBadge.className = isLive
+          ? 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+          : 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/35';
+      }
+
+      const card = document.getElementById('cardTxNight');
+      card.classList.remove('flash-updated');
+      void card.offsetWidth;
+      card.classList.add('flash-updated');
+    }
+
+    async function tryLoadGitHubData(silent = false) {
+      const badge = document.getElementById('dataSyncBadge');
+      try {
+        const res = await fetch(`./data/dashboard_data.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('No remote json');
+        const data = await res.json();
+
+        // 1. 解析美國總經 (us_macro)
+        if (data.us_macro) {
+          const m = data.us_macro;
+          if (m.nfp?.value) {
+            document.getElementById('kpiNfpVal').textContent = m.nfp.value;
+            if (m.nfp.delta || m.nfp.period) {
+              document.getElementById('kpiNfpSub').innerHTML = `<span>${m.nfp.delta || ''}</span><span class="font-mono text-slate-500">${m.nfp.period || ''}</span>`;
+            }
+          }
+          if (m.unemployment?.value) {
+            document.getElementById('kpiUnempVal').textContent = m.unemployment.value;
+            if (m.unemployment.delta || m.unemployment.period) {
+              document.getElementById('kpiUnempSub').innerHTML = `<span>${m.unemployment.delta || ''}</span><span class="font-mono text-slate-500">${m.unemployment.period || ''}</span>`;
+            }
+          }
+          if (m.cpi?.value) {
+            document.getElementById('kpiCpiVal').textContent = m.cpi.value;
+            if (m.cpi.delta || m.cpi.period) {
+              document.getElementById('kpiCpiSub').innerHTML = `<span>${m.cpi.delta || ''}</span><span class="font-mono text-amber-400/90">${m.cpi.period || ''}</span>`;
+            }
+          }
+          if (m.pmi?.us_value) document.getElementById('kpiUsPmi').textContent = m.pmi.us_value;
+          if (m.pmi?.tw_value) document.getElementById('kpiTwPmi').textContent = m.pmi.tw_value;
+        }
+
+        // 2. 解析台股籌碼與夜盤 (tw_chips)
+        if (data.tw_chips) {
+          const c = data.tw_chips;
+          if (c.margin_balance?.value) {
+            document.getElementById('kpiMarginBal').innerHTML = `${c.margin_balance.value} <span class="text-sm font-sans font-semibold text-slate-400">億</span>`;
+            if (c.margin_balance.delta) {
+              document.getElementById('kpiMarginBalSub').innerHTML = `<span class="text-slate-400">日增減 (${c.margin_balance.date || '最新'})</span><span class="font-mono font-bold text-slate-200">${c.margin_balance.delta}</span>`;
+            }
+          }
+          if (c.margin_ratio?.value != null) {
+            const ratioVal = Number(c.margin_ratio.value);
+            document.getElementById('kpiMarginRatio').textContent = `${ratioVal.toFixed(2)}%`;
+            const ratioBadge = document.getElementById('kpiMarginRatioBadge');
+            if (ratioVal < 140) {
+              ratioBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-300 border border-green-500/40';
+              ratioBadge.textContent = c.margin_ratio.status || '追繳警戒 (<140%)';
+            } else if (ratioVal < 165) {
+              ratioBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+              ratioBadge.textContent = c.margin_ratio.status || '中性警戒區';
+            } else {
+              ratioBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30';
+              ratioBadge.textContent = c.margin_ratio.status || '安全水位 (>165%)';
+            }
+          }
+          if (c.tx_night) {
+            updateTxNightCardUI({
+              ...c.tx_night,
+              source: c.tx_night.source || 'GitHub排程',
+              updated_at: c.tx_night.updated_at || data.updated_at || formatNowTimestamp()
+            });
+          }
+          if (Array.isArray(c.foreign_ytd_series) && c.foreign_ytd_series.length >= 5) {
+            foreignFlowData = c.foreign_ytd_series.map(item => ({
+              date: item.date,
+              value: Number(item.daily ?? item.value ?? 0)
+            }));
+            const latestDate = foreignFlowData[foreignFlowData.length - 1].date;
+            document.getElementById('dateEnd').max = latestDate;
+            document.getElementById('dateEnd').value = latestDate;
+          }
+        }
+
+        // 3. 解析新聞清單 (news)
+        if (Array.isArray(data.news) && data.news.length > 0) {
+          newsList = data.news.map((n, idx) => {
+            const code = COUNTRY_NAME_TO_CODE[n.country] || 'US';
+            const score = Number(n.score_delta ?? n.impact ?? 0);
+            const direction = score >= 3 ? 'red' : (score <= -3 ? 'green' : 'blue');
+            return {
+              id: n.id || `gh_${idx}`,
+              country: code,
+              date: n.date || '',
+              title: n.title || '',
+              summary: n.summary || '',
+              impact: clamp(score, -10, 10),
+              direction,
+              dimension: code === 'US' ? 'usRate' : (code === 'TW' ? 'twFund' : 'globalSync'),
+              sectors: Array.isArray(n.sectors) ? n.sectors : [n.category || '國際財經', n.source || '新聞'],
+              enabled: n.included !== undefined ? Boolean(n.included) : (n.enabled !== undefined ? Boolean(n.enabled) : true)
+            };
+          });
+        }
+
+        const updatedAt = data.updated_at || formatNowTimestamp();
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>GitHub Actions 自動同步：${updatedAt}`;
+        if (!silent) showToast('已從 GitHub Actions 同步最新資料！', 'success');
+        return true;
+      } catch (e) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-400"></span>內建基準資料 (2026/12/08)`;
+        return false;
+      }
+    }
+
+    // 即時抓取台指期夜盤多來源報價 (期交所 MIS -> Yahoo Finance -> GitHub JSON)
+    async function refreshTxNightLive() {
+      const btn = document.getElementById('btnRefreshTxNight');
+      const icon = document.getElementById('iconRefreshTxNight');
+      btn.disabled = true;
+      icon.classList.add('fa-spin');
+
+      let updated = false;
+
+      // 來源 1：嘗試透過 CORS Proxy 抓取期交所夜盤 (TXF) 即時報價
+      try {
+        const taifexUrl = 'https://mis.taifex.com.tw/futures/api/getQuoteList';
+        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(taifexUrl)}`;
+        const res = await fetch(proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ MarketType: '1', SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '5', PageNo: '', SortColumn: '', AscDesc: 'A' })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const quote = json?.RtData?.QuoteList?.find(q => q.CLastPrice && q.CLastPrice !== '-');
+          if (quote) {
+            const price = parseFloat(quote.CLastPrice);
+            const ref = parseFloat(quote.CRefPrice || price);
+            const chg = parseFloat(quote.CDiff || (price - ref));
+            const pct = parseFloat(quote.CDiffRate || (ref ? (chg / ref) * 100 : 0));
+            updateTxNightCardUI({
+              price,
+              change: chg,
+              change_pct: pct,
+              high: parseFloat(quote.CHighPrice || price),
+              low: parseFloat(quote.CLowPrice || price),
+              volume: parseInt(quote.CTotalVolume || 0, 10),
+              updated_at: formatNowTimestamp(),
+              source: '期交所即時'
+            });
+            showToast(`台指期夜盤已更新：${Math.round(price).toLocaleString()}（期交所即時）`, 'success');
+            updated = true;
+          }
+        }
+      } catch (e) { /* 靜默切換至下一來源 */ }
+
+      // 來源 2：嘗試透過 CORS Proxy 抓取 Yahoo Finance 台股指數/期貨即時參考價
+      if (!updated) {
+        try {
+          const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?interval=1m&range=1d';
+          const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(yfUrl)}`;
+          const res = await fetch(proxyUrl);
+          if (res.ok) {
+            const json = await res.json();
+            const meta = json?.chart?.result?.[0]?.meta;
+            if (meta && meta.regularMarketPrice) {
+              const price = Number(meta.regularMarketPrice);
+              const prev = Number(meta.chartPreviousClose || price);
+              const chg = price - prev;
+              const pct = prev ? (chg / prev) * 100 : 0;
+              updateTxNightCardUI({
+                price,
+                change: chg,
+                change_pct: pct,
+                high: meta.regularMarketDayHigh || price,
+                low: meta.regularMarketDayLow || price,
+                volume: meta.regularMarketVolume || 0,
+                updated_at: formatNowTimestamp(),
+                source: 'Yahoo即時'
+              });
+              showToast(`已透過 Yahoo Finance 更新最新盤勢參考：${Math.round(price).toLocaleString()}`, 'success');
+              updated = true;
+            }
+          }
+        } catch (e) { /* 靜默切換至下一來源 */ }
+      }
+
+      // 來源 3：讀取最新 ./data/dashboard_data.json
+      if (!updated) {
+        try {
+          const res = await fetch(`./data/dashboard_data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data?.tw_chips?.tx_night) {
+              updateTxNightCardUI({
+                ...data.tw_chips.tx_night,
+                source: 'GitHub排程',
+                updated_at: data.tw_chips.tx_night.updated_at || data.updated_at || formatNowTimestamp()
+              });
+              showToast('已從 GitHub Actions 最新排程檔更新夜盤資料', 'info');
+              updated = true;
+            }
+          }
+        } catch (e) { /* 靜默回退 */ }
+      }
+
+      // 若皆受限於休市或瀏覽器 CORS 政策，保留現有數值並更新檢查時間
+      if (!updated) {
+        document.getElementById('kpiTxUpdatedAt').textContent = formatNowTimestamp();
+        showToast('目前為休市時段或受限於瀏覽器 CORS，已維持最新可用報價', 'warning');
+      }
+
+      icon.classList.remove('fa-spin');
+      btn.disabled = false;
+    }
+
+    // 頂部全域「重新同步資料」按鈕
+    async function refreshAllData() {
+      const btn = document.getElementById('btnRefreshAll');
+      const icon = document.getElementById('iconRefreshAll');
+      btn.disabled = true;
+      icon.classList.add('fa-spin');
+
+      await tryLoadGitHubData(true);
+      renderNewsList();
+      updateDashboardUI();
+      renderMini5DayChart();
+      updateForeignFlowRangeChart();
+      await refreshTxNightLive();
+
+      icon.classList.remove('fa-spin');
+      btn.disabled = false;
+    }
+
+    // =========================================================================
+    // 4. 安全的 Gemini API Key 管理 (localStorage)
+    // =========================================================================
+    function getStoredApiKey() {
+      return (localStorage.getItem(LS_API_KEY) || '').trim();
+    }
+
+    function getStoredModel() {
+      return localStorage.getItem(LS_MODEL_KEY) || 'gemini-2.5-flash';
+    }
+
+    function updateApiKeyStatusUI() {
+      const hasKey = getStoredApiKey().length > 0;
+      const dot = document.getElementById('apiKeyStatusDot');
+      if (hasKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      }
+    }
+
+    function openApiKeyModal() {
+      document.getElementById('inputApiKey').value = getStoredApiKey();
+      document.getElementById('selectGeminiModel').value = getStoredModel();
+      document.getElementById('apiTestResult').classList.add('hidden');
+      openModal('apiKeyModal');
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('inputApiKey');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('inputApiKey').value.trim();
+      const model = document.getElementById('selectGeminiModel').value;
+      if (!key) {
+        showToast('請輸入有效的 Gemini API Key', 'warning');
+        return;
+      }
+      localStorage.setItem(LS_API_KEY, key);
+      localStorage.setItem(LS_MODEL_KEY, model);
+      updateApiKeyStatusUI();
+      closeModal('apiKeyModal');
+      showToast(`金鑰已安全儲存於本機瀏覽器（模型：${model}）`, 'success');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(LS_API_KEY);
+      document.getElementById('inputApiKey').value = '';
+      document.getElementById('apiTestResult').classList.add('hidden');
+      updateApiKeyStatusUI();
+      showToast('已從本機瀏覽器清除 API Key', 'info');
+    }
+
+    async function testApiConnection() {
+      const key = document.getElementById('inputApiKey').value.trim();
+      const model = document.getElementById('selectGeminiModel').value;
+      const resultBox = document.getElementById('apiTestResult');
+      if (!key) {
+        resultBox.className = 'text-xs px-3 py-2 rounded-xl border bg-amber-500/10 border-amber-500/30 text-amber-300';
+        resultBox.textContent = '請先輸入 API Key 再進行測試。';
+        resultBox.classList.remove('hidden');
+        return;
+      }
+
+      resultBox.className = 'text-xs px-3 py-2 rounded-xl border bg-sky-500/10 border-sky-500/30 text-sky-300';
+      resultBox.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>正在測試與 Gemini API 連線...';
+      resultBox.classList.remove('hidden');
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        resultBox.className = 'text-xs px-3 py-2 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
+        resultBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>連線成功！模型 <strong>${model}</strong> 可正常使用。`;
+      } catch (err) {
+        resultBox.className = 'text-xs px-3 py-2 rounded-xl border bg-red-500/10 border-red-500/30 text-red-300';
+        resultBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1.5"></i>連線失敗 (${err.message})，請確認金鑰是否正確或具備權限。`;
+      }
+    }
+
+    async function callGeminiAPI(payload) {
+      const key = getStoredApiKey();
+      const model = getStoredModel();
+      if (!key) {
+        showToast('尚未設定 Gemini API Key，請先於設定視窗輸入金鑰', 'warning');
+        openApiKeyModal();
+        throw new Error('NO_API_KEY');
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    // =========================================================================
+    // 5. 核心演算法：燈號、五大維度雷達圖與新聞清單
+    // =========================================================================
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    function calculateDashboardMetrics() {
+      const activeNews = newsList.filter(n => n.enabled);
+      const getNewsAvgByDim = (dim) => {
+        const list = activeNews.filter(n => n.dimension === dim);
+        return list.length ? list.reduce((acc, n) => acc + n.impact, 0) / list.length : 0;
+      };
+
+      let weightedSum = 0, totalWeight = 0;
+      activeNews.forEach(n => {
+        const w = COUNTRY_META[n.country]?.weight || 1.0;
+        weightedSum += n.impact * w;
+        totalWeight += w;
+      });
+      const avgWeightedNews = totalWeight > 0 ? weightedSum / totalWeight : 0;
+      const avgUsSim = simState.fed * 0.35 + simState.inflation * 0.2 + simState.ai * 0.25 + simState.usd * 0.2;
+
+      const dimUsRate = clamp(Math.round(50 + (simState.fed * 2.4 + simState.inflation * 1.1 + getNewsAvgByDim('usRate') * 1.5)), 0, 100);
+      const dimUsAI   = clamp(Math.round(50 + (simState.ai * 3.0 + getNewsAvgByDim('usAI') * 2.0)), 0, 100);
+      const dimTwFund = clamp(Math.round(50 + (getNewsAvgByDim('twFund') * 3.2 + simState.ai * 1.2)), 0, 100);
+      const dimGlobal = clamp(Math.round(50 + (getNewsAvgByDim('globalSync') * 3.8 + simState.fed * 0.6)), 0, 100);
+      const dimFxFlow = clamp(Math.round(50 + (simState.usd * 3.2 + getNewsAvgByDim('fxFlow') * 1.8)), 0, 100);
+
+      const totalScore = clamp(Math.round(
+        dimUsRate * 0.35 + dimUsAI * 0.25 + dimTwFund * 0.20 + dimGlobal * 0.10 + dimFxFlow * 0.10
+      ), 0, 100);
+
+      let signal = 'blue', signalTitle = '藍燈・溫和持平', signalBadge = '區間震盪', summaryText = '';
+      if (totalScore >= 65) {
+        signal = 'red'; signalTitle = '紅燈・上漲動能強'; signalBadge = '偏多格局';
+        summaryText = '多頭動能佔據主導！美國科技與 AI 資本支出強勁擴張，配合台灣出口與半導體基本面紅燈支撐，且貨幣緊縮壓力受控，未來三個月台股具備顯著上攻動能。';
+      } else if (totalScore <= 35) {
+        signal = 'green'; signalTitle = '綠燈・下跌風險高'; signalBadge = '防禦警戒';
+        summaryText = '總經逆風明顯加劇！美國鷹派利率政策、通膨黏性或全球央行緊縮引發外資撤離與估值修正壓力，未來三個月大盤回檔風險偏高，建議提高防禦部位。';
+      } else {
+        signal = 'blue'; signalTitle = '藍燈・溫和持平'; signalBadge = '區間震盪';
+        summaryText = '目前處於典型多空拉鋸格局：台灣 AI 伺服器與半導體出口基本面極強，支撐下檔買盤；但美國 Fed 升息壓力、通膨黏性與外資累計賣超調節，壓抑短線大漲空間。';
+      }
+
+      let probUp, probDown, probFlat;
+      if (totalScore >= 65) {
+        probUp = clamp(Math.round(50 + (totalScore - 65) * 1.15), 50, 88);
+        probDown = clamp(Math.round(16 - (totalScore - 65) * 0.3), 5, 18);
+        probFlat = 100 - probUp - probDown;
+      } else if (totalScore <= 35) {
+        probDown = clamp(Math.round(50 + (35 - totalScore) * 1.15), 50, 88);
+        probUp = clamp(Math.round(16 - (35 - totalScore) * 0.3), 5, 18);
+        probFlat = 100 - probUp - probDown;
+      } else {
+        const delta = totalScore - 50;
+        probUp = clamp(Math.round(28 + delta * 1.1), 12, 46);
+        probDown = clamp(Math.round(26 - delta * 1.1), 12, 46);
+        probFlat = 100 - probUp - probDown;
+      }
+
+      return {
+        totalScore, signal, signalTitle, signalBadge, summaryText,
+        probUp, probFlat, probDown,
+        activeCount: activeNews.length, totalCount: newsList.length,
+        avgWeightedNews, avgUsSim,
+        dimensions: [
+          { label: '美國貨幣利率', short: '美利率(35%)', score: dimUsRate },
+          { label: '美國AI資本支出', short: '美AI(25%)', score: dimUsAI },
+          { label: '台灣出口基本面', short: '台基本面(20%)', score: dimTwFund },
+          { label: '歐日中亞連動', short: '國際(10%)', score: dimGlobal },
+          { label: '外資資金匯率', short: '資金(10%)', score: dimFxFlow }
+        ]
+      };
+    }
+
+    function updateDashboardUI() {
+      const m = calculateDashboardMetrics();
+      document.getElementById('lampRed').className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-500 ' + (m.signal === 'red' ? 'lamp-active-red' : 'lamp-inactive');
+      document.getElementById('lampBlue').className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-500 ' + (m.signal === 'blue' ? 'lamp-active-blue' : 'lamp-inactive');
+      document.getElementById('lampGreen').className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-500 ' + (m.signal === 'green' ? 'lamp-active-green' : 'lamp-inactive');
+
+      const heroCard = document.getElementById('heroSignalCard');
+      const titleEl = document.getElementById('signalTitle');
+      const badgeEl = document.getElementById('signalBadge');
+
+      if (m.signal === 'red') {
+        heroCard.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+        titleEl.className = 'text-2xl sm:text-3xl font-black tracking-tight text-red-400';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30';
+      } else if (m.signal === 'green') {
+        heroCard.style.borderColor = 'rgba(34, 197, 94, 0.45)';
+        titleEl.className = 'text-2xl sm:text-3xl font-black tracking-tight text-green-400';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-500/20 text-green-300 border border-green-500/30';
+      } else {
+        heroCard.style.borderColor = 'rgba(59, 130, 246, 0.45)';
+        titleEl.className = 'text-2xl sm:text-3xl font-black tracking-tight text-blue-400';
+        badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30';
+      }
+
+      titleEl.textContent = m.signalTitle;
+      badgeEl.textContent = m.signalBadge;
+      document.getElementById('totalScoreDisplay').textContent = m.totalScore;
+      document.getElementById('tugOfWarSummary').textContent = m.summaryText;
+
+      document.getElementById('probUpText').textContent = `${m.probUp}%`;
+      document.getElementById('probFlatText').textContent = `${m.probFlat}%`;
+      document.getElementById('probDownText').textContent = `${m.probDown}%`;
+      document.getElementById('probUpBar').style.width = `${m.probUp}%`;
+      document.getElementById('probFlatBar').style.width = `${m.probFlat}%`;
+      document.getElementById('probDownBar').style.width = `${m.probDown}%`;
+
+      document.getElementById('activeNewsCount').textContent = m.activeCount;
+      document.getElementById('totalNewsCount').textContent = m.totalCount;
+      document.getElementById('newsScoreContrib').textContent = (m.avgWeightedNews >= 0 ? '+' : '') + m.avgWeightedNews.toFixed(1);
+      document.getElementById('usSimContrib').textContent = (m.avgUsSim >= 0 ? '+' : '') + m.avgUsSim.toFixed(1);
+
+      updateRadarChart(m.dimensions, m.signal);
+      document.getElementById('dimensionMiniCards').innerHTML = m.dimensions.map(d => {
+        const c = d.score >= 65 ? 'text-red-400' : (d.score <= 35 ? 'text-green-400' : 'text-blue-400');
+        return `<div class="bg-slate-950/80 border border-slate-800 rounded-lg py-1.5 px-1"><div class="text-[10px] text-slate-400 truncate">${d.short}</div><div class="text-sm font-bold font-mono ${c}">${d.score}</div></div>`;
+      }).join('');
+    }
+
+    function updateRadarChart(dimensions, signal) {
+      const ctx = document.getElementById('dimensionRadarChart').getContext('2d');
+      const stroke = signal === 'red' ? '#ef4444' : (signal === 'green' ? '#22c55e' : '#3b82f6');
+      const fill = signal === 'red' ? 'rgba(239,68,68,0.22)' : (signal === 'green' ? 'rgba(34,197,94,0.22)' : 'rgba(59,130,246,0.22)');
+
+      if (!radarChart) {
+        radarChart = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: dimensions.map(d => d.label),
+            datasets: [{ data: dimensions.map(d => d.score), backgroundColor: fill, borderColor: stroke, borderWidth: 2, pointBackgroundColor: '#f8fafc', pointBorderColor: stroke, pointRadius: 3.5 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, display: false }, grid: { color: 'rgba(148,163,184,0.15)' }, angleLines: { color: 'rgba(148,163,184,0.15)' }, pointLabels: { color: '#cbd5e1', font: { size: 11, family: 'Noto Sans TC' } } } },
+            plugins: { legend: { display: false } }
+          }
+        });
+      } else {
+        radarChart.data.datasets[0].data = dimensions.map(d => d.score);
+        radarChart.data.datasets[0].borderColor = stroke;
+        radarChart.data.datasets[0].backgroundColor = fill;
+        radarChart.data.datasets[0].pointBorderColor = stroke;
+        radarChart.update();
+      }
+    }
+
+    // =========================================================================
+    // 6. 連五日外資買賣超迷你柱狀圖 + 自訂區間外資雙軸圖表
+    // =========================================================================
+    function renderMini5DayChart() {
+      const last5 = foreignFlowData.slice(-5);
+      const sum5 = last5.reduce((acc, d) => acc + d.value, 0);
+      const badge = document.getElementById('kpi5dTotalBadge');
+      badge.textContent = `合計 ${sum5 >= 0 ? '+' : ''}${sum5.toFixed(2)}億`;
+      badge.className = `text-[11px] font-mono font-bold ${sum5 >= 0 ? 'text-red-400' : 'text-green-400'}`;
+
+      document.getElementById('kpi5dList').innerHTML = last5.map(d => {
+        const md = d.date.slice(5).replace('-', '/');
+        const c = d.value >= 0 ? 'text-red-400' : 'text-green-400';
+        return `<div><div class="text-slate-500">${md}</div><div class="${c} font-bold">${d.value >= 0 ? '+' : ''}${Math.round(d.value)}</div></div>`;
+      }).join('');
+
+      const ctx = document.getElementById('mini5DayChart').getContext('2d');
+      if (mini5DayChart) mini5DayChart.destroy();
+      mini5DayChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: last5.map(d => d.date.slice(5)),
+          datasets: [{
+            data: last5.map(d => d.value),
+            backgroundColor: last5.map(d => d.value >= 0 ? 'rgba(239, 68, 68, 0.85)' : 'rgba(34, 197, 94, 0.85)'),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(2)} 億` } } },
+          scales: { x: { display: false }, y: { display: false } }
+        }
+      });
+    }
+
+    function updateForeignFlowRangeChart() {
+      const startStr = document.getElementById('dateStart').value;
+      const endStr = document.getElementById('dateEnd').value;
+      const filtered = foreignFlowData.filter(d => d.date >= startStr && d.date <= endStr);
+
+      if (filtered.length === 0) {
+        showToast('所選區間內無交易日資料，請調整日期', 'warning');
+        return;
+      }
+
+      let cum = 0;
+      let buyDays = 0, sellDays = 0;
+      let maxBuy = { value: -Infinity, date: '--' };
+      let maxSell = { value: Infinity, date: '--' };
+
+      const labels = [];
+      const dailyVals = [];
+      const cumVals = [];
+
+      filtered.forEach(d => {
+        cum = Number((cum + d.value).toFixed(2));
+        labels.push(d.date.slice(5));
+        dailyVals.push(d.value);
+        cumVals.push(cum);
+
+        if (d.value >= 0) buyDays++; else sellDays++;
+        if (d.value > maxBuy.value) maxBuy = d;
+        if (d.value < maxSell.value) maxSell = d;
+      });
+
+      const isBuy = cum >= 0;
+      const banner = document.getElementById('foreignTotalBanner');
+      const tag = document.getElementById('foreignDirectionTag');
+      const amountEl = document.getElementById('foreignTotalAmount');
+
+      document.getElementById('foreignRangeLabel').textContent = `區間累計（${startStr} ～ ${endStr}）`;
+      if (isBuy) {
+        banner.className = 'lg:col-span-5 bg-red-500/10 border border-red-500/35 rounded-2xl p-4 flex flex-col justify-center';
+        tag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-400';
+        tag.textContent = '🔴 區間累計買超';
+        amountEl.className = 'text-3xl sm:text-4xl font-black font-mono text-red-400 mt-1.5 tracking-tight';
+        amountEl.innerHTML = `+${cum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-base font-sans font-bold">億</span>`;
+      } else {
+        banner.className = 'lg:col-span-5 bg-green-500/10 border border-green-500/35 rounded-2xl p-4 flex flex-col justify-center';
+        tag.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-500/20 text-green-400';
+        tag.textContent = '🟢 區間累計賣超';
+        amountEl.className = 'text-3xl sm:text-4xl font-black font-mono text-green-400 mt-1.5 tracking-tight';
+        amountEl.innerHTML = `${cum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-base font-sans font-bold">億</span>`;
+      }
+
+      document.getElementById('statTradeDays').innerHTML = `${filtered.length} <span class="text-xs font-sans text-slate-400">日</span>`;
+      document.getElementById('statBuyDays').textContent = buyDays;
+      document.getElementById('statSellDays').textContent = sellDays;
+      document.getElementById('statMaxBuy').textContent = maxBuy.value > -Infinity ? `${maxBuy.value >= 0 ? '+' : ''}${maxBuy.value.toFixed(2)}億` : '--';
+      document.getElementById('statMaxBuyDate').textContent = maxBuy.date;
+      document.getElementById('statMaxSell').textContent = maxSell.value < Infinity ? `${maxSell.value.toFixed(2)}億` : '--';
+      document.getElementById('statMaxSellDate').textContent = maxSell.date;
+
+      const ctx = document.getElementById('foreignFlowChart').getContext('2d');
+      if (foreignFlowChart) foreignFlowChart.destroy();
+      foreignFlowChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'line',
+              label: '區間累計買賣超 (億)',
+              data: cumVals,
+              yAxisID: 'yCum',
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.12)',
+              borderWidth: 2.2,
+              pointRadius: filtered.length <= 25 ? 3 : 0,
+              pointHoverRadius: 5,
+              tension: 0.2,
+              fill: true,
+              order: 1
+            },
+            {
+              type: 'bar',
+              label: '單日買賣超 (億)',
+              data: dailyVals,
+              yAxisID: 'yDaily',
+              backgroundColor: dailyVals.map(v => v >= 0 ? 'rgba(239, 68, 68, 0.8)' : 'rgba(34, 197, 94, 0.8)'),
+              borderRadius: 2,
+              order: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { size: 11, family: 'Noto Sans TC' } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.raw >= 0 ? '+' : ''}${Number(ctx.raw).toLocaleString('en-US', { minimumFractionDigits: 2 })} 億`
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8', maxTicksLimit: 12, font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.06)' } },
+            yDaily: { position: 'left', title: { display: true, text: '單日 (億)', color: '#94a3b8', font: { size: 10 } }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            yCum: { position: 'right', title: { display: true, text: '累計 (億)', color: '#38bdf8', font: { size: 10 } }, ticks: { color: '#38bdf8', font: { family: 'JetBrains Mono', size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+    }
+
+    function setForeignRange(preset) {
+      const endInput = document.getElementById('dateEnd');
+      const startInput = document.getElementById('dateStart');
+      const latestDate = foreignFlowData[foreignFlowData.length - 1].date;
+
+      if (preset === 'ytd') { startInput.value = '2026-01-01'; endInput.value = latestDate; }
+      else if (preset === '5d') { startInput.value = foreignFlowData[Math.max(0, foreignFlowData.length - 5)].date; endInput.value = latestDate; }
+      else if (preset === '1m') { startInput.value = '2026-11-08'; endInput.value = latestDate; }
+      else if (preset === '3m') { startInput.value = '2026-09-08'; endInput.value = latestDate; }
+      else if (preset === 'h1') { startInput.value = '2026-01-01'; endInput.value = '2026-06-30'; }
+      else if (preset === 'h2') { startInput.value = '2026-07-01'; endInput.value = latestDate; }
+
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        const active = btn.dataset.range === preset;
+        btn.className = active
+          ? 'range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white shadow transition-all'
+          : 'range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all';
+      });
+      updateForeignFlowRangeChart();
+    }
+
+    // =========================================================================
+    // 7. 新聞渲染、滑桿連動與 AI 判讀
+    // =========================================================================
+    function renderNewsList() {
+      const grid = document.getElementById('newsGrid');
+      const filtered = newsList.filter(item =>
+        (filterCountry === 'all' || item.country === filterCountry) &&
+        (filterSentiment === 'all' || item.direction === filterSentiment)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-slate-400 bg-slate-950/40 rounded-xl border border-slate-800 border-dashed">目前篩選條件下沒有符合的新聞情報。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const meta = COUNTRY_META[item.country] || { name: item.country, flag: '🌐' };
+        const dir = {
+          red: { badge: 'bg-red-500/15 text-red-400 border-red-500/30', label: '🔴 偏多推升', scoreColor: 'text-red-400' },
+          blue: { badge: 'bg-blue-500/15 text-blue-400 border-blue-500/30', label: '🔵 中性觀望', scoreColor: 'text-blue-400' },
+          green: { badge: 'bg-green-500/15 text-green-400 border-green-500/30', label: '🟢 偏空風險', scoreColor: 'text-green-400' }
+        }[item.direction] || { badge: 'bg-slate-700 text-slate-300', label: '中性', scoreColor: 'text-slate-300' };
+
+        const scoreText = (item.impact > 0 ? '+' : '') + item.impact;
+        return `
+          <article class="bg-slate-950/65 hover:bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3 transition-all ${item.enabled ? '' : 'opacity-45 grayscale-[30%]'}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">${meta.flag} ${meta.name}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${dir.badge}">${dir.label} (${scoreText})</span>
+                  <span class="text-[11px] text-slate-500 font-mono">${item.date}</span>
+                </div>
+                <label class="inline-flex items-center cursor-pointer shrink-0">
+                  <input type="checkbox" class="sr-only peer" ${item.enabled ? 'checked' : ''} onchange="toggleNewsItem('${item.id}')" />
+                  <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-sky-500"></div>
+                </label>
+              </div>
+              <h4 class="text-sm font-bold text-slate-100 leading-snug">${item.title}</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">${item.summary}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+              <div class="flex flex-wrap gap-1.5">${(item.sectors || []).map(s => `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-sky-300/90 border border-slate-700/70">#${s}</span>`).join('')}</div>
+              <span class="text-[11px] font-mono font-semibold ${dir.scoreColor}">影響分 ${scoreText}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleNewsItem(id) {
+      const target = newsList.find(n => n.id === id);
+      if (target) { target.enabled = !target.enabled; renderNewsList(); updateDashboardUI(); }
+    }
+
+    function syncSlidersUI() {
+      [['sliderFed','valFed','fed'], ['sliderInflation','valInflation','inflation'], ['sliderAI','valAI','ai'], ['sliderUSD','valUSD','usd']].forEach(([sid, vid, key]) => {
+        const v = simState[key];
+        document.getElementById(sid).value = v;
+        const el = document.getElementById(vid);
+        el.textContent = (v > 0 ? '+' : '') + v;
+        el.className = 'text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-800 ' + (v >= 3 ? 'text-red-400' : (v <= -3 ? 'text-green-400' : 'text-blue-300'));
+      });
+    }
+
+    function applyScenario(type) {
+      if (type === 'baseline') { simState.fed = -5; simState.inflation = -2; simState.ai = 7; simState.usd = -4; showToast('已套用「目前基準 (2026/12)」情境', 'info'); }
+      else if (type === 'bull') { simState.fed = 7; simState.inflation = 6; simState.ai = 9; simState.usd = 6; showToast('已套用「情境A：Fed 轉鴿＋AI 續強」→ 紅燈', 'success'); }
+      else if (type === 'bear') { simState.fed = -9; simState.inflation = -8; simState.ai = -5; simState.usd = -8; showToast('已套用「情境B：美日齊升息＋通膨失控」→ 綠燈', 'warning'); }
+      syncSlidersUI(); updateDashboardUI();
+    }
+
+    async function analyzeAndAddNews() {
+      const country = document.getElementById('inputNewsCountry').value;
+      const title = document.getElementById('inputNewsTitle').value.trim();
+      const content = document.getElementById('inputNewsContent').value.trim();
+      if (!title) { showToast('請至少輸入新聞標題！', 'warning'); return; }
+
+      const statusEl = document.getElementById('addNewsStatus');
+      const btnSubmit = document.getElementById('btnSubmitNews');
+      statusEl.classList.remove('hidden'); btnSubmit.disabled = true;
+
+      try {
+        const prompt = `你是台灣總經與台股分析師。分析以下新聞對台灣股市未來三個月的影響：
+國家：${COUNTRY_META[country]?.name}
+標題：${title}
+內容：${content || '無'}
+請回傳 JSON：{"direction":"red"|"blue"|"green","score":整數(-10到10),"sectors":["產業1","產業2"],"summary":"50字內繁體中文分析"}
+燈號定義：red=偏多推升(+3~+10), blue=中性觀望(-2~+2), green=偏空風險(-10~-3)。`;
+
+        const res = await callGeminiAPI({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        });
+        const text = res?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(text);
+
+        newsList.unshift({
+          id: 'n_' + Date.now(), country, date: '2026/12/08', title,
+          summary: parsed.summary || 'AI 已完成判讀。',
+          impact: clamp(parseInt(parsed.score, 10) || 0, -10, 10),
+          direction: ['red','blue','green'].includes(parsed.direction) ? parsed.direction : 'blue',
+          dimension: country === 'US' ? 'usRate' : (country === 'TW' ? 'twFund' : 'globalSync'),
+          sectors: Array.isArray(parsed.sectors) ? parsed.sectors.slice(0, 3) : ['台股大盤'],
+          enabled: true
+        });
+        document.getElementById('inputNewsTitle').value = '';
+        document.getElementById('inputNewsContent').value = '';
+        closeModal('addNewsModal'); renderNewsList(); updateDashboardUI();
+        showToast('AI 判讀完成並已更新儀表板燈號！', 'success');
+      } catch (err) {
+        if (err.message !== 'NO_API_KEY') showToast(`AI 判讀失敗：${err.message}`, 'warning');
+      } finally {
+        statusEl.classList.add('hidden'); btnSubmit.disabled = false;
+      }
+    }
+
+    async function openAiReportModal() {
+      if (!getStoredApiKey()) {
+        showToast('請先設定 Gemini API Key 以啟用 AI 綜合盤勢解讀', 'warning');
+        openApiKeyModal();
+        return;
+      }
+      openModal('aiReportModal');
+      const bodyEl = document.getElementById('aiReportBody');
+      const badgeEl = document.getElementById('aiReportSourceBadge');
+      bodyEl.innerHTML = `<div class="py-12 flex flex-col items-center gap-3 text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl text-sky-400"></i><p class="text-sm">正在由 ${getStoredModel()} 撰寫未來三個月台股綜合報告...</p></div>`;
+
+      const m = calculateDashboardMetrics();
+      const ytdSum = foreignFlowData.reduce((a, b) => a + b.value, 0).toFixed(2);
+      const prompt = `你是台灣頂尖總經與台股策略師，請依以下 2026/12/08 即時數據撰寫「未來三個月台股盤勢與風險提示報告」（繁體中文，約 350 字，分點條列）：
+- 預估燈號：${m.signalTitle}（${m.totalScore}分，上漲${m.probUp}% / 持平${m.probFlat}% / 下跌${m.probDown}%）
+- 總經與籌碼：美非農 -6,000人、失業率 4.0%、CPI 3.74%、美ISM PMI 55.4、台PMI 58.6、融資餘額 4369.81億、維持率 169.67%、台指期夜盤 38534點(-377)、2026 YTD 外資累計 ${ytdSum}億。`;
+
+      try {
+        const res = await callGeminiAPI({ contents: [{ parts: [{ text: prompt }] }] });
+        const text = res?.candidates?.[0]?.content?.parts?.[0]?.text || '無回傳內容';
+        bodyEl.innerHTML = `<div class="whitespace-pre-line text-slate-200 leading-7">${text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-sky-300">$1</strong>')}</div>`;
+        badgeEl.textContent = `由 ${getStoredModel()} 即時生成`;
+      } catch (err) {
+        bodyEl.innerHTML = `<div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs">生成報告失敗：${err.message}，請檢查 API Key 設定。</div>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. Modal、Toast 與事件綁定
+    // =========================================================================
+    const openModal = (id) => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
+    const closeModal = (id) => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const cls = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        info: 'bg-slate-900/95 border-sky-500/50 text-sky-200'
+      }[type] || 'bg-slate-900 border-slate-700 text-slate-200';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl transition-all duration-300 ${cls}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    // 事件綁定
+    document.getElementById('btnRefreshAll').addEventListener('click', refreshAllData);
+    document.getElementById('btnRefreshTxNight').addEventListener('click', refreshTxNightLive);
+    document.getElementById('btnOpenApiKey').addEventListener('click', openApiKeyModal);
+    document.getElementById('btnOpenAiReport').addEventListener('click', openAiReportModal);
+    document.getElementById('btnOpenAddNews').addEventListener('click', () => openModal('addNewsModal'));
+
+    ['Fed', 'Inflation', 'AI', 'USD'].forEach(name => {
+      document.getElementById(`slider${name}`).addEventListener('input', e => {
+        simState[name.toLowerCase()] = parseInt(e.target.value, 10);
+        syncSlidersUI(); updateDashboardUI();
+      });
+    });
+
+    document.getElementById('dateStart').addEventListener('change', updateForeignFlowRangeChart);
+    document.getElementById('dateEnd').addEventListener('change', updateForeignFlowRangeChart);
+
+    document.querySelectorAll('.country-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterCountry = btn.dataset.country;
+        document.querySelectorAll('.country-filter-btn').forEach(b => b.className = 'country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all');
+        btn.className = 'country-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white shadow transition-all';
+        renderNewsList();
+      });
+    });
+
+    document.querySelectorAll('.sentiment-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterSentiment = btn.dataset.sentiment;
+        document.querySelectorAll('.sentiment-filter-btn').forEach(b => b.className = 'sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all');
+        btn.className = 'sentiment-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-white transition-all';
+        renderNewsList();
+      });
+    });
+
+    ['apiKeyModal', 'addNewsModal', 'aiReportModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
+    });
+
+    // =========================================================================
+    // 9. 初始化啟動
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateApiKeyStatusUI();
+      syncSlidersUI();
+      await tryLoadGitHubData();
+      renderNewsList();
+      updateDashboardUI();
+      renderMini5DayChart();
+      updateForeignFlowRangeChart();
+    });
+  </script>
+</body>
+</html>
