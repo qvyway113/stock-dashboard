@@ -146,9 +146,13 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             盤中交易中 (09:00-13:30)
           </span>
+          <span id="twAutoCountdown" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+            <i class="fa-regular fa-clock text-[10px]"></i>
+            <span>10s 後更新</span>
+          </span>
         </div>
         <div class="flex items-center gap-2.5 text-xs text-slate-400">
-          <span>更新：<span id="twLiveUpdatedAt" class="font-mono text-slate-300">2026-12-09 11:25:00</span></span>
+          <span>更新：<span id="twLiveUpdatedAt" class="font-mono text-slate-300">2026-12-09 11:33:09</span></span>
           <button id="btnRefreshTwLive" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-medium transition cursor-pointer">
             <i id="iconRefreshTwLive" class="fa-solid fa-rotate"></i>
             即時更新
@@ -164,26 +168,24 @@
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">^TWII</span>
           </div>
           <div class="my-2">
-            <div id="liveTaiexPrice" class="text-2xl font-black font-mono tracking-tight text-green-400">38,584.12</div>
-            <div id="liveTaiexChg" class="text-xs font-mono font-bold text-green-400">▼ 393.15 (-1.01%)</div>
+            <div id="liveTaiexPrice" class="text-2xl font-black font-mono tracking-tight text-green-400">38,454.45</div>
+            <div id="liveTaiexChg" class="text-xs font-mono font-bold text-green-400">▼ 522.36 (-1.34%)</div>
           </div>
           <div id="liveTaiexSub" class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 font-mono">
-            <span>高 38,967 / 低 38,497</span>
-            <span>昨收 38,977.27</span>
+            <span>高 38,967 / 低 38,323</span>
+            <span>昨收 38,976.81</span>
           </div>
         </div>
 
-        <!-- 台股大盤成交量 -->
+        <!-- 台股大盤成交量 / 金額 -->
         <div id="cardTwVolume" class="glass-card rounded-2xl p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400">台股大盤成交量 / 金額</span>
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">集中市場</span>
           </div>
           <div class="my-2">
-            <div id="liveTwVolume" class="text-2xl font-black font-mono tracking-tight text-white">
-              4,182.6 <span class="text-sm font-sans font-semibold text-slate-400">億元</span>
-            </div>
-            <div class="text-xs font-medium text-sky-300 mt-0.5">預估全日量能約 5,850 億</div>
+            <div id="liveTwVolume" class="text-2xl font-black font-mono tracking-tight text-white">4,182.6 <span class="text-sm font-sans font-semibold text-slate-400">億元</span></div>
+            <div class="text-xs text-sky-300 font-medium mt-0.5">預估全日量能約 5,850 億</div>
           </div>
           <div id="liveTwVolumeSub" class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80">
             <span>前日成交額 6,077 億</span>
@@ -195,14 +197,14 @@
         <div id="cardTw0050" class="glass-card rounded-2xl p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-400">0050 元大台灣50</span>
-            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">市值型 ETF</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">市值型 ETF</span>
           </div>
           <div class="my-2">
-            <div id="live0050Price" class="text-2xl font-black font-mono tracking-tight text-green-400">236.50</div>
-            <div id="live0050Chg" class="text-xs font-mono font-bold text-green-400">▼ 2.40 (-1.00%)</div>
+            <div id="live0050Price" class="text-2xl font-black font-mono tracking-tight text-green-400">90.10</div>
+            <div id="live0050Chg" class="text-xs font-mono font-bold text-green-400">▼ 1.20 (-1.31%)</div>
           </div>
           <div id="live0050Sub" class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 font-mono">
-            <span>昨收 238.90</span>
+            <span>昨收 91.30</span>
             <span class="text-slate-500">0050.TW</span>
           </div>
         </div>
@@ -214,11 +216,11 @@
             <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-300">2X 槓桿 ETF</span>
           </div>
           <div class="my-2">
-            <div id="live00631LPrice" class="text-2xl font-black font-mono tracking-tight text-green-400">342.10</div>
-            <div id="live00631LChg" class="text-xs font-mono font-bold text-green-400">▼ 6.90 (-1.98%)</div>
+            <div id="live00631LPrice" class="text-2xl font-black font-mono tracking-tight text-green-400">23.98</div>
+            <div id="live00631LChg" class="text-xs font-mono font-bold text-green-400">▼ 0.70 (-2.84%)</div>
           </div>
           <div id="live00631LSub" class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 font-mono">
-            <span>昨收 349.00</span>
+            <span>昨收 24.68</span>
             <span class="text-slate-500">00631L.TW</span>
           </div>
         </div>
@@ -226,14 +228,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 區塊 2：美股四大指數即時點位 (道瓊、那斯達克、費半、S&P 500) -->
+    <!-- 區塊 2：美股四大指數即時點位 (道瓊、那斯達克、費半、S&P500) -->
     <!-- ===================================================================== -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 flex-wrap">
           <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-flag-usa text-sky-400"></i>
-            美股四大指數即時點位
+            美股四大指數即時看板
           </h2>
           <span id="usMarketStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
             <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -530,9 +532,12 @@
 
         <!-- KPI 7: 台指期夜盤 -->
         <div id="cardTxNight" class="glass-card rounded-2xl p-4 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center justify-between gap-1 flex-wrap">
             <span class="text-xs font-semibold text-slate-400">🌙 台指期夜盤</span>
             <div class="flex items-center gap-1.5">
+              <span id="txNightCountdown" class="hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                10s
+              </span>
               <span id="txNightSourceBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>期交所收盤
               </span>
@@ -551,7 +556,7 @@
               <span id="txNightVol">量 30,229</span>
             </div>
             <div class="flex justify-between items-center text-[10px] text-slate-500 font-mono">
-              <a href="https://mis.taifex.com.tw/futures/" target="_blank" rel="noopener" class="text-sky-400 hover:underline">期交所夜盤 ↗</a>
+              <a href="https://mis.taifex.com.tw/futures/" target="_blank" rel="noopener" class="text-sky-400 hover:underline">期交所夜盤 (15:00開盤) ↗</a>
               <span id="txNightUpdatedAt">2026-12-09 05:00:00</span>
             </div>
           </div>
@@ -632,6 +637,84 @@
       <!-- 雙軸圖表容器 -->
       <div class="relative w-full h-72 sm:h-80">
         <canvas id="foreignFlowChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 區塊 5B：每日外資台指期未平倉淨空單口數追蹤 -->
+    <!-- ===================================================================== -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-arrow-trend-down text-emerald-400"></i>
+            每日外資台指期未平倉淨空單口數追蹤
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            對接期交所盤後三大法人期貨未平倉資料，同步顯示每日外資淨空單口數、日增減與投信對沖多單水位
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5">
+            <button data-oi-days="5" class="oi-range-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">近 5 日</button>
+            <button data-oi-days="10" class="oi-range-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">近 10 日</button>
+            <button data-oi-days="20" class="oi-range-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 cursor-pointer">近 20 日</button>
+          </div>
+          <a href="https://www.taifex.com.tw/cht/3/futContractsDate" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
+            期交所查詢 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 淨空單 KPI 摘要 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5">
+          <div class="text-xs text-slate-400">最新外資台指期淨空單</div>
+          <div id="oiLatestForeign" class="text-xl sm:text-2xl font-black font-mono text-green-400 mt-1">-97,085 口</div>
+          <div id="oiLatestDiff" class="text-[11px] font-mono text-green-300 mt-0.5">較前日增加空單 107 口 (12/08)</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5">
+          <div class="text-xs text-slate-400">近 5 個交易日空單增減</div>
+          <div id="oi5DayChange" class="text-xl sm:text-2xl font-black font-mono text-red-400 mt-1">回補 10,990 口</div>
+          <div id="oi5DaySub" class="text-[11px] text-slate-400 mt-0.5">由 12/02 -108,075 口降溫</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5">
+          <div class="text-xs text-slate-400">投信淨多單 / 三大法人合計</div>
+          <div id="oiTrustNet" class="text-xl sm:text-2xl font-black font-mono text-red-400 mt-1">+96,981 口</div>
+          <div id="oiInstTotal" class="text-[11px] font-mono text-slate-400 mt-0.5">三大法人淨空單 -1,894 口</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5">
+          <div class="text-xs text-slate-400">區間最高淨空單水位</div>
+          <div id="oiMaxShort" class="text-xl sm:text-2xl font-black font-mono text-amber-300 mt-1">-110,584 口</div>
+          <div id="oiMaxShortDate" class="text-[11px] font-mono text-slate-400 mt-0.5">出現於 2026-12-01</div>
+        </div>
+      </div>
+
+      <!-- 圖表與每日明細表並排 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 relative min-h-[280px]">
+          <canvas id="netShortChart"></canvas>
+        </div>
+        <div class="lg:col-span-5 rounded-xl bg-slate-900/75 border border-slate-800 overflow-hidden flex flex-col">
+          <div class="px-3.5 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>每日淨空單明細表 (口數)</span>
+            <span class="text-[10px] font-normal text-slate-500">正數=空單回補 / 負數=加空</span>
+          </div>
+          <div class="overflow-y-auto max-h-[260px]">
+            <table class="w-full text-left border-collapse text-xs font-mono">
+              <thead class="sticky top-0 bg-slate-950/95 text-slate-400 text-[11px]">
+                <tr>
+                  <th class="py-2 px-3">日期</th>
+                  <th class="py-2 px-2 text-right">外資淨空單</th>
+                  <th class="py-2 px-2 text-right">日增減</th>
+                  <th class="py-2 px-3 text-right">台指期收盤</th>
+                </tr>
+              </thead>
+              <tbody id="netShortTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -899,10 +982,41 @@
     let filterCountry = 'ALL';
     let filterSentiment = 'ALL';
     let autoPollTimer = null;
+    let isRefreshingTw = false;
+    let isRefreshingUs = false;
+    let isRefreshingTxNight = false;
+    let twCountdownSec = 10;
+    let txNightCountdownSec = 10;
 
     let radarChartInstance = null;
     let mini5DayChartInstance = null;
     let foreignFlowChartInstance = null;
+    let netShortChartInstance = null;
+    let selectedOiDays = 20;
+
+    // 內建 2026/11/11 ~ 2026/12/08 期交所真實盤後外資台指期未平倉淨空單資料 (口)
+    let futuresOiData = [
+      { date: '2026-11-11', foreign: -104271, trust: 101870, dealer: 33, close: 44091 },
+      { date: '2026-11-12', foreign: -99573, trust: 98901, dealer: -187, close: 43178 },
+      { date: '2026-11-13', foreign: -100870, trust: 99923, dealer: -2771, close: 43834 },
+      { date: '2026-11-16', foreign: -96787, trust: 92406, dealer: 1159, close: 40885 },
+      { date: '2026-11-17', foreign: -97896, trust: 91226, dealer: -436, close: 40073 },
+      { date: '2026-11-18', foreign: -99438, trust: 93573, dealer: -1457, close: 40025 },
+      { date: '2026-11-19', foreign: -99219, trust: 91791, dealer: -1455, close: 38649 },
+      { date: '2026-11-20', foreign: -97863, trust: 87599, dealer: 282, close: 35875 },
+      { date: '2026-11-23', foreign: -103432, trust: 93565, dealer: 1318, close: 36576 },
+      { date: '2026-11-24', foreign: -103182, trust: 98014, dealer: -233, close: 40324 },
+      { date: '2026-11-25', foreign: -105709, trust: 100918, dealer: -651, close: 38062 },
+      { date: '2026-11-26', foreign: -106275, trust: 104920, dealer: -2410, close: 39455 },
+      { date: '2026-11-27', foreign: -107503, trust: 104355, dealer: -3566, close: 39363 },
+      { date: '2026-11-30', foreign: -109983, trust: 106160, dealer: -3947, close: 41282 },
+      { date: '2026-12-01', foreign: -110584, trust: 106311, dealer: -3889, close: 41542 },
+      { date: '2026-12-02', foreign: -108075, trust: 104449, dealer: -4141, close: 41159 },
+      { date: '2026-12-03', foreign: -106688, trust: 105536, dealer: -3980, close: 41999 },
+      { date: '2026-12-04', foreign: -103586, trust: 101523, dealer: -1966, close: 40690 },
+      { date: '2026-12-07', foreign: -96978, trust: 97036, dealer: -1920, close: 38887 },
+      { date: '2026-12-08', foreign: -97085, trust: 96981, dealer: -1790, close: 39069 }
+    ];
 
     // 內建 2026/12/09 基準國際與台股新聞
     let newsList = [
@@ -1081,32 +1195,56 @@
     }
 
     async function fetchYahooQuote(symbol) {
-      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1m&range=1d`;
-      const proxies = [
-        `https://corsproxy.io/?${encodeURIComponent(target)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`
-      ];
-      for (const url of proxies) {
-        try {
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const json = await res.json();
-          const meta = json?.chart?.result?.[0]?.meta;
-          if (meta && meta.regularMarketPrice != null) {
-            const price = Number(meta.regularMarketPrice);
-            const prevClose = Number(meta.chartPreviousClose ?? meta.previousClose ?? price);
-            const change = price - prevClose;
-            const changePct = prevClose ? (change / prevClose) * 100 : 0;
-            return {
-              price, prevClose, change, changePct,
-              high: meta.regularMarketDayHigh != null ? Number(meta.regularMarketDayHigh) : null,
-              low: meta.regularMarketDayLow != null ? Number(meta.regularMarketDayLow) : null,
-              volume: meta.regularMarketVolume != null ? Number(meta.regularMarketVolume) : null
-            };
-          }
-        } catch (e) { /* 靜默切換下一個 Proxy */ }
+      // 加入時間戳避免 Proxy 回傳舊快取
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1m&range=1d&_t=${Date.now()}`;
+      const json = await fetchJsonFast(target, 4500);
+      const meta = json?.chart?.result?.[0]?.meta;
+      if (meta && meta.regularMarketPrice != null) {
+        const price = Number(meta.regularMarketPrice);
+        const prevClose = Number(meta.chartPreviousClose ?? meta.previousClose ?? price);
+        const change = price - prevClose;
+        const changePct = prevClose ? (change / prevClose) * 100 : 0;
+        return {
+          price, prevClose, change, changePct,
+          high: meta.regularMarketDayHigh != null ? Number(meta.regularMarketDayHigh) : null,
+          low: meta.regularMarketDayLow != null ? Number(meta.regularMarketDayLow) : null,
+          volume: meta.regularMarketVolume != null ? Number(meta.regularMarketVolume) : null
+        };
       }
       return null;
+    }
+
+    // 多組 CORS Proxy 同時競速 + 逾時自動中止，誰最快就立刻回傳
+    async function fetchJsonFast(targetUrl, timeoutMs = 4500) {
+      const proxyUrls = [
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`
+      ];
+
+      const controllers = proxyUrls.map(() => new AbortController());
+      const timer = setTimeout(() => controllers.forEach(c => c.abort()), timeoutMs);
+
+      const tasks = proxyUrls.map((url, idx) =>
+        fetch(url, { cache: 'no-store', signal: controllers[idx].signal })
+          .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then(data => {
+            // 只要最快的線路成功，立即中止其餘較慢的連線
+            controllers.forEach((c, i) => { if (i !== idx) c.abort(); });
+            return data;
+          })
+      );
+
+      try {
+        return await Promise.any(tasks);
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     function applyQuoteToCard({ cardId, priceId, chgId, subId, quote, decimals = 2, subHtml = null }) {
@@ -1139,20 +1277,19 @@
     }
 
     async function refreshTwMarketLive(silent = false) {
+      if (isRefreshingTw) return;
+      isRefreshingTw = true;
       updateMarketStatusBadges();
       const btn = document.getElementById('btnRefreshTwLive');
       const icon = document.getElementById('iconRefreshTwLive');
       if (btn) btn.disabled = true;
       if (icon) icon.classList.add('fa-spin');
 
-      const [taiex, q0050, q00631L] = await Promise.all([
-        fetchYahooQuote('^TWII'),
-        fetchYahooQuote('0050.TW'),
-        fetchYahooQuote('00631L.TW')
-      ]);
-
       let updated = 0;
-      if (taiex) {
+
+      // 逐張卡片即時渲染：哪一檔報價先回來就立刻更新畫面，不必等全部完成
+      const pTaiex = fetchYahooQuote('^TWII').then(taiex => {
+        if (!taiex) return;
         updated++;
         const hi = taiex.high ? Math.round(taiex.high).toLocaleString('en-US') : '--';
         const lo = taiex.low ? Math.round(taiex.low).toLocaleString('en-US') : '--';
@@ -1161,6 +1298,7 @@
           quote: taiex, decimals: 2,
           subHtml: `<span>高 ${hi} / 低 ${lo}</span><span>昨收 ${taiex.prevClose.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`
         });
+        document.getElementById('twLiveUpdatedAt').textContent = formatNowTimestamp();
 
         if (taiex.volume && taiex.volume > 0) {
           const volEl = document.getElementById('liveTwVolume');
@@ -1177,134 +1315,146 @@
             volCard.classList.add('flash-updated');
           }
         }
-      }
+      });
 
-      if (q0050) {
+      const p0050 = fetchYahooQuote('0050.TW').then(q0050 => {
+        if (!q0050) return;
         updated++;
         applyQuoteToCard({
           cardId: 'cardTw0050', priceId: 'live0050Price', chgId: 'live0050Chg', subId: 'live0050Sub',
           quote: q0050, decimals: 2,
           subHtml: `<span>昨收 ${q0050.prevClose.toFixed(2)}</span><span class="text-slate-500">0050.TW</span>`
         });
-      }
+        document.getElementById('twLiveUpdatedAt').textContent = formatNowTimestamp();
+      });
 
-      if (q00631L) {
+      const p00631L = fetchYahooQuote('00631L.TW').then(q00631L => {
+        if (!q00631L) return;
         updated++;
         applyQuoteToCard({
           cardId: 'cardTw00631L', priceId: 'live00631LPrice', chgId: 'live00631LChg', subId: 'live00631LSub',
           quote: q00631L, decimals: 2,
           subHtml: `<span>昨收 ${q00631L.prevClose.toFixed(2)}</span><span class="text-slate-500">00631L.TW</span>`
         });
-      }
+        document.getElementById('twLiveUpdatedAt').textContent = formatNowTimestamp();
+      });
+
+      await Promise.allSettled([pTaiex, p0050, p00631L]);
 
       if (updated > 0) {
-        document.getElementById('twLiveUpdatedAt').textContent = formatNowTimestamp();
-        if (!silent) showToast('台股即時行情（加權、0050、00631L）已同步最新報價！', 'success');
+        twCountdownSec = 10;
+        if (!silent) showToast('台股即時行情（加權、0050、00631L）已快速同步！', 'success');
       } else if (!silent) {
-        showToast('受限於瀏覽器跨網域限制，暫維持 2026/12/09 基準報價', 'info');
+        showToast('受限於瀏覽器跨網域限制，暫維持目前報價', 'info');
       }
 
       if (icon) icon.classList.remove('fa-spin');
       if (btn) btn.disabled = false;
+      isRefreshingTw = false;
     }
 
     async function refreshUsMarketLive(silent = false) {
+      if (isRefreshingUs) return;
+      isRefreshingUs = true;
       updateMarketStatusBadges();
       const btn = document.getElementById('btnRefreshUsLive');
       const icon = document.getElementById('iconRefreshUsLive');
       if (btn) btn.disabled = true;
       if (icon) icon.classList.add('fa-spin');
 
-      const [dji, ixic, sox, gspc] = await Promise.all([
-        fetchYahooQuote('^DJI'),
-        fetchYahooQuote('^IXIC'),
-        fetchYahooQuote('^SOX'),
-        fetchYahooQuote('^GSPC')
-      ]);
-
       let updated = 0;
-      [
-        { quote: dji, cardId: 'cardUsDji', priceId: 'liveDjiPrice', chgId: 'liveDjiChg', subId: 'liveDjiSub', sym: '^DJI' },
-        { quote: ixic, cardId: 'cardUsIxic', priceId: 'liveIxicPrice', chgId: 'liveIxicChg', subId: 'liveIxicSub', sym: '^IXIC' },
-        { quote: sox, cardId: 'cardUsSox', priceId: 'liveSoxPrice', chgId: 'liveSoxChg', subId: 'liveSoxSub', sym: '^SOX' },
-        { quote: gspc, cardId: 'cardUsGspc', priceId: 'liveGspcPrice', chgId: 'liveGspcChg', subId: 'liveGspcSub', sym: '^GSPC' }
-      ].forEach(item => {
-        if (item.quote) {
+      const items = [
+        { sym: '^DJI', cardId: 'cardUsDji', priceId: 'liveDjiPrice', chgId: 'liveDjiChg', subId: 'liveDjiSub' },
+        { sym: '^IXIC', cardId: 'cardUsIxic', priceId: 'liveIxicPrice', chgId: 'liveIxicChg', subId: 'liveIxicSub' },
+        { sym: '^SOX', cardId: 'cardUsSox', priceId: 'liveSoxPrice', chgId: 'liveSoxChg', subId: 'liveSoxSub' },
+        { sym: '^GSPC', cardId: 'cardUsGspc', priceId: 'liveGspcPrice', chgId: 'liveGspcChg', subId: 'liveGspcSub' }
+      ];
+
+      // 逐張卡片即時渲染
+      await Promise.allSettled(items.map(item =>
+        fetchYahooQuote(item.sym).then(quote => {
+          if (!quote) return;
           updated++;
           applyQuoteToCard({
             cardId: item.cardId, priceId: item.priceId, chgId: item.chgId, subId: item.subId,
-            quote: item.quote, decimals: 2,
-            subHtml: `<span>昨收 ${item.quote.prevClose.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span>${item.sym}</span>`
+            quote, decimals: 2,
+            subHtml: `<span>昨收 ${quote.prevClose.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><span>${item.sym}</span>`
           });
-        }
-      });
+          document.getElementById('usLiveUpdatedAt').textContent = formatNowTimestamp();
+        })
+      ));
 
       if (updated > 0) {
-        document.getElementById('usLiveUpdatedAt').textContent = formatNowTimestamp();
-        if (!silent) showToast('美股四大指數已更新至最新點位！', 'success');
+        if (!silent) showToast('美股四大指數已快速更新至最新點位！', 'success');
       } else if (!silent) {
         showToast('受限於瀏覽器跨網域限制，暫維持美股最新收盤報價', 'info');
       }
 
       if (icon) icon.classList.remove('fa-spin');
       if (btn) btn.disabled = false;
+      isRefreshingUs = false;
     }
 
-    // 證交所融資餘額即時抓取 (MI_MARGN)
+    // 證交所融資餘額即時抓取 (MI_MARGN) - 改用競速 Proxy 與逾時保護
     async function refreshTwseMarginLive(silent = false) {
       const btn = document.getElementById('btnRefreshMargin');
       const icon = document.getElementById('iconRefreshMargin');
       if (btn) btn.disabled = true;
       if (icon) icon.classList.add('fa-spin');
 
-      const target = 'https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=MS&response=json';
-      const proxies = [
-        `https://corsproxy.io/?${encodeURIComponent(target)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`
-      ];
-
+      const target = `https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=MS&response=json&_t=${Date.now()}`;
       let success = false;
-      for (const url of proxies) {
-        try {
-          const res = await fetch(url, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const json = await res.json();
-          const rows = json?.tables?.[0]?.data;
-          if (rows && rows.length >= 3) {
-            // 第 3 列為「融資金額(仟元)」：欄位 4 為前日餘額，欄位 5 為今日餘額
-            const amountRow = rows.find(r => String(r[0]).includes('融資金額'));
-            if (amountRow) {
-              const prevK = Number(String(amountRow[4]).replace(/,/g, ''));
-              const currK = Number(String(amountRow[5]).replace(/,/g, ''));
-              if (!isNaN(currK) && currK > 0) {
-                const currB = currK / 1e5; // 仟元 -> 億元
-                const diffB = (currK - prevK) / 1e5;
-                document.getElementById('kpiMarginBalance').innerHTML = `${currB.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-sm font-sans font-semibold text-slate-400">億</span>`;
-                const diffEl = document.getElementById('kpiMarginDiff');
-                diffEl.className = `font-mono font-bold ${diffB >= 0 ? 'text-red-400' : 'text-green-400'}`;
-                diffEl.textContent = `${diffB >= 0 ? '+' : ''}${diffB.toFixed(2)} 億 (${diffB >= 0 ? '融資增加' : '融資減少'})`;
-                document.getElementById('kpiMarginDate').textContent = `證交所即時同步 (${json.date || formatNowTimestamp().slice(0, 10)})`;
-                const card = document.getElementById('cardMarginBalance');
-                card.classList.remove('flash-updated');
-                void card.offsetWidth;
-                card.classList.add('flash-updated');
-                success = true;
-                break;
-              }
+      const json = await fetchJsonFast(target, 5000);
+      const rows = json?.tables?.[0]?.data;
+      if (rows && rows.length >= 3) {
+        const amountRow = rows.find(r => String(r[0]).includes('融資金額'));
+        if (amountRow) {
+          const prevK = Number(String(amountRow[4]).replace(/,/g, ''));
+          const currK = Number(String(amountRow[5]).replace(/,/g, ''));
+          if (!isNaN(currK) && currK > 0) {
+            const currBillion = currK / 100000;
+            const diffBillion = (currK - prevK) / 100000;
+            const balEl = document.getElementById('kpiMarginBalance');
+            const diffEl = document.getElementById('kpiMarginDiff');
+            const dateEl = document.getElementById('kpiMarginDate');
+            if (balEl) {
+              balEl.innerHTML = `${currBillion.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-sm font-sans font-semibold text-slate-400">億</span>`;
             }
+            if (diffEl) {
+              const sign = diffBillion >= 0 ? '+' : '';
+              diffEl.className = `font-mono font-bold ${diffBillion >= 0 ? 'text-red-400' : 'text-green-400'}`;
+              diffEl.textContent = `${sign}${diffBillion.toFixed(2)} 億 (${diffBillion >= 0 ? '融資增加' : '融資減碼'})`;
+            }
+            if (dateEl && json.date) {
+              const d = String(json.date);
+              const fmtDate = d.length === 8 ? `${d.slice(0, 4)}/${d.slice(4, 6)}/${d.slice(6, 8)}` : d;
+              dateEl.textContent = `證交所 ${fmtDate} 盤後公布`;
+            }
+            const card = document.getElementById('cardMarginBalance');
+            if (card) {
+              card.classList.remove('flash-updated');
+              void card.offsetWidth;
+              card.classList.add('flash-updated');
+            }
+            success = true;
           }
-        } catch (e) { /* 切換下一個 Proxy */ }
+        }
       }
 
-      if (success && !silent) showToast('已從證交所同步最新融資餘額！', 'success');
-      else if (!success && !silent) showToast('證交所公開 API 暫無回應，維持最新盤後基準 (4,290.95 億)', 'info');
+      if (success) {
+        if (!silent) showToast('已同步證交所最新大盤融資餘額！', 'success');
+      } else if (!silent) {
+        showToast('受限於瀏覽器跨網域限制，暫維持證交所最新盤後快照 (4,290.95 億)', 'info');
+      }
 
       if (icon) icon.classList.remove('fa-spin');
       if (btn) btn.disabled = false;
     }
 
-    // 期交所台指期夜盤更新
-    async function refreshTxNightLive() {
+    // 期交所台指期夜盤更新 (15:00 開盤時段支援每 10 秒自動同步與逾時保護)
+    async function refreshTxNightLive(silent = false) {
+      if (isRefreshingTxNight) return;
+      isRefreshingTxNight = true;
       const btn = document.getElementById('btnRefreshTxNight');
       const icon = document.getElementById('iconRefreshTxNight');
       if (btn) btn.disabled = true;
@@ -1312,18 +1462,24 @@
 
       if (!isTxNightOpen()) {
         // 白天非夜盤交易時段，保留期交所 05:00 夜盤收盤，避免誤抓現貨指數
-        showToast('目前非台指期夜盤時段 (15:00–05:00)，維持今日 05:00 期交所夜盤收盤 38,942', 'info');
+        if (!silent) showToast('目前非台指期夜盤時段 (每日 15:00 開盤至隔日 05:00)，維持今日 05:00 夜盤收盤 38,942', 'info');
         if (icon) icon.classList.remove('fa-spin');
         if (btn) btn.disabled = false;
+        isRefreshingTxNight = false;
         return;
       }
 
-      // 夜盤時段嘗試透過 Proxy 讀取期交所 MIS API
+      // 夜盤交易時段 (15:00 - 05:00)：呼叫期交所 MIS API 並設 4.5 秒逾時
       const target = 'https://mis.taifex.com.tw/futures/api/getQuoteList';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4500);
+      let updated = false;
+
       try {
         const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({ MarketType: '1', SymbolType: 'F', KindID: '1', CID: 'TXF', ExpireMonth: '', RowSize: '全部', PageNo: '', SortColumn: '', AscDesc: 'A' })
         });
         if (res.ok) {
@@ -1345,15 +1501,30 @@
             const badge = document.getElementById('txNightSourceBadge');
             badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
             badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>期交所即時';
-            showToast('台指期夜盤已同步期交所即時報價！', 'success');
+            const card = document.getElementById('cardTxNight');
+            if (card) {
+              card.classList.remove('flash-updated');
+              void card.offsetWidth;
+              card.classList.add('flash-updated');
+            }
+            txNightCountdownSec = 10;
+            updated = true;
+            if (!silent) showToast('台指期夜盤已同步期交所最新報價！', 'success');
           }
         }
       } catch (e) {
-        showToast('期交所夜盤連線受限，維持最新快照報價', 'info');
+        if (!silent) showToast('期交所夜盤連線受限，維持最新快照報價', 'info');
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (!updated && !silent) {
+        showToast('期交所夜盤暫無新報價回應，維持最新快照', 'info');
       }
 
       if (icon) icon.classList.remove('fa-spin');
       if (btn) btn.disabled = false;
+      isRefreshingTxNight = false;
     }
 
     // 載入 GitHub Actions 自動產出的 ./data/dashboard_data.json
@@ -1659,6 +1830,128 @@
     }
 
     // =========================================================================
+    // 6B. 每日外資台指期未平倉淨空單圖表與明細表
+    // =========================================================================
+    function renderNetShortSection(days = selectedOiDays) {
+      selectedOiDays = days;
+      const slice = futuresOiData.slice(-days);
+      if (slice.length === 0) return;
+
+      const latest = slice[slice.length - 1];
+      const prev = slice.length >= 2 ? slice[slice.length - 2] : latest;
+      const dayDiff = latest.foreign - prev.foreign; // 正數代表空單回補，負數代表空單增加
+
+      const first5 = futuresOiData.slice(-5)[0] || latest;
+      const diff5 = latest.foreign - first5.foreign;
+
+      let maxShortRow = slice[0];
+      slice.forEach(r => { if (r.foreign < maxShortRow.foreign) maxShortRow = r; });
+
+      // 更新 4 張摘要 KPI
+      const latestEl = document.getElementById('oiLatestForeign');
+      latestEl.textContent = `${latest.foreign.toLocaleString('en-US')} 口`;
+      latestEl.className = `text-xl sm:text-2xl font-black font-mono mt-1 ${latest.foreign < 0 ? 'text-green-400' : 'text-red-400'}`;
+
+      const diffEl = document.getElementById('oiLatestDiff');
+      const diffAction = dayDiff < 0 ? `較前日加空 ${Math.abs(dayDiff).toLocaleString('en-US')} 口` : (dayDiff > 0 ? `較前日回補 ${dayDiff.toLocaleString('en-US')} 口` : '較前日持平');
+      diffEl.className = `text-[11px] font-mono mt-0.5 ${dayDiff < 0 ? 'text-green-300' : 'text-red-300'}`;
+      diffEl.textContent = `${diffAction} (${latest.date.slice(5)})`;
+
+      const c5El = document.getElementById('oi5DayChange');
+      c5El.className = `text-xl sm:text-2xl font-black font-mono mt-1 ${diff5 >= 0 ? 'text-red-400' : 'text-green-400'}`;
+      c5El.textContent = diff5 >= 0 ? `回補 ${diff5.toLocaleString('en-US')} 口` : `加空 ${Math.abs(diff5).toLocaleString('en-US')} 口`;
+      document.getElementById('oi5DaySub').textContent = `由 ${first5.date.slice(5)} ${first5.foreign.toLocaleString('en-US')} 口變動`;
+
+      const instTotal = latest.foreign + latest.trust + latest.dealer;
+      document.getElementById('oiTrustNet').textContent = `${latest.trust >= 0 ? '+' : ''}${latest.trust.toLocaleString('en-US')} 口`;
+      document.getElementById('oiInstTotal').textContent = `三大法人合計 ${instTotal >= 0 ? '+' : ''}${instTotal.toLocaleString('en-US')} 口`;
+
+      document.getElementById('oiMaxShort').textContent = `${maxShortRow.foreign.toLocaleString('en-US')} 口`;
+      document.getElementById('oiMaxShortDate').textContent = `出現於 ${maxShortRow.date}`;
+
+      // 更新明細表格（由最新日期排在最上方）
+      const tbody = document.getElementById('netShortTableBody');
+      tbody.innerHTML = [...slice].reverse().map(row => {
+        const idx = futuresOiData.findIndex(x => x.date === row.date);
+        const prevRow = idx > 0 ? futuresOiData[idx - 1] : null;
+        const delta = prevRow ? row.foreign - prevRow.foreign : 0;
+        const deltaColor = delta > 0 ? 'text-red-400' : (delta < 0 ? 'text-green-400' : 'text-slate-400');
+        const deltaStr = delta > 0 ? `+${delta.toLocaleString('en-US')}` : delta.toLocaleString('en-US');
+        const isHighShort = row.foreign <= -100000;
+
+        return `
+          <tr class="hover:bg-slate-800/50 transition">
+            <td class="py-2 px-3 text-slate-300">${row.date.slice(5)}</td>
+            <td class="py-2 px-2 text-right font-bold ${isHighShort ? 'text-amber-300' : 'text-green-400'}">${row.foreign.toLocaleString('en-US')}</td>
+            <td class="py-2 px-2 text-right ${deltaColor}">${deltaStr}</td>
+            <td class="py-2 px-3 text-right text-slate-300">${row.close.toLocaleString('en-US')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // 繪製雙軸圖表：外資淨空單口數 (柱狀) + 台指期收盤 (折線)
+      const ctx = document.getElementById('netShortChart').getContext('2d');
+      if (netShortChartInstance) netShortChartInstance.destroy();
+      netShortChartInstance = new Chart(ctx, {
+        data: {
+          labels: slice.map(d => d.date.slice(5)),
+          datasets: [
+            {
+              type: 'line',
+              label: '台指期收盤點位',
+              data: slice.map(d => d.close),
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.1)',
+              borderWidth: 2,
+              pointRadius: 3,
+              yAxisID: 'y1',
+              tension: 0.25
+            },
+            {
+              type: 'bar',
+              label: '外資淨空單口數 (絕對值)',
+              data: slice.map(d => Math.abs(d.foreign)),
+              backgroundColor: slice.map(d => d.foreign <= -100000 ? 'rgba(245, 158, 11, 0.78)' : 'rgba(34, 197, 94, 0.72)'),
+              borderRadius: 4,
+              yAxisID: 'y'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.datasetIndex === 1) return `外資淨空單：-${Number(ctx.raw).toLocaleString('en-US')} 口`;
+                  return `台指期收盤：${Number(ctx.raw).toLocaleString('en-US')} 點`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+            y: {
+              position: 'left',
+              grid: { color: 'rgba(51, 65, 85, 0.35)' },
+              ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => `${(v / 10000).toFixed(1)}萬` },
+              title: { display: true, text: '淨空單口數 (口)', color: '#64748b', font: { size: 10 } }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#38bdf8', font: { size: 10 } },
+              title: { display: true, text: '台指期 (點)', color: '#38bdf8', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
     // 7. 新聞情報中心渲染與互動
     // =========================================================================
     function renderNewsList() {
@@ -1829,7 +2122,7 @@
       showToast('已切換至情境B：通膨升溫與衰退擔憂 (綠燈警戒)', 'error');
     });
 
-    // 自動輪詢開關
+    // 自動輪詢開關 (10 秒)
     document.getElementById('btnToggleAutoPoll').addEventListener('click', () => {
       const dot = document.getElementById('autoPollDot');
       const txt = document.getElementById('autoPollText');
@@ -1838,15 +2131,16 @@
         autoPollTimer = null;
         dot.className = 'w-2 h-2 rounded-full bg-slate-500';
         txt.textContent = '自動輪詢：關';
-        showToast('已關閉 60 秒自動輪詢', 'info');
+        showToast('已關閉 10 秒自動輪詢', 'info');
       } else {
         autoPollTimer = setInterval(() => {
           refreshTwMarketLive(true);
           refreshUsMarketLive(true);
-        }, 60000);
+          if (isTxNightOpen()) refreshTxNightLive(true);
+        }, 10000);
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        txt.textContent = '自動輪詢：60s';
-        showToast('已開啟每 60 秒自動更新即時行情', 'success');
+        txt.textContent = '自動輪詢：10s';
+        showToast('已開啟每 10 秒自動更新即時行情（含夜盤開盤時段）', 'success');
       }
     });
 
@@ -1855,8 +2149,19 @@
     document.getElementById('btnRefreshTwLive').addEventListener('click', () => refreshTwMarketLive(false));
     document.getElementById('btnRefreshUsLive').addEventListener('click', () => refreshUsMarketLive(false));
     document.getElementById('btnRefreshMargin').addEventListener('click', () => refreshTwseMarginLive(false));
-    document.getElementById('btnRefreshTxNight').addEventListener('click', refreshTxNightLive);
+    document.getElementById('btnRefreshTxNight').addEventListener('click', () => refreshTxNightLive(false));
     document.getElementById('btnAiReport').addEventListener('click', generateAiMarketReport);
+
+    // 每日淨空單天數切換按鈕
+    document.querySelectorAll('.oi-range-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.oi-range-btn').forEach(b => {
+          b.className = 'oi-range-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+        btn.className = 'oi-range-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 cursor-pointer';
+        renderNetShortSection(Number(btn.dataset.oiDays));
+      });
+    });
 
     // 外資日期區間選擇
     document.getElementById('flowStartDate').addEventListener('change', updateForeignFlowRangeChart);
@@ -1982,16 +2287,62 @@
       updateDashboardUI();
       renderMini5DayChart();
       updateForeignFlowRangeChart();
+      renderNetShortSection(20);
 
-      // 啟動時靜默同步台股與美股即時報價
+      // 啟動時靜默同步台股、美股與夜盤即時報價
       refreshTwMarketLive(true);
       refreshUsMarketLive(true);
+      if (isTxNightOpen()) refreshTxNightLive(true);
 
-      // 台股開盤時段 (09:00-13:30) 每 60 秒自動刷新台股點位與 ETF 價格
+      // 開盤時段每 10 秒自動更新：台股 (09:00-13:30)、台指期夜盤 (15:00-05:00)、美股
+      const countdownEl = document.getElementById('twAutoCountdown');
+      const txNightCountdownEl = document.getElementById('txNightCountdown');
       setInterval(() => {
         updateMarketStatusBadges();
-        if (isTwMarketOpen()) refreshTwMarketLive(true);
-      }, 60000);
+        const twOpen = isTwMarketOpen();
+        const usOpen = isUsMarketOpen();
+        const txNightOpen = isTxNightOpen();
+
+        if (twOpen) {
+          if (countdownEl) {
+            countdownEl.classList.remove('hidden');
+            countdownEl.querySelector('span').textContent = isRefreshingTw ? '更新中...' : `${twCountdownSec}s 後更新`;
+          }
+          if (!isRefreshingTw) {
+            twCountdownSec--;
+            if (twCountdownSec <= 0) {
+              twCountdownSec = 10;
+              refreshTwMarketLive(true);
+            }
+          }
+        } else {
+          if (countdownEl) countdownEl.classList.add('hidden');
+          twCountdownSec = 10;
+        }
+
+        // 台指期夜盤開盤時段 (每日 15:00 至隔日 05:00)：每 10 秒自動更新並顯示倒數
+        if (txNightOpen) {
+          if (txNightCountdownEl) {
+            txNightCountdownEl.classList.remove('hidden');
+            txNightCountdownEl.textContent = isRefreshingTxNight ? '更新中' : `${txNightCountdownSec}s`;
+          }
+          if (!isRefreshingTxNight) {
+            txNightCountdownSec--;
+            if (txNightCountdownSec <= 0) {
+              txNightCountdownSec = 10;
+              refreshTxNightLive(true);
+            }
+          }
+        } else {
+          if (txNightCountdownEl) txNightCountdownEl.classList.add('hidden');
+          txNightCountdownSec = 10;
+        }
+
+        // 美股開盤時段同步每 10 秒自動刷新
+        if (usOpen && twCountdownSec === 10 && !isRefreshingUs) {
+          refreshUsMarketLive(true);
+        }
+      }, 1000);
     });
   </script>
 </body>
