@@ -1,0 +1,33 @@
+name: Update Dashboard Data
+
+on:
+  schedule:
+    # UTC 22:00 = 台灣時間 (UTC+8) 每天早上 06:00
+    - cron: '0 22 * * *'
+  # 允許在 GitHub 網頁上手動點擊按鈕立即執行
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run data fetch script
+        run: python scripts/fetch_data.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/dashboard_data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update dashboard data" && git push)
