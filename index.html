@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全球政經與台股三個月動能燈號儀表板</title>
+  <title>全球政經與台股三個月動能燈號儀表板｜ETF 策略決策終端</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js -->
@@ -52,7 +52,6 @@
     .flash-updated {
       animation: flashUpdate 1.1s ease-out;
     }
-    /* 自訂捲軸 */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0b1120; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -72,7 +71,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">全球政經與台股三個月動能燈號儀表板</h1>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">全球政經與台美股 ETF 動能決策儀表板</h1>
           <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
             <span id="dataSourceBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
               <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
@@ -91,7 +90,7 @@
           <svg id="iconGlobalRefresh" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          即時更新資料
+          即時更新全部
         </button>
 
         <button id="btnTogglePolling" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
@@ -105,6 +104,13 @@
         </button>
       </div>
     </div>
+
+    <!-- 重大總經事件倒數條 (Event Risk Calendar) -->
+    <div class="bg-slate-950/90 border-t border-slate-800/70">
+      <div id="eventCountdownBar" class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-slate-300">
+        <!-- 由 JS 動態計算填入 -->
+      </div>
+    </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -112,7 +118,7 @@
     <!-- ==================== 區塊 1：台股盤中即時行情看板 ==================== -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
           <span class="text-lg">⚡</span>
           <h2 class="text-base sm:text-lg font-extrabold text-white">台股即時行情看板</h2>
           <span id="twMarketStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -201,12 +207,12 @@
       </div>
     </section>
 
-    <!-- ==================== 區塊 2：美股四大指數即時點位 ==================== -->
+    <!-- ==================== 區塊 2：美股四大指數 + 機構資金溫度計 ==================== -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <span class="text-lg">🇺🇸</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">美股四大指數即時點位</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">美股四大指數與全球資金溫度計</h2>
           <span id="usMarketStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
             最新收盤 / 盤中報價
           </span>
@@ -219,8 +225,8 @@
         </div>
       </div>
 
+      <!-- 美股四大指數 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- 道瓊工業指數 -->
         <div id="cardUsDji" class="glass-card rounded-2xl p-4 transition">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-semibold text-slate-400">道瓊工業指數</span>
@@ -231,7 +237,6 @@
           <div id="usDjiPrev" class="text-[11px] font-mono text-slate-500 mt-2">昨收 44,883.11</div>
         </div>
 
-        <!-- 那斯達克指數 -->
         <div id="cardUsIxic" class="glass-card rounded-2xl p-4 transition">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-semibold text-slate-400">那斯達克指數</span>
@@ -242,7 +247,6 @@
           <div id="usIxicPrev" class="text-[11px] font-mono text-slate-500 mt-2">昨收 19,859.77</div>
         </div>
 
-        <!-- 費城半導體指數 -->
         <div id="cardUsSox" class="glass-card rounded-2xl p-4 transition">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-semibold text-slate-400">費城半導體指數</span>
@@ -253,7 +257,6 @@
           <div id="usSoxPrev" class="text-[11px] font-mono text-slate-500 mt-2">昨收 5,066.27</div>
         </div>
 
-        <!-- S&P 500 -->
         <div id="cardUsGspc" class="glass-card rounded-2xl p-4 transition">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-semibold text-slate-400">S&amp;P 500 指數</span>
@@ -264,24 +267,81 @@
           <div id="usGspcPrev" class="text-[11px] font-mono text-slate-500 mt-2">昨收 6,090.27</div>
         </div>
       </div>
+
+      <!-- 機構必看「資金溫度計」三大領先指標 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        <!-- US 10Y -->
+        <div id="cardUs10y" class="glass-card rounded-2xl p-4 border-sky-500/20 flex flex-col justify-between transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300">🌡️ 美國 10 年期公債殖利率</span>
+            <span id="us10yStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">中性微壓估值</span>
+          </div>
+          <div class="flex items-baseline justify-between my-2">
+            <div class="flex items-baseline gap-2">
+              <span id="us10yVal" class="text-2xl font-black font-mono text-white">4.22%</span>
+              <span id="us10yChange" class="text-xs font-mono font-bold text-amber-300">▲ 0.04</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500">^TNX</span>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            &lt;4.0% 利多科技股估值｜&gt;4.5% 壓抑 0050/QQQ、美債 TLT 具息收保護
+          </div>
+        </div>
+
+        <!-- VIX -->
+        <div id="cardVix" class="glass-card rounded-2xl p-4 border-sky-500/20 flex flex-col justify-between transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300">🌡️ VIX 市場恐慌指數</span>
+            <span id="vixStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">低波穩健區</span>
+          </div>
+          <div class="flex items-baseline justify-between my-2">
+            <div class="flex items-baseline gap-2">
+              <span id="vixVal" class="text-2xl font-black font-mono text-white">14.85</span>
+              <span id="vixChange" class="text-xs font-mono font-bold text-amber-300">▲ 0.62 (+4.36%)</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500">^VIX</span>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            &lt;15 留意高檔自滿｜&gt;25～30 常為市值型 ETF 左側分批買點
+          </div>
+        </div>
+
+        <!-- USD/TWD -->
+        <div id="cardUsdTwd" class="glass-card rounded-2xl p-4 border-sky-500/20 flex flex-col justify-between transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300">🌡️ 美元兌台幣匯率 (USD/TWD)</span>
+            <span id="usdTwdStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">台幣偏弱外資觀望</span>
+          </div>
+          <div class="flex items-baseline justify-between my-2">
+            <div class="flex items-baseline gap-2">
+              <span id="usdTwdVal" class="text-2xl font-black font-mono text-white">32.48</span>
+              <span id="usdTwdChange" class="text-xs font-mono font-bold text-amber-300">▲ 0.06 (+0.19%)</span>
+            </div>
+            <span class="text-[10px] font-mono text-slate-500">TWD=X</span>
+          </div>
+          <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            匯率走貶常伴隨外資提款台股；轉升破 32.0 為紅燈行情最強確認訊號
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== 區塊 3：三色動能燈號主視覺 + 五大維度雷達圖 ==================== -->
+    <!-- ==================== 區塊 3：三色動能燈號 + 多空歸因計分板 + 五大雷達圖 ==================== -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- 三色燈號主卡 -->
-      <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+      <div class="lg:col-span-7 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">3-Month Momentum Forecast</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">3-Month Momentum &amp; Attribution Engine</span>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">未來三個月台股動能預估燈號</h2>
           </div>
           <button id="btnAiSummary" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white shadow-lg shadow-indigo-500/20 transition">
-            ✨ AI 綜合盤勢解讀
+            ✨ AI 盤勢與 ETF 再平衡報告
           </button>
         </div>
 
         <!-- 燈號座與分數 -->
-        <div class="my-6 flex flex-col sm:flex-row items-center gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-6">
           <div class="flex items-center gap-4 px-5 py-4 rounded-2xl bg-slate-950/90 border border-slate-800 shadow-inner">
             <div class="flex flex-col items-center gap-1.5">
               <div id="lampRed" class="w-12 h-12 rounded-full bg-red-950/60 border-2 border-red-900/50 transition-all duration-300"></div>
@@ -303,14 +363,12 @@
               <span class="text-sm font-semibold text-slate-400">/ 100 分</span>
             </div>
             <div id="signalTitle" class="text-lg font-extrabold text-blue-300 mt-1">藍燈：溫和持平・區間震盪</div>
-            <p id="signalDesc" class="text-xs text-slate-400 mt-1 leading-relaxed">
-              台灣 AI 供應鏈基本面強勁，但受美國通膨黏著度與外資高檔調節拉鋸，預估未來三個月呈高檔箱型整理。
-            </p>
+            <p id="signalDesc" class="text-xs text-slate-400 mt-1 leading-relaxed"></p>
           </div>
         </div>
 
         <!-- 三燈機率分佈條 -->
-        <div class="space-y-2">
+        <div class="space-y-1.5">
           <div class="flex justify-between text-xs font-mono">
             <span class="text-red-400 font-semibold">紅燈上漲機率 <span id="probRedText">28%</span></span>
             <span class="text-blue-400 font-semibold">藍燈持平機率 <span id="probBlueText">48%</span></span>
@@ -321,27 +379,139 @@
             <div id="probBlueBar" class="bg-blue-500 h-full transition-all duration-500" style="width: 48%"></div>
             <div id="probGreenBar" class="bg-green-500 h-full transition-all duration-500" style="width: 24%"></div>
           </div>
-          <div class="text-[11px] text-slate-500 flex justify-between pt-1">
-            <span>燈號規則：≥62 分 紅燈（強勢上漲）｜42–61 分 藍燈（溫和持平）｜&lt;42 分 綠燈（下跌風險高）</span>
+          <div class="text-[11px] text-slate-500">
+            燈號規則：≥62 分 紅燈（強勢上漲）｜42–61 分 藍燈（溫和持平）｜&lt;42 分 綠燈（下跌風險高）
           </div>
+        </div>
+
+        <!-- 基本面 vs. 籌碼面背離自動診斷卡 -->
+        <div id="divergenceBox" class="rounded-xl p-3.5 bg-slate-900/90 border border-blue-500/30 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="divergenceTitle" class="text-xs font-extrabold text-sky-300">【系統診斷：基本面偏多 × 籌碼面偏空 → 高檔區間震盪】</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">自動多空歸因引擎</span>
+          </div>
+          <p id="divergenceText" class="text-xs text-slate-300 leading-relaxed"></p>
         </div>
       </div>
 
-      <!-- 五大維度雷達圖 -->
-      <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h3 class="text-sm font-extrabold text-white">五大政經與籌碼動能雷達</h3>
-            <p class="text-[11px] text-slate-400">美國總經權重佔比最高（即時連動下方模擬器與新聞）</p>
-          </div>
+      <!-- 右欄：五大維度雷達圖 + 多空歸因計分板 -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 class="text-sm font-extrabold text-white">五大政經與籌碼動能雷達</h3>
+          <p class="text-[11px] text-slate-400">結合美國總經、資金溫度計、台股籌碼與國際新聞</p>
         </div>
-        <div class="relative flex-1 min-h-[250px] flex items-center justify-center">
+        <div class="relative h-[205px] flex items-center justify-center">
           <canvas id="radarChart"></canvas>
+        </div>
+        <!-- 多空歸因計分板 -->
+        <div class="border-t border-slate-800 pt-3 space-y-2">
+          <div class="text-xs font-bold text-slate-300 flex items-center justify-between">
+            <span>⚖️ 本次燈號多空歸因明細</span>
+            <span class="text-[10px] text-slate-500 font-mono">基準 50 分起算</span>
+          </div>
+          <div id="attributionList" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 區塊 4：台美核心總經與籌碼 8 大 KPI 戰情面板 ==================== -->
+    <!-- ==================== 區塊 4：台美股 ETF 動態配置建議 & 互動式資金試算器 ==================== -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5 border-sky-500/30">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Dynamic ETF Allocation Strategy</span>
+          <h2 class="text-lg sm:text-xl font-black text-white mt-0.5 flex items-center gap-2">
+            <span>🧭</span> 台美股 ETF 動態配置建議與資金試算器
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">嚴格連動目前紅／藍／綠燈號，自動調整股債現金比與 00631L 槓桿紀律（拖動下方模擬器即時重算）</p>
+        </div>
+        <div id="etfModeBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-500/20 text-blue-300 border border-blue-500/40">
+          目前模式：🔵 藍燈平衡防禦（股 55% / 債與現金 45%）
+        </div>
+      </div>
+
+      <!-- 股債比例條 + 00631L 槓桿紀律警示 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-6 space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-sky-300">股票 / 成長型 ETF：<span id="allocEqPct">55%</span></span>
+            <span class="text-amber-300">高息防禦 / 債券 / 類現金：<span id="allocDefPct">45%</span></span>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden flex">
+            <div id="allocEqBar" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-full transition-all duration-500" style="width: 55%"></div>
+            <div id="allocDefBar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full transition-all duration-500" style="width: 45%"></div>
+          </div>
+        </div>
+        <div id="leverageAlertBox" class="lg:col-span-6 rounded-xl px-3.5 py-2.5 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+          <!-- 00631L 槓桿紀律提示 -->
+        </div>
+      </div>
+
+      <!-- 互動式資金配置試算器控制列 -->
+      <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <label for="calcCapital" class="text-xs font-bold text-slate-300">預計投入資金</label>
+            <input id="calcCapital" type="number" min="1" step="10" value="100" class="w-28 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono font-bold text-sky-300 focus:border-sky-500 focus:outline-none" />
+            <select id="calcCurrency" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="TWD_W">萬元 (台幣)</option>
+              <option value="USD">美元 (USD)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button data-market-pref="BOTH" class="market-pref-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white">台美雙配置 50/50</button>
+            <button data-market-pref="TW" class="market-pref-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">純台股 ETF</button>
+            <button data-market-pref="US" class="market-pref-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">純美股 ETF</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400 font-mono">
+          匯率試算基準：<span id="calcFxRate">32.48</span> TWD/USD
+        </div>
+      </div>
+
+      <!-- 動態 ETF 配置建議卡片 -->
+      <div id="etfAllocationGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <div class="text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+        <span>⚠️ 免責警語：以上為模型化資產配置參考框架，非個別投資邀約；實際比例請依個人風險承受度、現金流需求與投資年限調整。</span>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 5：核心台美股 ETF 即時位階與季線 (60MA) 乖離率戰情表 ==================== -->
+    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>📐</span> 核心台美股 ETF 即時位階與季線 (60MA) 乖離率戰情表
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">自動抓取近 60 日交易收盤價計算季線乖離率，一眼判斷目前 ETF 屬於「短線過熱」、「合理分批」或「超跌折價」</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400 font-mono">更新：<span id="etfTableUpdatedAt">2026-12-09 基準</span></span>
+          <button id="btnRefreshEtfTable" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
+            <span>↻ 抓取最新 60MA 乖離</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-900/95 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-2.5 px-3.5">市場 / 代號</th>
+              <th class="py-2.5 px-3.5">ETF 名稱與角色</th>
+              <th class="py-2.5 px-3.5 text-right font-mono">最新報價</th>
+              <th class="py-2.5 px-3.5 text-right font-mono">當日漲跌</th>
+              <th class="py-2.5 px-3.5 text-right font-mono">季線 (60MA)</th>
+              <th class="py-2.5 px-3.5 text-right font-mono">季線乖離率</th>
+              <th class="py-2.5 px-3.5 text-center">位階判讀與進場紀律</th>
+            </tr>
+          </thead>
+          <tbody id="etfValuationBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 6：台美核心總經與籌碼 8 大 KPI 戰情面板 ==================== -->
     <section class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
@@ -501,7 +671,7 @@
       </div>
     </section>
 
-    <!-- ==================== 區塊 5：每日外資台指期未平倉淨空單追蹤 ==================== -->
+    <!-- ==================== 區塊 7：每日外資台指期未平倉淨空單追蹤 ==================== -->
     <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -517,7 +687,6 @@
         </div>
       </div>
 
-      <!-- 淨空單摘要卡片 -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5">
           <div class="text-[11px] text-slate-400">最新外資淨空單 (12/08)</div>
@@ -541,7 +710,6 @@
         </div>
       </div>
 
-      <!-- 雙軸圖表 + 明細表 -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-7 h-[270px]">
           <canvas id="oiChart"></canvas>
@@ -562,7 +730,7 @@
       </div>
     </section>
 
-    <!-- ==================== 區塊 6：2026/1/1 以來外資買賣超累計與自訂區間分析 ==================== -->
+    <!-- ==================== 區塊 8：2026/1/1 以來外資買賣超累計與自訂區間分析 ==================== -->
     <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -614,14 +782,14 @@
       </div>
     </section>
 
-    <!-- ==================== 區塊 7：美國經濟情境模擬器 ==================== -->
+    <!-- ==================== 區塊 9：美國經濟情境模擬器 ==================== -->
     <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
-            <span>🎛️</span> 美國經濟變數情境模擬器（即時連動台股燈號）
+            <span>🎛️</span> 美國經濟變數情境模擬器（即時連動燈號與 ETF 資金配置）
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">調整美國聯準會利率、通膨、就業與 AI 資本支出，測試未來三個月台股紅藍綠燈變化</p>
+          <p class="text-xs text-slate-400 mt-0.5">調整美國聯準會利率、通膨、就業與 AI 資本支出，即時觀察燈號、多空歸因與台美 ETF 建議比例變化</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnPresetBase" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40 hover:bg-blue-500/30 transition">基準情境（藍燈）</button>
@@ -669,7 +837,7 @@
       </div>
     </section>
 
-    <!-- ==================== 區塊 8：世界各國財經新聞情報收集中心 ==================== -->
+    <!-- ==================== 區塊 10：世界各國財經新聞情報收集中心 ==================== -->
     <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -683,7 +851,6 @@
         </button>
       </div>
 
-      <!-- 篩選列 -->
       <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-800">
         <div id="countryFilters" class="flex flex-wrap items-center gap-1.5">
           <button data-country="ALL" class="country-btn px-3 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white">全部國家</button>
@@ -702,14 +869,13 @@
         </div>
       </div>
 
-      <!-- 新聞列表 -->
       <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-900 mt-8">
-    本儀表板資料與燈號預估僅供總經與籌碼研究參考，不構成任何投資買賣建議。即時報價透過專屬 Cloudflare Worker 代理同步 Yahoo Finance、證交所與期交所公開資訊。
+    本儀表板資料、燈號預估與台美股 ETF 配置模型僅供總經與籌碼研究參考，不構成任何投資買賣建議。即時報價透過專屬 Cloudflare Worker 代理同步 Yahoo Finance、證交所與期交所公開資訊。
   </footer>
 
   <!-- ==================== Modal 1：API Key 與專屬代理設定 ==================== -->
@@ -792,15 +958,15 @@
     </div>
   </div>
 
-  <!-- ==================== Modal 3：AI 綜合盤勢報告 ==================== -->
+  <!-- ==================== Modal 3：AI 綜合盤勢與 ETF 再平衡報告 ==================== -->
   <div id="aiSummaryModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl max-w-2xl w-full p-5 space-y-4 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-extrabold text-white">✨ Gemini AI 未來三個月台股盤勢與操作報告</h3>
+        <h3 class="text-base font-extrabold text-white">✨ Gemini AI 未來三個月盤勢與台美股 ETF 再平衡報告</h3>
         <button data-close="aiSummaryModal" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
       <div id="aiSummaryContent" class="flex-1 overflow-y-auto text-sm text-slate-200 leading-relaxed whitespace-pre-line bg-slate-950/60 p-4 rounded-xl border border-slate-800">
-        正在彙整最新總經數據與新聞情資...
+        正在彙整最新總經數據、資金溫度計與台美 ETF 位階...
       </div>
       <div class="flex justify-end">
         <button data-close="aiSummaryModal" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">關閉視窗</button>
@@ -820,7 +986,7 @@
     const LS_MODEL_KEY = 'tw_dashboard_gemini_model';
     const LS_PROXY_KEY = 'tw_dashboard_custom_proxy';
 
-    // ★ 已綁定您的專屬 Cloudflare Worker 高速代理，徹底解決手機與電腦跨網域限制
+    // ★ 已綁定您的專屬 Cloudflare Worker 高速代理
     const DEFAULT_CUSTOM_PROXY_URL = 'https://tw-stock-proxy.qvyway.workers.dev/?url=';
     let preferredProxyIdx = -1;
 
@@ -840,10 +1006,29 @@
     // 模擬器狀態（預設 2026/12 基準藍燈）
     const simState = { fed: 45, cpi: 48, eco: 60, ai: 74 };
 
-    // 篩選與圖表狀態
+    // 資金溫度計即時狀態
+    const liquidityState = {
+      us10y: 4.22,
+      vix: 14.85,
+      usdTwd: 32.48
+    };
+
+    // 籌碼基準狀態（供多空歸因與診斷使用）
+    const chipState = {
+      twPmi: 51.4,
+      usPmi: 48.4,
+      foreignNetShort: -97085,
+      maintRatio: 160.64,
+      ytdForeignBillion: -34976.86
+    };
+
+    // 篩選、試算器與圖表狀態
+    let currentSignalScore = 52;
+    let currentAttributionItems = [];
     let filterCountry = 'ALL';
     let filterSentiment = 'ALL';
     let oiRangeDays = 10;
+    let calcMarketPref = 'BOTH'; // 'BOTH' | 'TW' | 'US'
     let radarChartInstance = null;
     let fiveDayChartInstance = null;
     let oiChartInstance = null;
@@ -856,9 +1041,10 @@
     let isRefreshingTw = false;
     let isRefreshingUs = false;
     let isRefreshingTxNight = false;
+    let isRefreshingEtfTable = false;
 
     // =========================================================================
-    // 2. 內建 2026/12/09 基準資料（新聞、連五日外資、2026 全年外資、每日淨空單）
+    // 2. 內建 2026/12/09 基準資料（新聞、外資、淨空單、核心 ETF 60MA 基準）
     // =========================================================================
     let newsList = [
       { id: 'n1', country: 'US', title: '美國 11 月非農新增 22.7 萬人優於預期，市場收斂明年初降息幅度', summary: '勞動市場維持韌性，美債殖利率短線反彈，壓抑高估值科技股動能。', source: 'Reuters', date: '2026-12-09', impact: -7, enabled: true, url: '' },
@@ -873,7 +1059,6 @@
       { id: 'n10', country: 'US', title: '美股財報季科技巨頭毛利率穩健，S&P 500 維持歷史高檔震盪', summary: '美股高檔換手格局下，台股易呈現類股輪動與區間整理走勢。', source: 'CNBC', date: '2026-12-09', impact: 4, enabled: true, url: '' }
     ];
 
-    // 近五日真實外資買賣超（億元，合計 -497.51 億）
     let fiveDayForeign = [
       { date: '12/02', val: -124.30 },
       { date: '12/03', val: +86.15 },
@@ -882,7 +1067,6 @@
       { date: '12/08', val: -249.46 }
     ];
 
-    // 每日外資台指期未平倉淨空單（截至 2026/12/08，共 20 個交易日）
     const dailyOpenInterest = [
       { date: '11/11', net: -92410, close: 38210 },
       { date: '11/12', net: -95120, close: 38045 },
@@ -906,15 +1090,23 @@
       { date: '12/08', net: -97085, close: 38977 }
     ];
 
-    // 生成 2026/01/02 ~ 2026/12/08 交易日外資買賣超序列，精準對齊 YTD = -34,976.86 億與近五日明細
+    // 核心台美 ETF 季線乖離率戰情表基準資料
+    const etfValuationList = [
+      { market: 'TW', symbol: '0050.TW', code: '0050', name: '元大台灣50', role: '台股核心市值', price: 90.10, changePct: -1.31, ma60: 88.20 },
+      { market: 'TW', symbol: '00631L.TW', code: '00631L', name: '元大台灣50正2', role: '2X 順勢槓桿', price: 23.98, changePct: -2.84, ma60: 23.10 },
+      { market: 'TW', symbol: '00713.TW', code: '00713', name: '元大台灣高息低波', role: '台股防禦高息', price: 55.80, changePct: -0.36, ma60: 55.40 },
+      { market: 'TW', symbol: '00679B.TW', code: '00679B', name: '元大美債20年', role: '長天期避險美債', price: 29.85, changePct: -0.25, ma60: 30.60 },
+      { market: 'US', symbol: 'VOO', code: 'VOO', name: 'Vanguard S&P 500', role: '美股核心大盤', price: 556.20, changePct: -0.61, ma60: 541.50 },
+      { market: 'US', symbol: 'QQQ', code: 'QQQ', name: 'Invesco 那斯達克100', role: '美股大型科技', price: 521.40, changePct: -0.63, ma60: 503.80 },
+      { market: 'US', symbol: 'SMH', code: 'SMH', name: 'VanEck 半導體 ETF', role: 'AI 算力晶片進攻', price: 254.60, changePct: +0.83, ma60: 248.10 },
+      { market: 'US', symbol: 'TLT', code: 'TLT', name: 'iShares 20年美債', role: '美股降息避險債', price: 91.45, changePct: -0.42, ma60: 94.20 },
+      { market: 'US', symbol: 'SGOV', code: 'SGOV', name: '0-3個月超短美債', role: '類現金高息停泊', price: 100.42, changePct: +0.02, ma60: 100.40 }
+    ];
+
     function build2026ForeignFlowSeries() {
       const targetTotal = -34976.86;
       const lastFiveMap = {
-        '2026-12-02': -124.30,
-        '2026-12-03': 86.15,
-        '2026-12-04': -168.40,
-        '2026-12-05': -41.50,
-        '2026-12-08': -249.46
+        '2026-12-02': -124.30, '2026-12-03': 86.15, '2026-12-04': -168.40, '2026-12-05': -41.50, '2026-12-08': -249.46
       };
       const days = [];
       const start = new Date('2026-01-02T00:00:00');
@@ -924,7 +1116,6 @@
         seed = (seed * 1664525 + 1013904223) % 4294967296;
         return seed / 4294967296;
       };
-
       for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
         const wd = d.getDay();
         if (wd === 0 || wd === 6) continue;
@@ -936,15 +1127,11 @@
           days.push({ date: iso, val, fixed: false });
         }
       }
-
-      // 校準非固定日的總和，使全年累計精準等於 -34,976.86 億
       const fixedSum = days.filter(x => x.fixed).reduce((s, x) => s + x.val, 0);
       const flexDays = days.filter(x => !x.fixed);
       const flexSum = flexDays.reduce((s, x) => s + x.val, 0);
       const diffPerDay = (targetTotal - fixedSum - flexSum) / flexDays.length;
       flexDays.forEach(x => { x.val = Number((x.val + diffPerDay).toFixed(2)); });
-
-      // 消除微小四捨五入誤差
       const finalSum = days.reduce((s, x) => s + x.val, 0);
       flexDays[0].val = Number((flexDays[0].val + (targetTotal - finalSum)).toFixed(2));
       return days;
@@ -953,7 +1140,7 @@
     let foreignFlowData = build2026ForeignFlowSeries();
 
     // =========================================================================
-    // 3. 工具函式：Toast、Modal、時間、開盤判斷、智慧型代理請求
+    // 3. 工具函式與智慧型代理請求
     // =========================================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
@@ -973,12 +1160,8 @@
       }, 3200);
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function formatNowTimestamp() {
       const now = new Date();
@@ -993,7 +1176,6 @@
       return { day: twDate.getDay(), hour: twDate.getHours(), min: twDate.getMinutes(), sec: twDate.getSeconds() };
     }
 
-    // 判斷台股現貨是否開盤（週一~五 09:00 ~ 13:30）
     function isTwMarketOpen() {
       const { day, hour, min } = getTaipeiTimeParts();
       if (day === 0 || day === 6) return false;
@@ -1001,7 +1183,6 @@
       return mins >= 9 * 60 && mins <= 13 * 60 + 30;
     }
 
-    // 判斷台指期夜盤是否開盤（週一~五 15:00 ~ 23:59 或 週二~六 00:00 ~ 05:00）
     function isTxNightOpen() {
       const { day, hour } = getTaipeiTimeParts();
       if (day >= 1 && day <= 5 && hour >= 15) return true;
@@ -1009,7 +1190,6 @@
       return false;
     }
 
-    // 判斷美股是否開盤（台北時間約 21:30 ~ 05:00）
     function isUsMarketOpen() {
       const { day, hour, min } = getTaipeiTimeParts();
       const mins = hour * 60 + min;
@@ -1032,9 +1212,7 @@
 
     function updateApiKeyStatusUI() {
       const hasKey = Boolean(getSavedApiKey());
-      const dot = document.getElementById('apiKeyDot');
-      dot.className = hasKey ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
-
+      document.getElementById('apiKeyDot').className = hasKey ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
       const proxy = getCustomProxyUrl();
       const pBadge = document.getElementById('proxyStatusBadge');
       if (proxy) {
@@ -1046,9 +1224,32 @@
       }
     }
 
+    // 重大總經事件倒數條
+    function renderEventCountdownBar() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const events = [
+        { icon: '🇺🇸', name: '美國 11 月 CPI 公布', date: '2026-12-10', note: '留意通膨黏著度' },
+        { icon: '🇹🇼', name: '12 月台指期貨結算', date: '2026-12-16', note: '外資空單轉倉動向' },
+        { icon: '🏦', name: 'Fed FOMC 利率決議', date: '2026-12-17', note: '點陣圖與鮑爾談話' },
+        { icon: '⚡', name: '台積電 Q4 法說會', date: '2027-01-14', note: '2027 資本支出指引' }
+      ];
+      const bar = document.getElementById('eventCountdownBar');
+      const itemsHtml = events.map(ev => {
+        const target = new Date(ev.date + 'T00:00:00');
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        let badge = '';
+        if (diffDays < 0) badge = '<span class="text-slate-500">已結束</span>';
+        else if (diffDays === 0) badge = '<span class="text-red-400 font-extrabold animate-pulse">就是今天！</span>';
+        else if (diffDays <= 3) badge = `<span class="text-amber-300 font-extrabold">倒數 ${diffDays} 天</span>`;
+        else badge = `<span class="text-sky-300 font-bold">倒數 ${diffDays} 天</span>`;
+        return `<div class="flex items-center gap-1.5"><span>${ev.icon}</span><span class="font-semibold text-slate-200">${ev.name}</span>${badge}<span class="hidden md:inline text-slate-500">(${ev.date.slice(5)})</span></div>`;
+      }).join('<span class="text-slate-700">|</span>');
+      bar.innerHTML = `<span class="text-sky-400 font-extrabold">📅 事件風險日曆：</span>${itemsHtml}`;
+    }
+
     const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 
-    // 智慧型跨網域請求：優先走專屬 Cloudflare Worker，失敗才退回公開代理
     async function fetchJsonFast(targetUrl, timeoutMs = 8000, postBody = null) {
       const customProxy = getCustomProxyUrl();
       if (customProxy) {
@@ -1061,9 +1262,7 @@
             : { cache: 'no-store', signal: controller.signal };
           const res = await fetch(`${customProxy}${sep}${encodeURIComponent(targetUrl)}`, opts);
           if (res.ok) return await res.json();
-        } catch (e) {
-          // 專屬代理異常時往下嘗試公開備援
-        } finally {
+        } catch (e) {} finally {
           clearTimeout(timer);
         }
       }
@@ -1135,8 +1334,24 @@
       return null;
     }
 
+    async function fetchYahooHistory60MA(symbol) {
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=4mo&_t=${Date.now()}`;
+      const json = await fetchJsonFast(target, 8000);
+      const result = json?.chart?.result?.[0];
+      if (!result) return null;
+      const meta = result.meta || {};
+      const closes = (result.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && !isNaN(v));
+      if (closes.length < 10) return null;
+      const price = meta.regularMarketPrice != null ? Number(meta.regularMarketPrice) : closes[closes.length - 1];
+      const prevClose = closes.length >= 2 ? closes[closes.length - 2] : (meta.chartPreviousClose || price);
+      const changePct = prevClose ? ((price - prevClose) / prevClose) * 100 : 0;
+      const last60 = closes.slice(-60);
+      const ma60 = last60.reduce((s, v) => s + v, 0) / last60.length;
+      return { price, changePct, ma60 };
+    }
+
     // =========================================================================
-    // 4. 即時報價抓取：台股看板、美股四大指數、證交所融資、期交所夜盤、GitHub JSON
+    // 4. 即時報價更新（台股、美股、資金溫度計、ETF 60MA、融資、夜盤、GitHub JSON）
     // =========================================================================
     function updateMarketStatusBadges() {
       const twOpen = isTwMarketOpen();
@@ -1249,6 +1464,48 @@
       isRefreshingTw = false;
     }
 
+    function updateLiquidityBadges() {
+      // US 10Y
+      const b10 = document.getElementById('us10yStatusBadge');
+      if (liquidityState.us10y >= 4.5) {
+        b10.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30';
+        b10.textContent = '高利率壓抑估值';
+      } else if (liquidityState.us10y <= 4.0) {
+        b10.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        b10.textContent = '寬鬆利多成長股';
+      } else {
+        b10.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        b10.textContent = '中性微壓估值';
+      }
+
+      // VIX
+      const bVix = document.getElementById('vixStatusBadge');
+      if (liquidityState.vix >= 25) {
+        bVix.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30';
+        bVix.textContent = '高檔恐慌・分批抄底區';
+      } else if (liquidityState.vix >= 18) {
+        bVix.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        bVix.textContent = '波動升溫警戒';
+      } else {
+        bVix.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        bVix.textContent = '低波穩健區';
+      }
+
+      // USD/TWD
+      const bFx = document.getElementById('usdTwdStatusBadge');
+      if (liquidityState.usdTwd >= 32.5) {
+        bFx.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30';
+        bFx.textContent = '台幣偏貶外資壓力';
+      } else if (liquidityState.usdTwd <= 31.8) {
+        bFx.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        bFx.textContent = '台幣強升外資回流';
+      } else {
+        bFx.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        bFx.textContent = '台幣區間外資觀望';
+      }
+      document.getElementById('calcFxRate').textContent = liquidityState.usdTwd.toFixed(2);
+    }
+
     async function refreshUsMarketLive(silent = false) {
       if (isRefreshingUs) return;
       isRefreshingUs = true;
@@ -1262,9 +1519,9 @@
         { sym: '^GSPC', p: 'usGspcPrice', c: 'usGspcChange', prev: 'usGspcPrev', card: 'cardUsGspc' }
       ];
       let updated = 0;
-      const stagger = getCustomProxyUrl() ? 0 : 200;
+      const stagger = getCustomProxyUrl() ? 0 : 180;
 
-      await Promise.allSettled(items.map((item, idx) =>
+      const idxPromises = items.map((item, idx) =>
         sleepMs(stagger * idx).then(() => fetchYahooQuote(item.sym)).then(q => {
           if (!q) return;
           updated++;
@@ -1277,17 +1534,79 @@
           document.getElementById(item.prev).textContent = `昨收 ${q.prevClose.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
           flashCard(item.card);
         })
-      ));
+      );
 
+      // 同步抓取資金溫度計 3 指標 (^TNX, ^VIX, TWD=X)
+      const p10y = sleepMs(stagger * 4).then(() => fetchYahooQuote('^TNX')).then(q => {
+        if (!q) return;
+        updated++;
+        liquidityState.us10y = q.price;
+        document.getElementById('us10yVal').textContent = `${q.price.toFixed(2)}%`;
+        document.getElementById('us10yChange').textContent = `${q.change >= 0 ? '▲' : '▼'} ${Math.abs(q.change).toFixed(2)}`;
+        flashCard('cardUs10y');
+      });
+
+      const pVix = sleepMs(stagger * 5).then(() => fetchYahooQuote('^VIX')).then(q => {
+        if (!q) return;
+        updated++;
+        liquidityState.vix = q.price;
+        document.getElementById('vixVal').textContent = q.price.toFixed(2);
+        document.getElementById('vixChange').textContent = formatChangeText(q.change, q.changePct, 2);
+        flashCard('cardVix');
+      });
+
+      const pFx = sleepMs(stagger * 6).then(() => fetchYahooQuote('TWD=X')).then(q => {
+        if (!q) return;
+        updated++;
+        liquidityState.usdTwd = q.price;
+        document.getElementById('usdTwdVal').textContent = q.price.toFixed(2);
+        document.getElementById('usdTwdChange').textContent = formatChangeText(q.change, q.changePct, 2);
+        flashCard('cardUsdTwd');
+      });
+
+      await Promise.allSettled([...idxPromises, p10y, pVix, pFx]);
       if (updated > 0) {
+        updateLiquidityBadges();
+        recalculateSignal();
         document.getElementById('usMarketUpdatedAt').textContent = formatNowTimestamp();
-        if (!silent) showToast(`美股四大指數已更新（同步 ${updated} 檔）`, 'success');
+        if (!silent) showToast(`美股四大指數與資金溫度計已更新（同步 ${updated} 項）`, 'success');
       } else if (!silent) {
         showToast('美股即時報價連線受限，維持最新收盤資料', 'info');
       }
 
       if (!silent) btn.textContent = '↻ 即時更新';
       isRefreshingUs = false;
+    }
+
+    async function refreshEtfValuationTable(silent = false) {
+      if (isRefreshingEtfTable) return;
+      isRefreshingEtfTable = true;
+      const btn = document.getElementById('btnRefreshEtfTable');
+      if (!silent) btn.textContent = '計算 60MA 中...';
+
+      let updated = 0;
+      const stagger = getCustomProxyUrl() ? 40 : 220;
+
+      await Promise.allSettled(etfValuationList.map((etf, idx) =>
+        sleepMs(stagger * idx).then(() => fetchYahooHistory60MA(etf.symbol)).then(res => {
+          if (!res) return;
+          updated++;
+          etf.price = res.price;
+          etf.changePct = res.changePct;
+          etf.ma60 = res.ma60;
+        })
+      ));
+
+      renderEtfValuationTable();
+      if (updated > 0) {
+        document.getElementById('etfTableUpdatedAt').textContent = formatNowTimestamp();
+        if (!silent) showToast(`已同步 ${updated} 檔台美核心 ETF 最新季線 (60MA) 乖離率！`, 'success');
+      } else if (!silent) {
+        showToast('ETF 歷史線圖同步逾時，維持基準位階資料', 'info');
+      }
+
+      if (!silent) btn.textContent = '↻ 抓取最新 60MA 乖離';
+      isRefreshingEtfTable = false;
     }
 
     async function refreshTwseMarginLive(silent = false) {
@@ -1303,7 +1622,7 @@
             const prevK = Number(String(amountRow[4]).replace(/,/g, ''));
             const currK = Number(String(amountRow[5]).replace(/,/g, ''));
             if (!isNaN(currK) && currK > 0) {
-              const currB = currK / 100000; // 千元 -> 億元
+              const currB = currK / 100000;
               const diffB = (currK - prevK) / 100000;
               document.getElementById('kpiMarginBalance').textContent = currB.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
               const diffEl = document.getElementById('kpiMarginDiff');
@@ -1372,7 +1691,6 @@
       isRefreshingTxNight = false;
     }
 
-    // 載入 GitHub Actions 排程產出的 ./data/dashboard_data.json
     async function loadCloudJson(silent = true) {
       try {
         const res = await fetch(`./data/dashboard_data.json?_t=${Date.now()}`, { cache: 'no-store' });
@@ -1384,7 +1702,7 @@
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>GitHub 自動同步 (${data.updated_at})`;
         }
         if (Array.isArray(data.news) && data.news.length > 0) {
-          const mapped = data.news.map((n, idx) => ({
+          newsList = data.news.map((n, idx) => ({
             id: n.id || `gh_${idx}`,
             country: COUNTRY_META[n.country] ? n.country : (COUNTRY_NAME_TO_CODE[n.region] || 'US'),
             title: n.title || '國際財經快訊',
@@ -1395,7 +1713,6 @@
             enabled: n.enabled !== false,
             url: n.url || ''
           }));
-          newsList = mapped;
           renderNews();
           recalculateSignal();
         }
@@ -1407,26 +1724,91 @@
     }
 
     // =========================================================================
-    // 5. 核心演算法：燈號計算、雷達圖、外資圖表、淨空單圖表、新聞渲染
+    // 5. 核心演算法：燈號計算、多空歸因計分板、背離診斷、動態 ETF 配置
     // =========================================================================
     function recalculateSignal() {
-      // 美國總經基底分數（佔 65%）
-      const usMacroScore = simState.fed * 0.28 + simState.cpi * 0.22 + simState.eco * 0.22 + simState.ai * 0.28;
+      // 1. 美國總經與 AI 基底（相對於 50 分的加減點）
+      const fedDelta = Math.round((simState.fed - 50) * 0.28);
+      const cpiDelta = Math.round((simState.cpi - 50) * 0.22);
+      const ecoDelta = Math.round((simState.eco - 50) * 0.22);
+      const aiDelta  = Math.round((simState.ai - 50) * 0.30);
 
-      // 納入計算的新聞加權影響（佔 35%）
+      // 2. 國際新聞加權貢獻
       const activeNews = newsList.filter(n => n.enabled);
-      let weightedImpact = 0;
-      let totalWeight = 0;
+      let weightedImpact = 0, totalWeight = 0;
       activeNews.forEach(n => {
         const w = (COUNTRY_META[n.country]?.weight) || 1.0;
         weightedImpact += n.impact * w;
         totalWeight += w;
       });
-      const avgNewsScore = totalWeight > 0 ? 50 + (weightedImpact / totalWeight) * 2.4 : 50;
-      const clampedNews = Math.max(10, Math.min(95, avgNewsScore));
+      const newsDelta = totalWeight > 0 ? Math.round((weightedImpact / totalWeight) * 1.1) : 0;
 
-      // 綜合分數 (0 ~ 100)
-      const score = Math.round(Math.max(5, Math.min(98, usMacroScore * 0.65 + clampedNews * 0.35)));
+      // 3. 台灣基本面 (PMI) 與真實籌碼面 (外資淨空單、資金溫度計) 歸因
+      const pmiDelta = chipState.twPmi >= 50 ? +5 : -5;
+      const oiDelta = chipState.foreignNetShort <= -90000 ? -8 : (chipState.foreignNetShort <= -60000 ? -4 : +2);
+      const liqDelta = (liquidityState.us10y >= 4.5 ? -3 : (liquidityState.us10y <= 4.0 ? +3 : -1))
+                     + (liquidityState.usdTwd >= 32.5 ? -2 : (liquidityState.usdTwd <= 31.8 ? +3 : 0));
+
+      const rawScore = 50 + fedDelta + cpiDelta + ecoDelta + aiDelta + newsDelta + pmiDelta + oiDelta + liqDelta;
+      const score = Math.round(Math.max(8, Math.min(96, rawScore)));
+      currentSignalScore = score;
+
+      // 組合多空歸因明細
+      currentAttributionItems = [
+        { label: '美國 AI 資本支出', val: aiDelta },
+        { label: 'Fed 利率與流動性', val: fedDelta },
+        { label: '美國通膨 CPI 受控', val: cpiDelta },
+        { label: '美國景氣軟著陸', val: ecoDelta },
+        { label: `台灣 PMI (${chipState.twPmi})`, val: pmiDelta },
+        { label: '外資期貨淨空單', val: oiDelta },
+        { label: '美債/匯率溫度計', val: liqDelta },
+        { label: '國際財經新聞情緒', val: newsDelta }
+      ];
+
+      // 渲染多空歸因計分板
+      const attrEl = document.getElementById('attributionList');
+      attrEl.innerHTML = currentAttributionItems.map(item => {
+        const isPos = item.val > 0;
+        const isNeg = item.val < 0;
+        const badgeCls = isPos
+          ? 'text-red-400 bg-red-500/10 border-red-500/25'
+          : (isNeg ? 'text-green-400 bg-green-500/10 border-green-500/25' : 'text-slate-400 bg-slate-800/70 border-slate-700');
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-slate-800/80">
+            <span class="text-slate-300 truncate">${item.label}</span>
+            <span class="font-mono font-bold px-1.5 py-0.5 rounded border text-[10px] ${badgeCls}">${item.val > 0 ? '+' : ''}${item.val}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 自動生成「基本面 vs. 籌碼面背離診斷」
+      const fundScore = simState.ai * 0.55 + simState.eco * 0.45;
+      const chipAndLiqScore = 50 + oiDelta * 2 + liqDelta * 2 + fedDelta;
+      const divBox = document.getElementById('divergenceBox');
+      const divTitle = document.getElementById('divergenceTitle');
+      const divText = document.getElementById('divergenceText');
+
+      if (score >= 62) {
+        divBox.className = 'rounded-xl p-3.5 bg-red-950/25 border border-red-500/35 space-y-1.5';
+        divTitle.className = 'text-xs font-extrabold text-red-300';
+        divTitle.textContent = '【系統診斷：基本面與資金面共振偏多 → 趨勢上攻格局】';
+        divText.textContent = `AI 資本支出動能 (${simState.ai}) 與美國寬鬆預期同步轉強，抵銷外資避險空單壓力。建議順勢提高股票型 ETF 比重（0050 / VOO / QQQ），並可酌量配置 00631L 擴大波段報酬。`;
+      } else if (score >= 42) {
+        divBox.className = 'rounded-xl p-3.5 bg-blue-950/25 border border-blue-500/35 space-y-1.5';
+        divTitle.className = 'text-xs font-extrabold text-sky-300';
+        if (fundScore >= 60 && chipAndLiqScore < 48) {
+          divTitle.textContent = '【系統診斷：基本面偏多 × 籌碼面偏空 → 高檔區間震盪】';
+          divText.textContent = `台灣製造業 PMI (${chipState.twPmi}) 與 AI 出口維持擴張，但外資期貨淨空單高達 ${chipState.foreignNetShort.toLocaleString()} 口且美債殖利率 (${liquidityState.us10y.toFixed(2)}%) 壓抑估值，屬於「業績好但資金避險」的整理盤。最忌追高槓桿，宜以原型 ETF 分批承接並搭配高息／美債防禦。`;
+        } else {
+          divTitle.textContent = '【系統診斷：多空訊號均衡拉鋸 → 溫和箱型整理】';
+          divText.textContent = `美台總經與資金流動性維持中性平衡，預估未來三個月指數上下空間受限。建議維持股債平衡配置，以定期定額與低波高息 ETF 為主。`;
+        }
+      } else {
+        divBox.className = 'rounded-xl p-3.5 bg-green-950/25 border border-green-500/35 space-y-1.5';
+        divTitle.className = 'text-xs font-extrabold text-green-300';
+        divTitle.textContent = '【系統診斷：總經逆風 × 籌碼鬆動 → 下行修正風險偏高】';
+        divText.textContent = `美國利率緊縮或通膨壓力升高，疊加外資現貨提款與高額期貨空單避險，下檔風險大於上檔空間。建議大幅降碼槓桿與高估值科技股，將資金停泊於短天期美債 (SGOV/00865B) 與長債避險，靜待 VIX > 25 或融資維持率洗出超跌買點。`;
+      }
 
       // 三燈機率分配
       let pRed, pBlue, pGreen;
@@ -1437,8 +1819,7 @@
       } else if (score >= 42) {
         pBlue = 44 + Math.round((10 - Math.abs(score - 52)) * 1.2);
         const rem = 100 - pBlue;
-        pRed = Math.round(rem * ((score - 35) / 35));
-        pRed = Math.max(10, Math.min(rem - 10, pRed));
+        pRed = Math.max(10, Math.min(rem - 10, Math.round(rem * ((score - 35) / 35))));
         pGreen = 100 - pBlue - pRed;
       } else {
         pGreen = Math.min(82, 48 + Math.round((42 - score) * 1.1));
@@ -1463,19 +1844,19 @@
         scoreEl.className = 'text-5xl font-black font-mono text-red-400';
         titleEl.className = 'text-lg font-extrabold text-red-400 mt-1';
         titleEl.textContent = '紅燈：上漲動能強・多頭趨勢明確';
-        descEl.textContent = '美國流動性預期寬鬆加上 AI 供應鏈資本支出強勁，預估未來三個月台股具備顯著上攻動能，拉回可偏多看待。';
+        descEl.textContent = '美國流動性寬鬆加上 AI 供應鏈資本支出強勁，預估未來三個月台股具備顯著上攻動能。';
       } else if (score >= 42) {
         lampBlue.className = 'w-12 h-12 rounded-full bg-blue-500 border-2 border-blue-200 lamp-glow-blue transition-all duration-300';
         scoreEl.className = 'text-5xl font-black font-mono text-blue-400';
         titleEl.className = 'text-lg font-extrabold text-blue-300 mt-1';
         titleEl.textContent = '藍燈：溫和持平・高檔區間震盪';
-        descEl.textContent = '台灣 AI 出口基本面與美國利率、外資避險空單呈現多空拉鋸，預估未來三個月呈溫和整理、個股輪動格局。';
+        descEl.textContent = '台灣 AI 出口基本面與美國利率、外資避險空單呈現多空拉鋸，預估未來三個月呈溫和整理格局。';
       } else {
         lampGreen.className = 'w-12 h-12 rounded-full bg-green-500 border-2 border-green-200 lamp-glow-green transition-all duration-300';
         scoreEl.className = 'text-5xl font-black font-mono text-green-400';
         titleEl.className = 'text-lg font-extrabold text-green-400 mt-1';
         titleEl.textContent = '綠燈：下跌風險偏高・建議提高防禦';
-        descEl.textContent = '美國通膨反彈或緊縮壓力升高，配合外資現貨調節與高檔空單避險，未來三個月修正機率偏高，宜控制槓桿水位。';
+        descEl.textContent = '美國通膨反彈或緊縮壓力升高，配合外資現貨調節與高檔空單避險，未來三個月修正機率偏高。';
       }
 
       scoreEl.textContent = score;
@@ -1488,13 +1869,212 @@
 
       // 更新五大維度雷達圖
       const radarData = [
-        Math.round(simState.fed * 0.6 + simState.cpi * 0.4), // 美國貨幣政策
-        simState.eco,                                         // 美國經濟韌性
-        simState.ai,                                          // 台灣 AI 基本面
-        Math.max(15, Math.min(90, Math.round(clampedNews - 8))), // 外資籌碼動能
-        Math.round((simState.eco + clampedNews) / 2)          // 全球風險偏好
+        Math.round(simState.fed * 0.6 + simState.cpi * 0.4),
+        simState.eco,
+        simState.ai,
+        Math.max(15, Math.min(90, 50 + oiDelta * 3 + newsDelta * 2)),
+        Math.max(15, Math.min(95, 55 + liqDelta * 4 + Math.round((20 - liquidityState.vix) * 1.2)))
       ];
       updateRadarChart(radarData, score);
+
+      // 同步更新台美股 ETF 動態配置與試算器
+      renderEtfStrategy(score);
+    }
+
+    // 動態台美股 ETF 配置模型與資金試算器
+    function renderEtfStrategy(score) {
+      let mode = 'BLUE';
+      if (score >= 62) mode = 'RED';
+      else if (score < 42) mode = 'GREEN';
+
+      const profiles = {
+        RED: {
+          eqPct: 80, defPct: 20,
+          badgeCls: 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-red-500/20 text-red-300 border border-red-500/40',
+          badgeText: '目前模式：🔴 紅燈積極多頭（股 80% / 債與現金 20%）',
+          levCls: 'lg:col-span-6 rounded-xl px-3.5 py-2.5 bg-red-500/10 border border-red-500/30 text-xs text-red-200 leading-relaxed',
+          levText: '⚡ 00631L 槓桿紀律：多頭趨勢明確，可順勢持有 00631L（建議佔總資金 15%~20% 以內），拉回月季線分批偏多操作。',
+          tw: [
+            { code: '0050', name: '元大台灣50', type: '核心市值', pct: 45, reason: '完整參與台積電與權值股主升段' },
+            { code: '00631L', name: '元大台灣50正2', type: '順勢槓桿', pct: 20, reason: '紅燈動能強，放大多頭波段報酬' },
+            { code: '00881', name: '國泰台灣5G+/AI', type: 'AI 半導體衛星', pct: 15, reason: '聚焦台灣 AI 伺服器與晶片鏈' },
+            { code: '00713', name: '元大台灣高息低波', type: '底倉緩衝', pct: 20, reason: '保留防禦緩衝並創造穩定現金流' }
+          ],
+          us: [
+            { code: 'VOO', name: 'Vanguard S&P 500', type: '美股核心大盤', pct: 40, reason: '穩健掌握美國龍頭企業獲利成長' },
+            { code: 'QQQ', name: '那斯達克 100', type: '科技成長進攻', pct: 25, reason: '受惠 AI 雲端巨頭資本支出擴張' },
+            { code: 'SMH', name: 'VanEck 半導體', type: 'AI 算力衛星', pct: 15, reason: '直擊輝達、台積電 ADR 與晶片核心' },
+            { code: 'SGOV', name: '0-3月超短美債', type: '高息現金彈藥', pct: 20, reason: '停泊美元領息，預留拉回加碼子彈' }
+          ]
+        },
+        BLUE: {
+          eqPct: 55, defPct: 45,
+          badgeCls: 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-500/20 text-blue-300 border border-blue-500/40',
+          badgeText: '目前模式：🔵 藍燈平衡防禦（股 55% / 債與現金 45%）',
+          levCls: 'lg:col-span-6 rounded-xl px-3.5 py-2.5 bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed',
+          levText: '⚠️ 00631L 槓桿紀律：藍燈區間震盪盤最容易產生「正2波動耗損」，建議大幅減碼 00631L，換回原型 0050 或低波高息防守。',
+          tw: [
+            { code: '0050', name: '元大台灣50', type: '核心定期定額', pct: 45, reason: '不追高，利用震盪拉回分批累積單位數' },
+            { code: '00713', name: '元大台灣高息低波', type: '防禦核心', pct: 25, reason: '震盪盤抗跌力佳，兼具息收保護' },
+            { code: '00679B', name: '元大美債20年', type: '利率避險債', pct: 20, reason: '平衡股市波動並鎖定殖利率收益' },
+            { code: '00865B', name: '國泰US短期公債', type: '類現金停泊', pct: 10, reason: '保留高流動性資金等待明確方向' }
+          ],
+          us: [
+            { code: 'VOO', name: 'Vanguard S&P 500', type: '美股核心', pct: 40, reason: '分散單一科技股高檔估值震盪風險' },
+            { code: 'SCHD', name: 'Schwab 美國紅利', type: '價值防禦', pct: 20, reason: '高股息價值股在盤整期具下檔支撐' },
+            { code: 'TLT', name: '20年期美國公債', type: '避險配置', pct: 20, reason: '對沖股市回檔與景氣放緩風險' },
+            { code: 'SGOV', name: '0-3月超短美債', type: '類現金停泊', pct: 20, reason: '幾乎無波動領取美元短率，靈活待命' }
+          ]
+        },
+        GREEN: {
+          eqPct: 25, defPct: 75,
+          badgeCls: 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-green-500/20 text-green-300 border border-green-500/40',
+          badgeText: '目前模式：🟢 綠燈避險保本（股 25% / 債與現金 75%）',
+          levCls: 'lg:col-span-6 rounded-xl px-3.5 py-2.5 bg-green-500/10 border border-green-500/30 text-xs text-green-200 leading-relaxed',
+          levText: '🛑 00631L 槓桿紀律：下跌風險偏高，建議出清或嚴控 00631L 曝險！保留充足現金與短債，靜待大盤融資維持率跌破 140% 或 VIX > 30 再左側分批抄底。',
+          tw: [
+            { code: '00865B', name: '國泰US短期公債', type: '防禦類現金', pct: 40, reason: '核心避風港，保留抄底大盤現金實力' },
+            { code: '00679B', name: '元大美債20年', type: '避險長債', pct: 35, reason: '若景氣轉弱引發降息預期具資本利得空間' },
+            { code: '00713', name: '元大台灣高息低波', type: '低波底倉', pct: 15, reason: '保留基本抗跌持股，避免完全踏空' },
+            { code: '0050', name: '元大台灣50', type: '左側觀察倉', pct: 10, reason: '僅保留小額定期定額，靜待超跌訊號加碼' }
+          ],
+          us: [
+            { code: 'SGOV', name: '0-3月超短美債', type: '美元現金堡壘', pct: 45, reason: '極低波動、穩定領息，完美度過修正期' },
+            { code: 'TLT', name: '20年期美國公債', type: '避險資產', pct: 30, reason: '股市恐慌時資金湧入公債具保護效果' },
+            { code: 'VOO', name: 'Vanguard S&P 500', type: '核心觀察倉', pct: 15, reason: '縮減部位，等待季線乖離轉負再加碼' },
+            { code: 'SCHD', name: 'Schwab 美國紅利', type: '價值防禦', pct: 10, reason: '優質現金流企業抗跌性優於高估值科技股' }
+          ]
+        }
+      };
+
+      const p = profiles[mode];
+      const badge = document.getElementById('etfModeBadge');
+      badge.className = p.badgeCls;
+      badge.textContent = p.badgeText;
+      document.getElementById('allocEqPct').textContent = `${p.eqPct}%`;
+      document.getElementById('allocDefPct').textContent = `${p.defPct}%`;
+      document.getElementById('allocEqBar').style.width = `${p.eqPct}%`;
+      document.getElementById('allocDefBar').style.width = `${p.defPct}%`;
+
+      const levBox = document.getElementById('leverageAlertBox');
+      levBox.className = p.levCls;
+      levBox.textContent = p.levText;
+
+      // 依使用者選擇的市場偏好組合 ETF 清單
+      let combined = [];
+      if (calcMarketPref === 'TW') {
+        combined = p.tw.map(x => ({ ...x, market: 'TW', weight: x.pct }));
+      } else if (calcMarketPref === 'US') {
+        combined = p.us.map(x => ({ ...x, market: 'US', weight: x.pct }));
+      } else {
+        // 台美雙配置 50/50（各取前 3 大，精簡至 6 張卡片）
+        const twTop = p.tw.slice(0, 3);
+        const twSum = twTop.reduce((s, x) => s + x.pct, 0);
+        const usTop = p.us.slice(0, 3);
+        const usSum = usTop.reduce((s, x) => s + x.pct, 0);
+        twTop.forEach(x => combined.push({ ...x, market: 'TW', weight: Math.round((x.pct / twSum) * 50) }));
+        usTop.forEach(x => combined.push({ ...x, market: 'US', weight: Math.round((x.pct / usSum) * 50) }));
+        // 微調最後一項確保總和 = 100%
+        const totalW = combined.reduce((s, x) => s + x.weight, 0);
+        if (combined.length > 0) combined[combined.length - 1].weight += (100 - totalW);
+      }
+
+      const capVal = Math.max(0, Number(document.getElementById('calcCapital').value) || 0);
+      const curr = document.getElementById('calcCurrency').value;
+      const fx = liquidityState.usdTwd || 32.48;
+
+      const grid = document.getElementById('etfAllocationGrid');
+      grid.innerHTML = combined.map(item => {
+        const ratio = item.weight / 100;
+        let amountStr = '';
+        let subAmountStr = '';
+        if (curr === 'TWD_W') {
+          const twdW = capVal * ratio;
+          amountStr = `${twdW.toFixed(1)} 萬台幣`;
+          if (item.market === 'US') {
+            const usd = (twdW * 10000) / fx;
+            subAmountStr = `約 $${Math.round(usd).toLocaleString()} USD`;
+          }
+        } else {
+          const usd = capVal * ratio;
+          amountStr = `$${Math.round(usd).toLocaleString()} USD`;
+          if (item.market === 'TW') {
+            const twdW = (usd * fx) / 10000;
+            subAmountStr = `約 ${twdW.toFixed(1)} 萬台幣`;
+          }
+        }
+
+        const marketBadge = item.market === 'TW'
+          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">🇹🇼 台股 ETF</span>'
+          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">🇺🇸 美股 ETF</span>';
+
+        return `
+          <div class="rounded-xl p-4 bg-slate-900/80 border border-slate-800 hover:border-sky-500/40 transition flex flex-col justify-between space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  ${marketBadge}
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${item.type}</span>
+                </div>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                  <span class="text-base font-black font-mono text-white">${item.code}</span>
+                  <span class="text-xs font-semibold text-slate-400 truncate">${item.name}</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-black font-mono text-sky-400">${item.weight}%</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">${item.reason}</p>
+            <div class="pt-2 border-t border-slate-800/80 flex items-baseline justify-between">
+              <span class="text-[11px] text-slate-500">建議投入金額</span>
+              <div class="text-right">
+                <span class="text-sm font-black font-mono text-emerald-400">${amountStr}</span>
+                ${subAmountStr ? `<div class="text-[10px] font-mono text-slate-500">${subAmountStr}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 渲染核心台美 ETF 季線 (60MA) 乖離率戰情表
+    function renderEtfValuationTable() {
+      const tbody = document.getElementById('etfValuationBody');
+      tbody.innerHTML = etfValuationList.map(etf => {
+        const bias = etf.ma60 ? ((etf.price - etf.ma60) / etf.ma60) * 100 : 0;
+        const chgColor = etf.changePct > 0 ? 'text-red-400' : (etf.changePct < 0 ? 'text-green-400' : 'text-slate-300');
+        const biasColor = bias > 6 ? 'text-red-400' : (bias < -3 ? 'text-emerald-400' : 'text-sky-300');
+
+        let statusHtml = '';
+        if (etf.code === 'SGOV') {
+          statusHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">類現金・隨時停泊</span>';
+        } else if (bias > 6) {
+          statusHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30">短線過熱・勿追高</span>';
+        } else if (bias > 3) {
+          statusHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">偏強高檔・小額定投</span>';
+        } else if (bias >= -3) {
+          statusHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">合理區間・分批承接</span>';
+        } else {
+          statusHtml = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">超跌折價・具吸引力</span>';
+        }
+
+        const flag = etf.market === 'TW' ? '🇹🇼' : '🇺🇸';
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-2.5 px-3.5 font-mono font-bold text-white whitespace-nowrap">${flag} ${etf.code}</td>
+            <td class="py-2.5 px-3.5">
+              <div class="font-semibold text-slate-200">${etf.name}</div>
+              <div class="text-[10px] text-slate-500">${etf.role}</div>
+            </td>
+            <td class="py-2.5 px-3.5 text-right font-mono font-bold text-white">${etf.price.toFixed(2)}</td>
+            <td class="py-2.5 px-3.5 text-right font-mono font-bold ${chgColor}">${etf.changePct >= 0 ? '+' : ''}${etf.changePct.toFixed(2)}%</td>
+            <td class="py-2.5 px-3.5 text-right font-mono text-slate-400">${etf.ma60.toFixed(2)}</td>
+            <td class="py-2.5 px-3.5 text-right font-mono font-bold ${biasColor}">${bias >= 0 ? '+' : ''}${bias.toFixed(2)}%</td>
+            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">${statusHtml}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function updateRadarChart(values, score) {
@@ -1506,7 +2086,7 @@
         radarChartInstance = new Chart(ctx, {
           type: 'radar',
           data: {
-            labels: ['美國貨幣政策', '美國經濟韌性', '台灣AI基本面', '外資籌碼動能', '全球風險偏好'],
+            labels: ['美國貨幣政策', '美國經濟韌性', '台灣AI基本面', '外資籌碼動能', '資金溫度計'],
             datasets: [{
               label: '動能指標',
               data: values,
@@ -1576,12 +2156,10 @@
       const tbody = document.getElementById('oiTableBody');
       tbody.innerHTML = '';
 
-      // 由最新到舊列出表格
-      const reversed = [...slice].reverse();
-      reversed.forEach((row) => {
+      [...slice].reverse().forEach((row) => {
         const fullIdx = dailyOpenInterest.findIndex(x => x.date === row.date);
         const prev = fullIdx > 0 ? dailyOpenInterest[fullIdx - 1].net : row.net;
-        const diff = row.net - prev; // 負值代表空單增加
+        const diff = row.net - prev;
         const isAlert = Math.abs(row.net) >= 100000;
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40';
@@ -1784,7 +2362,7 @@
     }
 
     // =========================================================================
-    // 6. Gemini AI 整合（盤勢總結報告 & 自訂新聞自動打分）
+    // 6. 升級版 Gemini AI 整合（納入資金溫度計、多空歸因與台美股 ETF 再平衡建議）
     // =========================================================================
     async function callGemini(prompt) {
       const apiKey = getSavedApiKey();
@@ -1808,16 +2386,27 @@
     async function runAiSummary() {
       openModal('aiSummaryModal');
       const box = document.getElementById('aiSummaryContent');
-      box.textContent = '⏳ 正在呼叫 Gemini AI 彙整美國總經、台股籌碼與國際新聞...';
-      const score = document.getElementById('signalScore').textContent;
+      box.textContent = '⏳ 正在呼叫 Gemini AI 彙整資金溫度計、多空歸因與台美 ETF 位階...';
       const signal = document.getElementById('signalTitle').textContent;
-      const topNews = newsList.filter(n => n.enabled).slice(0, 6).map(n => `- [${n.country}] ${n.title} (影響:${n.impact})`).join('\n');
+      const attrStr = currentAttributionItems.map(i => `${i.label}(${i.val > 0 ? '+' : ''}${i.val})`).join('、');
+      const etfBiasStr = etfValuationList.slice(0, 8).map(e => {
+        const b = e.ma60 ? (((e.price - e.ma60) / e.ma60) * 100).toFixed(1) : '0.0';
+        return `${e.code}(乖離${b}%)`;
+      }).join('、');
+      const topNews = newsList.filter(n => n.enabled).slice(0, 5).map(n => `- [${n.country}] ${n.title}`).join('\n');
 
-      const prompt = `你是一位資深台股與美國總經分析師。請根據以下儀表板即時狀態，用繁體中文撰寫一份精簡專業的「未來三個月台股盤勢與操作策略報告」（約 300 字，條列重點）：
-- 預估燈號：${signal}（綜合分數 ${score}/100）
-- 美國總經參數：Fed寬鬆度 ${simState.fed}、通膨受控度 ${simState.cpi}、經濟韌性 ${simState.eco}、AI資本支出 ${simState.ai}
-- 台股籌碼：大盤融資餘額 ${document.getElementById('kpiMarginBalance').textContent} 億、維持率 ${document.getElementById('kpiMaintRatio').textContent}、外資台指期淨空單 -97,085 口
-- 近期關鍵國際新聞：\n${topNews}`;
+      const prompt = `你是一位專精台美股總經與 ETF 資產配置的資深策略師。請根據以下儀表板即時數據，用繁體中文撰寫一份結構清晰、具說服力的「未來三個月盤勢解讀與台美股 ETF 再平衡建議」（約 380 字，分 3 大重點條列）：
+1. 預估燈號：${signal}（綜合分數 ${currentSignalScore}/100）
+2. 多空歸因：${attrStr}
+3. 資金溫度計：美10年債殖利率 ${liquidityState.us10y.toFixed(2)}%、VIX ${liquidityState.vix.toFixed(2)}、美元兌台幣 ${liquidityState.usdTwd.toFixed(2)}
+4. 台股籌碼：大盤融資餘額 ${document.getElementById('kpiMarginBalance').textContent} 億、維持率 ${document.getElementById('kpiMaintRatio').textContent}、外資台指期淨空單 ${chipState.foreignNetShort.toLocaleString()} 口
+5. 核心台美 ETF 季線 (60MA) 乖離率：${etfBiasStr}
+6. 近期關鍵新聞：\n${topNews}
+
+請特別說明：
+(一) 目前基本面與籌碼面的核心矛盾與未來三個月觀察指標；
+(二) 台股 ETF（如 0050、00631L、00713、00679B）與美股 ETF（如 VOO、QQQ、SMH、TLT、SGOV）的具體分批與再平衡節奏；
+(三) 明確的 00631L 槓桿風險控管條件。`;
 
       try {
         const text = await callGemini(prompt);
@@ -1839,6 +2428,7 @@
         await Promise.allSettled([
           refreshTwMarketLive(false),
           refreshUsMarketLive(true),
+          refreshEtfValuationTable(true),
           refreshTwseMarginLive(true),
           refreshTxNightLive(true),
           loadCloudJson(true)
@@ -1865,8 +2455,30 @@
       // 各區塊獨立刷新按鈕
       document.getElementById('btnRefreshTwMarket').addEventListener('click', () => refreshTwMarketLive(false));
       document.getElementById('btnRefreshUsMarket').addEventListener('click', () => refreshUsMarketLive(false));
+      document.getElementById('btnRefreshEtfTable').addEventListener('click', () => refreshEtfValuationTable(false));
       document.getElementById('btnRefreshMargin').addEventListener('click', () => refreshTwseMarginLive(false));
       document.getElementById('btnRefreshTxNight').addEventListener('click', () => refreshTxNightLive(false));
+
+      // ETF 資金試算器互動事件
+      document.getElementById('calcCapital').addEventListener('input', () => renderEtfStrategy(currentSignalScore));
+      document.getElementById('calcCurrency').addEventListener('change', e => {
+        if (e.target.value === 'USD' && Number(document.getElementById('calcCapital').value) === 100) {
+          document.getElementById('calcCapital').value = 30000;
+        } else if (e.target.value === 'TWD_W' && Number(document.getElementById('calcCapital').value) === 30000) {
+          document.getElementById('calcCapital').value = 100;
+        }
+        renderEtfStrategy(currentSignalScore);
+      });
+      document.querySelectorAll('.market-pref-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          calcMarketPref = btn.dataset.marketPref;
+          document.querySelectorAll('.market-pref-btn').forEach(b => {
+            b.className = 'market-pref-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
+          });
+          btn.className = 'market-pref-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white';
+          renderEtfStrategy(currentSignalScore);
+        });
+      });
 
       // Modal 關閉按鈕
       document.querySelectorAll('[data-close]').forEach(btn => {
@@ -1964,11 +2576,11 @@
         syncSliders();
       });
       document.getElementById('btnPresetBull').addEventListener('click', () => {
-        Object.assign(simState, { fed: 82, cpi: 78, eco: 80, ai: 92 });
+        Object.assign(simState, { fed: 84, cpi: 80, eco: 82, ai: 92 });
         syncSliders();
       });
       document.getElementById('btnPresetBear').addEventListener('click', () => {
-        Object.assign(simState, { fed: 18, cpi: 20, eco: 30, ai: 40 });
+        Object.assign(simState, { fed: 16, cpi: 18, eco: 28, ai: 38 });
         syncSliders();
       });
 
@@ -2039,17 +2651,15 @@
         closeModal('addNewsModal');
         renderNews();
         recalculateSignal();
-        showToast('已加入新聞並重新計算台股動能燈號！', 'success');
+        showToast('已加入新聞並重新計算台股動能燈號與 ETF 配置！', 'success');
       });
     }
 
-    // 每秒倒數排程：開盤期間每 10 秒自動同步台股、夜盤與美股
     function startMarketScheduler() {
       updateMarketStatusBadges();
       setInterval(() => {
         updateMarketStatusBadges();
 
-        // 台股現貨開盤 (09:00-13:30) 或手動開啟輪詢 -> 每 10 秒刷新
         if (isTwMarketOpen() || manualPollingEnabled) {
           twCountdownSec--;
           if (twCountdownSec <= 0) {
@@ -2059,7 +2669,6 @@
           }
         }
 
-        // 台指期夜盤開盤 (15:00-05:00) -> 每 10 秒刷新
         if (isTxNightOpen()) {
           txNightCountdownSec--;
           if (txNightCountdownSec <= 0) {
@@ -2075,18 +2684,22 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
       updateApiKeyStatusUI();
+      renderEventCountdownBar();
+      updateLiquidityBadges();
       bindEvents();
       renderNews();
+      renderEtfValuationTable();
       recalculateSignal();
       renderFiveDayChart();
       renderOiSection();
       renderForeignRangeAnalysis();
       startMarketScheduler();
 
-      // 啟動時靜默同步最新資料
+      // 啟動時靜默同步即時報價與 ETF 季線乖離率
       loadCloudJson(true);
       refreshTwMarketLive(true);
       refreshUsMarketLive(true);
+      refreshEtfValuationTable(true);
       if (isTxNightOpen()) refreshTxNightLive(true);
     });
   </script>
