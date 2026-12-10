@@ -1,73 +1,23 @@
 {
-  "updated_at": "2026-12-10 06:58:15",
+  "updated_at": "2026-12-11 07:02:35",
   "macro": {},
   "foreign_investor": {
-    "latest_day_billion": -357.31,
-    "latest_update": "2026-12-10 06:58:15"
+    "latest_day_billion": -82.98,
+    "latest_update": "2026-12-11 07:02:35"
   },
   "news": [
     {
-      "id": "auto_美國_0",
-      "region": "美國",
-      "title": "【美股盤前1207】費半大跌！資安續漲？非農暴冷後的市場？｜豐雲學堂 2026 年 12 月 - 永豐金證券",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxNRHU1YlFVX2FoMXF1NFBPTHBQazFUclhQM29SeDRMM1IwaFc3Tk5rdTRtZmVEM3VlN3g5OC04UTRTLTZ5V29scEF1bDRQZW1nb2c2RnRNQVZIV1B5R2Uwd0lRN2plNThWZXktVXlwYUpTdU1OM3NXdmp3dG1MaUhHQzkzWURUV0tNMTE2WUd1ZVlLT3JCc0kzTGFDcE5RLTB5Y0F1Xy1DT2k2c3VEelRLVnNlaEwwQjNCRk1SWWNVV2M0QlFoTWFkbmZHSnJoS1JkNjZKMFZNenJ0blo3WjdETkpuS21OMjI0WVY4ZkVrdTViRFFJb2VXTVF6MGtWVUs3WlBndElHVzQ2Y0g4TjJCbWZXZ3ozY3pjRlVzNHlSbkltbk1LOTZXVEhwTDlDQlVwRnZxQ1RsNTVULWlXNk44cGlZZkdZSXM2UEdXN1Q5b0xlWEx5M3Q3cWJSWTRxelZIVXdFcUx2QnRKZ3Vla1NmczcwLTVkSHozSFhENVV5UnY?oc=5",
-      "date": "Mon, 07 Dec 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
-      "id": "auto_美國_1",
-      "region": "美國",
-      "title": "美股下週三大重點／聯準會料升息1碼點陣圖、博通財報與CPI接力登場| 優分析 - LINE TODAY",
-      "source": "LINE TODAY",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE84S2steHU3X0dmVUVzcGpHY2Y0Y2ZRekxVRi1SNmpwcGtOMlNJZE1KbkQtTnlnTkZVUS01aW83bHc5YzlRdG80RlV5S3lVUlBFZFNGTXRR?oc=5",
-      "date": "Sun, 06 Dec 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
-      "id": "auto_美國_2",
-      "region": "美國",
-      "title": "9月Fed可能升息！非農數據意外超強 花旗改押「明年6月降息」下周CPI成關鍵 - Yahoo股市",
-      "source": "Yahoo股市",
-      "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxPVEtIMXU5eG5IbEk1WEJxRGlUdWxIenhEOUtmNk5fNHV1QjJ2dUJmWmF1VlIwcDJWMmdEWUg4QWg5Zkk0bENXN2EzcUV0MGxHYUw0cGFoV3kwa1VOckpENWdzR3VpSFd1cVhrb1FNRkRBd2pGU1lTbGZJeTNlUmluT2NseV9EeFdhOUVFZkFwbWFUZVIxaVdxa2JnaGw5RWRGOGFOay03ZWtVLWR2bkNaZ091SHQwNHNuZ1hyMTBfUUlkUnlhSGZ3N2JTblRoMTlVN2J5UjdWR3drZHRFWmtJRlRPUEZRNkRtLU1lX2JBZlBTRzdSZlpsUC1QaE9Xa1FpX1NiTktIYVVUNV9xRF9vaHlKVWlKR0hWSEU5MEl1OUd3RFdoMFNEU1dOdGduczk2Qjg1dzVHYzYyNDdNYmpuNHViUExBSHU1bUt5TnZSYlVyUkFqTmRnMDJNZEdVY0RkWHFyNkQtLWdTLWR2SUtwNXJtMWRJQjgtWDNvSFI0MW4xT3pKR2gzOU1SOUUyZ2NyZk93VlNIdzZmZjZSd2E0QjlrazM3YjR3NU9PcTdrbw?oc=5",
-      "date": "Fri, 04 Sep 2026",
-      "impact": 0,
-      "enabled": true
-    },
-    {
-      "id": "auto_美國_3",
-      "region": "美國",
-      "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
-      "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUHVNc1RLTU05cm50UTRGVnNIQzJGSFRJZ3dwZ3htc2FCeWNkV0tJTjJGTEJwZXRPR2ZQTW5GYllmUFV6d0FmdDBRNmpXRnM?oc=5",
-      "date": "Sat, 03 Oct 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
       "id": "auto_台灣_0",
       "region": "台灣",
-      "title": "台積電「沒理由不看好」！2027 本益比不到30 倍，陳慧明點PCB、光通訊AI 供應鏈【2027投資展望】｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
       "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxOQnNmVVZWUkVHc0dkOEg3NEUzSVJaSE12YmNQaHFLeE9mN1Ntcmg4LUQ4ZHhiUEdZejc0MnRiQjA4dnJ3a05yRFpYOUR5aDBacjdremZwWHE3NGNPOFpYbFRwNFNveXhHbXhuZExxaENIUlZVQkdrUEYxWDlqM2VRaGNZN0tUUDg1Q2NnMzl2ZFdBZWliUndielk1RFUzSFkwbWEwbTBMM18xeTFDQWtMbmJCWVVteFY5ZjBVOHpsRmJkX2hNa3B6RHFpWWxNZTlSLTQ1Q3lacnZ3YXUtRnNhWTB6WG5xcFpGR2psR1gxRWFvTzFhZnUtZjVMTkdhZTJkMHVLcEtCUjZNNEY0R3NnQ0FraGF0RDh6OWliMF8wRTI2SDZvR0Z0ZWx4bUZzTDdkOUJsT2hGUW9MTGFjdFRibF9oUE9jT0lVNXZnRFZEWkxzdGhGQUg1Y1JmcXBXT3p0dFVmWGVFa01INi1oNXVaRG5HM3I0Z3gzTDE4bzMwa2gyUGcwa1NOMGNMQ19ZZFVFNTJmU3FfZUlaSl9Wa3Jqemtxb2ExR1U5ZzJiTlRhTlNRRnZ3NkZhWXZMRXZyS3d2eW9OVXBwbnotcWRzTjlCR05uMklnVzBnVW54ajZyYUlWVXdKUVE5ZEJjUlVlSnJZaUJlWjRidjRsQlhnM1E?oc=5",
-      "date": "Tue, 08 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQNnhNQS1LMktBUlRqdkFxSDFGSFF2RXgxR1h6OUdvblJlZFdxUFVneW1QaG95T1FtUk9pbTJ4Yi1iU0Z2N1o0d1d4LVlTVGQtekNtLU9mVzJZaGpDRENUWGZSMDJOR2dXV2tqbkxUNDNINUtDWkUxTXBxYzJ1UlNLa3hxUG1lN0FGalczVzlNdnhlNkI0QjdnV0FCcGt6SFFYdVlvcnBnRjZweEZoczZ0ZTVaZ3BEeUMyN1BXa3pERDRESVVMc01PWUtCT1ltdzM2RDRMenBiNHFSRUFQRU9wUVZsZGowVUNRbFJCdXBsSHRmWGVCMUdKNlpnbEdtZ0RYbFhYSHRoODR3THJKWElPUGZveVg5d08zTkJBM1cwb3FTOHBMOW0yRno0bExDOGZHOVVhSjM3Z1d5YzEweXM2b1RHb0ctcTdXXzkzcnVwYWFJLWxuSDA4X0c1QnE2LVlCLVp4bW5fWVl5VXg1MkRqbnFVQ2ZadjlqLVZpR3c3c0IyV1JITXlxbXBUT2xCU05tQWxTT2t4OEJqTktqd2Q2OHIxMnkwVUNnb0JpOHMyNkhiZWx3ODcxZGktOU1ZRUdIOVZkNWNLbFpLd3FYelVZMnNoRFhkX24yeVFTSC0xVWp3WDJFUFE1Q1V3dDRFajBjMS1ZS2dYc0hyRDNILTBWamtjWmdkUV9Id1B4Z0FhVUpIdHlxa1RjRWtTSlFEczZTY1E?oc=5",
+      "date": "Wed, 09 Dec 2026",
       "impact": 8,
       "enabled": true
     },
     {
       "id": "auto_台灣_1",
-      "region": "台灣",
-      "title": "台股觀望量縮至5403億！台積電明除息蒸發大盤55.53點 法人開講後市 - 品觀點",
-      "source": "品觀點",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16SjQ0Zk1kREwwT2xhQnViN0dqc0FJZTlmRy1DMlREejlTcmhLdE5TTk1LbDU5VW5FdEJkX3U0V3k4TFl3dDk2NjhvcG9lc2xPcUVRTQ?oc=5",
-      "date": "Wed, 09 Dec 2026",
-      "impact": 0,
-      "enabled": true
-    },
-    {
-      "id": "auto_台灣_2",
       "region": "台灣",
       "title": "AI壞消息一堆 外資還喊買進7強 - 鏡週刊Mirror Media",
       "source": "鏡週刊Mirror Media",
@@ -77,7 +27,27 @@
       "enabled": true
     },
     {
+      "id": "auto_台灣_2",
+      "region": "台灣",
+      "title": "資本支出見頂了嗎？高盛最新半導體報告曝 15 檔 ASIC、CPO 概念股，台積電等目標價一次看｜股市話題 - 永豐金證券",
+      "source": "永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMiwwRBVV95cUxNeklJWWFwVmxwSjBhaXVMeWtJeXVqLXFrQVpDSWx2NUpCR1Bvemx0WFM1MU54SzBxLU4xTUZCeWVlZDIyRFdqWjRRc3NSTldneDhaeDhDTWZ1WThHeU1YYUJVSUxnek5YVmtzUUlMY1NxVGZzYkhFd2pjcjhnbXNJUXpfUDN3TkFaNGxhOFFUeDRtem95VmMxbjV3UU5nM3FSSDI4MDhDSG9qNGJqaG9XcnJYd054bHZkc1R0WEFfQ0l5Q296dVJKb2xYYmlRRDJOaHRTZzhhUXdUSDBSRHBSbkVsN1FBVlNtX2N3cGxzdnRHNUhldXQ2b1NYS194N0V3QmhWdmtLVkxaYUZaRjZqMy1hbURXQ0xGYnc5TjlRWDViT0o3MmZha3MzYnROeVZkSWR1WWhXTWFtbzRLRFAyVVRMLWtTOW9UY1VsSzFxWFpnNVJJdDNCbTRYdnJxbnhqdTBCVWhHZXlMMnNDbTV0dXZsYkoyNHB0NGlQZzFacWhKZVd5YzZ0V0FJOFhOU0pablhLR3h4azNUOEVDYm96TFdETFdtcDlqNU5TdGVoZXlIaUQxS05CQlZ0S1hGOVY3aW1xWHVjVGx0UkZvdTYwSGN6NjhnSzZ3cXdKeFlMcUh0NDVlLU9RT3BNWjQ5cnI1b09rWjlFcEFvX053X21wQTJuUk9RMHdOT0hMUzQyNl9ScXRWVTZQdjE3d2ZoNU9TSmF4cDMwSWppSVcwcERoVS1XVHYxc1NHaVpGeVFTelRlSlE?oc=5",
+      "date": "Mon, 07 Dec 2026",
+      "impact": 0,
+      "enabled": true
+    },
+    {
       "id": "auto_國際_0",
+      "region": "國際",
+      "title": "股票：亞洲股市上漲之際美國科技股走勢分化——德意志銀行 - FXStreet",
+      "source": "FXStreet",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeXRjRVgzQ3Rkd2FDNVhxcUkxQkJTVVJhTE5KR2FDRVpKckpvcklLV2E0TWVrcWJoVW55NThNbWI0MGxoZHptSnltUXRfRnhFZ2h0Sk5EanlId2toZTVremhBVUh6RGhuazNhbU80V294TzF4STRWSVZrWnh2MHBONzBTeld6T2FtQ0FRLUFsWUZvcDhqR1JvanpFdW9jdnlfaTQwVE1GU08wNUZtTms1MlA3YVA0dHExSjBVRnBkaEN0RXVNeVA5STBNOUJKVGE0?oc=5",
+      "date": "Thu, 10 Dec 2026",
+      "impact": 0,
+      "enabled": true
+    },
+    {
+      "id": "auto_國際_1",
       "region": "國際",
       "title": "全球貨幣政策分化：人民幣上漲有何新邏輯 - 鉅亨網",
       "source": "鉅亨網",
@@ -87,23 +57,13 @@
       "enabled": true
     },
     {
-      "id": "auto_國際_1",
+      "id": "auto_國際_2",
       "region": "國際",
       "title": "一週熱榜精選：全球AI資產經歷情緒過山車！貴金屬深跌後能否穩 - 群益期貨",
       "source": "群益期貨",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSktjRUtuOW1PYm5SNjhtcng4SVA0SkVfeUJNWW9NcGpvbG1KQUpGQlM3NFBFa0llM1VIOFpPVl9kMGxRd0NRdWRBQWJvWDNuWl9tMC1EY19iTFBaSjdFUTB2QnZVMWZNeFNGZEstQ012NnYwS0wxRGFlSUQ4VkxHZWNhMEIwR0dtM1dJdGhlTQ?oc=5",
       "date": "Fri, 27 Nov 2026",
       "impact": 8,
-      "enabled": true
-    },
-    {
-      "id": "auto_國際_2",
-      "region": "國際",
-      "title": "2026 第三季展望 | 全球觀點、歐美成熟市場股市 - 鉅亨買基金",
-      "source": "鉅亨買基金",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWE51eVUtYmw1ZWtWWG9mUnFMdnlEVy1fZWJpc1VTTktwcEVwdG1ndDZYYThOei1sb2IzMTE2TWZacG9vTzY2aG84aHAyMjBJV1V0SmZqbU5lUWFJWGpRVEstdUFvcTBGRFBzSFhOcnphbm11VDlxZU5VcVc4cHR3dGNTNjZSMEtURkpFYkRqTE5zc3VKbTRicnF3?oc=5",
-      "date": "Tue, 30 Jun 2026",
-      "impact": 0,
       "enabled": true
     }
   ]
