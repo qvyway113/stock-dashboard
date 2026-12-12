@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-12 06:55:44",
+  "updated_at": "2026-12-13 06:52:50",
   "macro": {},
   "foreign_investor": {
     "latest_day_billion": -501.88,
-    "latest_update": "2026-12-12 06:55:44"
+    "latest_update": "2026-12-13 06:52:50"
   },
   "news": [
     {
@@ -19,11 +19,11 @@
     {
       "id": "auto_美國_1",
       "region": "美國",
-      "title": "Fed決策不是重頭戲？今晚CPI恐改寫明年升息路徑 - 鉅亨網",
+      "title": "〈分析〉CPI降了通膨仍難壓！華爾街有人主張Fed明年升息4次 有人憂衰退 - 鉅亨網",
       "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtMENYMDd1N0EtRnFFdWtJNktXZWFEMEo4b1hDSUk4OGdjSWtDNkxuLS1VVkJXVUd3SzhIX0NscXB3eFduYUV0SXNVZzlhc2s?oc=5",
-      "date": "Wed, 09 Dec 2026",
-      "impact": -8,
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uVG9iR0VJUTFMUGlJY3BKbnk3aENNd1RUbmtZdVJFV3VNWkFkMlRGMFptU3dRTEhfQzdheDNDMWZJMS00Ym01SFVnVzhKbHM?oc=5",
+      "date": "Thu, 10 Dec 2026",
+      "impact": -20,
       "enabled": true
     },
     {
@@ -39,11 +39,11 @@
     {
       "id": "auto_美國_3",
       "region": "美國",
-      "title": "美股下週三大重點／聯準會料升息1碼點陣圖、博通財報與CPI接力登場| 優分析 - LINE TODAY",
-      "source": "LINE TODAY",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE84S2steHU3X0dmVUVzcGpHY2Y0Y2ZRekxVRi1SNmpwcGtOMlNJZE1KbkQtTnlnTkZVUS01aW83bHc5YzlRdG80RlV5S3lVUlBFZFNGTXRR?oc=5",
-      "date": "Sun, 06 Dec 2026",
-      "impact": -8,
+      "title": "9月Fed可能升息！非農數據意外超強 花旗改押「明年6月降息」下周CPI成關鍵 - Yahoo股市",
+      "source": "Yahoo股市",
+      "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxPVEtIMXU5eG5IbEk1WEJxRGlUdWxIenhEOUtmNk5fNHV1QjJ2dUJmWmF1VlIwcDJWMmdEWUg4QWg5Zkk0bENXN2EzcUV0MGxHYUw0cGFoV3kwa1VOckpENWdzR3VpSFd1cVhrb1FNRkRBd2pGU1lTbGZJeTNlUmluT2NseV9EeFdhOUVFZkFwbWFUZVIxaVdxa2JnaGw5RWRGOGFOay03ZWtVLWR2bkNaZ091SHQwNHNuZ1hyMTBfUUlkUnlhSGZ3N2JTblRoMTlVN2J5UjdWR3drZHRFWmtJRlRPUEZRNkRtLU1lX2JBZlBTRzdSZlpsUC1QaE9Xa1FpX1NiTktIYVVUNV9xRF9vaHlKVWlKR0hWSEU5MEl1OUd3RFdoMFNEU1dOdGduczk2Qjg1dzVHYzYyNDdNYmpuNHViUExBSHU1bUt5TnZSYlVyUkFqTmRnMDJNZEdVY0RkWHFyNkQtLWdTLWR2SUtwNXJtMWRJQjgtWDNvSFI0MW4xT3pKR2gzOU1SOUUyZ2NyZk93VlNIdzZmZjZSd2E0QjlrazM3YjR3NU9PcTdrbw?oc=5",
+      "date": "Fri, 04 Sep 2026",
+      "impact": 0,
       "enabled": true
     },
     {
@@ -59,20 +59,20 @@
     {
       "id": "auto_台灣_1",
       "region": "台灣",
-      "title": "AI壞消息一堆 外資還喊買進7強 - 鏡週刊Mirror Media",
+      "title": "盤前／台積電期貨盤後漲35元 台股拚止跌 - 鏡週刊Mirror Media",
       "source": "鏡週刊Mirror Media",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9Bc19vRkNMaTlneXA3d2ZBMHk1VW54R1lMdE1WamNJTEhvN3hlVjlHNHVFZmc4eTNVb1dnRzlYMnlvWHVDVHVYLTktcmZNQXV5Rk1wLWV0MlAtQVpr?oc=5",
-      "date": "Sun, 06 Dec 2026",
-      "impact": 8,
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkTEFCS3lGb0Q0YlZPNldVeDhtYjNtYjNWOV9ZVmUzUUx3TUttd3B0RjZuWU1RS1h5Y0JIZURBbndwQVhYZkd5UWl6V2w4clY1OF96ZXh2VUU2dGVR?oc=5",
+      "date": "Fri, 11 Dec 2026",
+      "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_台灣_2",
       "region": "台灣",
-      "title": "台積電外資持股降至68% 創近20年新低 - 商傳媒",
-      "source": "商傳媒",
-      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNc3ViT1hSVFFBNjRiWmlUaFdIMEpESVFxc2h0S1JCMXR2YU5ieU1nZnNaVFhxWklQVDQyRDlReG1ZMms0azlUTnpBWnNFRGMxbnQyMDdNejJCcHpqaHBCcFgwZUp5Wjhzb3Fubi1QS3J3NjVFWXFXTFpqQV9sMWhLTUlQenNXSHNRRmlPUlFETWt2V0NkSTJ1bzNNRDBCNldFdERKdDVLdGNhNkV3dlhHbTdWZGVseGpHWmtZRUZDRFVpNW9uNlpUeE9GZHJTM2pDYXRydHZUVVZfY0Y1a0dRcHdmYUFnQ3c1Zk9fSmM5Zm1SYTlNRGU3RkZJWm05cW90cVpoTFFySm95b1ozSHpQaVNWRnU?oc=5",
-      "date": "Sat, 05 Dec 2026",
+      "title": "台股失守3萬7千點大關！盤中狂瀉2100點台積電重挫100元、AI股慘遭血洗- 生活新聞 - PChome Online 新聞",
+      "source": "PChome Online 新聞",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQlliblNnWUc2Y0lyeWRVaUJBTzBQNGk2QkRZeGc4YWR1d0s5UW1well3VzRQWEJ2QTgzQ3pvY0xKNGRLNDI4V1l5a3dhQy0xMW15T3V2eEhYOUNITzlIWDRRS0lCczZDYU1INVppVkkzb2lENWc2YjY4QlBWYS1hZkVmNGZiaTRP?oc=5",
+      "date": "Fri, 11 Dec 2026",
       "impact": 0,
       "enabled": true
     },
