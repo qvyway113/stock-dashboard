@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-16 07:00:22",
+  "updated_at": "2026-12-17 06:25:07",
   "macro": {},
   "foreign_investor": {
-    "latest_day_billion": -89.77,
-    "latest_update": "2026-12-16 07:00:22"
+    "latest_day_billion": 0.56,
+    "latest_update": "2026-12-17 06:25:07"
   },
   "news": [
     {
       "id": "auto_美國_0",
+      "region": "美國",
+      "title": "Fed決策不是重頭戲？今晚CPI恐改寫明年升息路徑 - 鉅亨網",
+      "source": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtMENYMDd1N0EtRnFFdWtJNktXZWFEMEo4b1hDSUk4OGdjSWtDNkxuLS1VVkJXVUd3SzhIX0NscXB3eFduYUV0SXNVZzlhc2s?oc=5",
+      "date": "Fri, 11 Dec 2026",
+      "impact": -8,
+      "enabled": true
+    },
+    {
+      "id": "auto_美國_1",
       "region": "美國",
       "title": "聯準會升息一碼，點陣圖暗示 2027 年再升兩碼 - 口袋證券",
       "source": "口袋證券",
@@ -17,23 +27,13 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_1",
-      "region": "美國",
-      "title": "【美股盤前1207】費半大跌！資安續漲？非農暴冷後的市場？｜豐雲學堂 2026 年 12 月 - 永豐金證券",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxNRHU1YlFVX2FoMXF1NFBPTHBQazFUclhQM29SeDRMM1IwaFc3Tk5rdTRtZmVEM3VlN3g5OC04UTRTLTZ5V29scEF1bDRQZW1nb2c2RnRNQVZIV1B5R2Uwd0lRN2plNThWZXktVXlwYUpTdU1OM3NXdmp3dG1MaUhHQzkzWURUV0tNMTE2WUd1ZVlLT3JCc0kzTGFDcE5RLTB5Y0F1Xy1DT2k2c3VEelRLVnNlaEwwQjNCRk1SWWNVV2M0QlFoTWFkbmZHSnJoS1JkNjZKMFZNenJ0blo3WjdETkpuS21OMjI0WVY4ZkVrdTViRFFJb2VXTVF6MGtWVUs3WlBndElHVzQ2Y0g4TjJCbWZXZ3ozY3pjRlVzNHlSbkltbk1LOTZXVEhwTDlDQlVwRnZxQ1RsNTVULWlXNk44cGlZZkdZSXM2UEdXN1Q5b0xlWEx5M3Q3cWJSWTRxelZIVXdFcUx2QnRKZ3Vla1NmczcwLTVkSHozSFhENVV5UnY?oc=5",
-      "date": "Mon, 07 Dec 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
       "id": "auto_美國_2",
       "region": "美國",
-      "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
-      "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUHVNc1RLTU05cm50UTRGVnNIQzJGSFRJZ3dwZ3htc2FCeWNkV0tJTjJGTEJwZXRPR2ZQTW5GYllmUFV6d0FmdDBRNmpXRnM?oc=5",
-      "date": "Sat, 03 Oct 2026",
-      "impact": -8,
+      "title": "美國CPI將公布！半導體大行情來臨？非農就業數據只是第一關？費半逆勢強彈！｜美股即時通2026.09.07 - 永豐金證券",
+      "source": "永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMiwARBVV95cUxNOS1xcXQwNThlUC1zU2ZBYkQ3Uy1TQlA3ODAxVWlxZXpRRjBZTnJMdVNkQlQzVUZuSTNGYThDR0VQTXRSallVeG40RFFSWVJDS3h5NXpjOXdiTWlrNXYxc3pNSkV5V2VmaXAwQ3VQQzdaN1I4eEFZMGhucTRSZWNEUmxhYlEwZl9oZ2dHWW8tNWpaS000NTUxUnV1SEgzQTlwbDkyRnBldFJwT3c3NTJMcGE4WkFtWU9TaHJkcmQ0WFpqR0x4N09kcldaMHlsbUJfVVlscjFQbGlnaDlDYndWQWw3TzdrZlV2b0M1XzY4NDN1N19qT2RUYnQ0QTNUTjJPVUpxNkg2alVjSkJqQ09rUXg0N015MVZQSWJhR2FvSXZlSDJ4VGppMXdwT1JVN2UzUWNuVDhfMHlsbjZPVDJjRHA5LUNjTGc1SmxGdE1HNDI2MnBRUWxuZ3M3TDIzWjFUQ2hhaGxib21pX3RCQjBrbkxjQllHdlNndnpYYmhVb1BNcUZlUjFaSUNiUlhoYlpidlcwMS1obFdrSTVuNkdseFFVZFdUSzZzS3EyTTRyT0lzdWtRRDdXaGNLWm8xc2t1QlpabXAzM2kwRk9nU1pOMjZ6cURkSlloQWYyZEpZTGl0bElfQnVRNklfaUtWRldPem5ScXVFUF95OVB6c1FMQUhNWlBhb1Z3bS1icmZ0VjdDTnlqZGxLdzJJMWRlY2p5ZFhJLVg5dU5pQzg1TzZqYXkwUFZuMGFRTTRUX0RaT0M?oc=5",
+      "date": "Mon, 07 Sep 2026",
+      "impact": 0,
       "enabled": true
     },
     {
@@ -49,20 +49,20 @@
     {
       "id": "auto_台灣_0",
       "region": "台灣",
-      "title": "【盤前】AI投資疑慮費半重挫3%！台指夜盤殺474點 台股反彈恐中斷 - 三立新聞",
-      "source": "三立新聞",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE94clRFd01TMFJtRm50eXd0ZklhQWM5MWsxbnJ6bWRTYklEN0d0eHljZTd2TFVPS2h6ZGdTVHBOQkZ3SDhGWnFvZ0duUQ?oc=5",
-      "date": "Tue, 15 Dec 2026",
+      "title": "張忠謀大實話代價高？專訪一席話成外資倒貨導火線「意外引爆台股140檔跌停潮」4類股受創最深- 上市櫃 - 旺得富理財網",
+      "source": "旺得富理財網",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pc293c2VxNFdhT2ZVMVhRZVU4cVEtNFVxckRPRkdYSC1Nb215ZTNqZTNrU0RhcG1tR1RXcFc4aVR4VzU5LXhKTmN4OFhtekF6MXJHY3dKTnJQelZFWVd4c0xrYnBacTdJUkE?oc=5",
+      "date": "Sun, 13 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_台灣_1",
       "region": "台灣",
-      "title": "張忠謀大實話代價高？專訪一席話成外資倒貨導火線「意外引爆台股140檔跌停潮」4類股受創最深- 上市櫃 - 旺得富理財網",
-      "source": "旺得富理財網",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pc293c2VxNFdhT2ZVMVhRZVU4cVEtNFVxckRPRkdYSC1Nb215ZTNqZTNrU0RhcG1tR1RXcFc4aVR4VzU5LXhKTmN4OFhtekF6MXJHY3dKTnJQelZFWVd4c0xrYnBacTdJUkE?oc=5",
-      "date": "Sun, 13 Dec 2026",
+      "title": "【盤前】AI投資疑慮費半重挫3%！台指夜盤殺474點 台股反彈恐中斷 - 三立新聞",
+      "source": "三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE94clRFd01TMFJtRm50eXd0ZklhQWM5MWsxbnJ6bWRTYklEN0d0eHljZTd2TFVPS2h6ZGdTVHBOQkZ3SDhGWnFvZ0duUQ?oc=5",
+      "date": "Tue, 15 Dec 2026",
       "impact": 0,
       "enabled": true
     },
@@ -79,30 +79,30 @@
     {
       "id": "auto_國際_0",
       "region": "國際",
-      "title": "疲軟的英國就業數據削弱英國央行加息預期 - FXStreet",
-      "source": "FXStreet",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMGxkSjRZWlFYVFdsWHRLNlRwaDZ2V3huMEZ4RGFfeDRUR2stTFk2S3BMWDFRdTMwRGgtRWx6WmRMVUhwOGcyT1N4dDFWcXB4MGxTMDJQREhGejlPbDgyVjFDY2ZMUExoZThjY3Vqbm5RR0NJdTBuNmxXei0tOGpKNGx5ekk3QVZ4bS1oWEFTcUlHR21DWHAzd2pILXV5VE0zeFJ2aUozUkRmQms3dmpKeFp0c2NzUE9nSl9R?oc=5",
-      "date": "Tue, 15 Dec 2026",
+      "title": "期貨商論壇／匯率期 靈活操作 - UDN",
+      "source": "UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8tdGV4ZHM0aE5mdFJlVWI3Qm1zOElUcXl1NUZ6eTBDeHFKOHBoTDlfVDZzXzV1VGlIV0FFb2NVbnRLckQzRVdUMnVMRXFFM19S0gFWQVVfeXFMTmpTSzdNMHJaR3BHQy1palN4S2VOU3NuZEdid1oxZGtHeUY3Mlh4Z3lUcXFGbTYtSVZtYlRCdk5rcFBYTDVRT0ZNc0o3V043UzNJUno0UVE?oc=5",
+      "date": "Wed, 16 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_國際_1",
       "region": "國際",
-      "title": "交易時刻：BTC等來ETF抄底資金，日韓股市回暖，反彈行情仍面臨宏觀考驗 - PANews",
-      "source": "PANews",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUXJ4NEJueHpTZTNzemtsNWtobHBLX2FQZlljeHpUeHN4cUY5MHZSblMtdmRWZEs0M0tRcERlLUNmMG80Z3hZNDdZYU5XTEJ1M0JXMG1DLXBMZXg0TlM1SkdrNUJZNm1xT0xSOFJTdlV4U09IQXRETUhla0g4bmo3cHdlN2ZvUQ?oc=5",
-      "date": "Tue, 15 Dec 2026",
+      "title": "股市今日：零售銷售數據出爐 道瓊指數2026年漲幅全數抹煞後續表現 - FinanceFeeds",
+      "source": "FinanceFeeds",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeVpLZ3licGNZOUxfWjZFb3lCUlg4TzFST0VYYXF4dVQ5WFh3ZV9XekEwaFpzYXRVMzdKeTRPY1JUWDdMSk9WZnVPME1hSmc1NVF4Z1dENERDY1BSaUpYNmlJdkppeU9hdHVhclkyb0tNQl9rcTdYQkNKRmhkTlhWOA?oc=5",
+      "date": "Wed, 16 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_國際_2",
       "region": "國際",
-      "title": "2027年投資展望｜十大投資主題：AI半導體、美股、亞洲股市、債券、黃金及貨幣 - www.fsmglobal.hk",
-      "source": "www.fsmglobal.hk",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE40ZTBvNUtlLXZVdjNySFJDRmg0SDhaZTJlckwxUUdYcTN2aVZXU2x0bmVUOVBlbmg5VWJ4c1puODdBZy11UE9vVnhTa1JpNjlhdWdPTzdsWjdXcDQwcm5RVmxELTNtUQ?oc=5",
-      "date": "Fri, 11 Dec 2026",
+      "title": "一週熱榜精選：全球AI資產經歷情緒過山車！貴金屬深跌後能否穩 - 群益期貨",
+      "source": "群益期貨",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSktjRUtuOW1PYm5SNjhtcng4SVA0SkVfeUJNWW9NcGpvbG1KQUpGQlM3NFBFa0llM1VIOFpPVl9kMGxRd0NRdWRBQWJvWDNuWl9tMC1EY19iTFBaSjdFUTB2QnZVMWZNeFNGZEstQ012NnYwS0wxRGFlSUQ4VkxHZWNhMEIwR0dtM1dJdGhlTQ?oc=5",
+      "date": "Fri, 27 Nov 2026",
       "impact": 8,
       "enabled": true
     }
