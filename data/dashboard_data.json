@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 06:28:28",
+  "updated_at": "2026-12-24 06:28:37",
   "macro": {},
   "foreign_investor": {
-    "latest_day_billion": -158.11,
-    "latest_update": "2026-12-23 06:28:28"
+    "latest_day_billion": 104.37,
+    "latest_update": "2026-12-24 06:28:37"
   },
   "news": [
     {
@@ -49,6 +49,16 @@
     {
       "id": "auto_台灣_0",
       "region": "台灣",
+      "title": "大摩：全球 AI 半導體需求成長快速 看好台積電、聯發科等23檔台股 - 經濟日報",
+      "source": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TQ3QzRFQ2VWR1OFE3V1EyNXdKUlZYT1RkY2ZobmdLX01uMmlabG9GSzZYYTdQMC1IanhoZWw3aVNoMDVtUy12Z1E0ZGkzRHA3WTFQZmdKcDFHUdIBX0FVX3lxTFBhY1pmTC1Ib2hrYWRaWjJvcTBYcHFoM1lYdTEwbVlUX29JYkt6TFNXT2FWZmgzLTdPU3doSUJlSGk0U1ktdjdyRjdyQ2lRX19RLWtRY0FIMzVjTEo4X0pj?oc=5",
+      "date": "Tue, 22 Dec 2026",
+      "impact": 16,
+      "enabled": true
+    },
+    {
+      "id": "auto_台灣_1",
+      "region": "台灣",
       "title": "台股遇反壓急殺逾970點！台積電、AI高價股又成提款機「內行揭主力真實劇本」資金急逃向2大避風港- 上市櫃 - 旺得富理財網",
       "source": "旺得富理財網",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QUGZkMHRGZE9nY0VybjVCY25mYTViYXJCYWo2MnVtUUxOekpoR29zZEFiOGYxUDl1RTdxRktqVmNJaHJBeEFyM25DWVhWVGFZOHBiYklVZmFrZTROaUpzVlJPcklxNDhEOHc?oc=5",
@@ -57,7 +67,7 @@
       "enabled": true
     },
     {
-      "id": "auto_台灣_1",
+      "id": "auto_台灣_2",
       "region": "台灣",
       "title": "台股再失守3萬9關卡！台積電淪外資提款機失血142億 聯電成賣超王遭暴砍2.5萬張 - FTNN 新聞網",
       "source": "FTNN 新聞網",
@@ -67,27 +77,7 @@
       "enabled": true
     },
     {
-      "id": "auto_台灣_2",
-      "region": "台灣",
-      "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQNnhNQS1LMktBUlRqdkFxSDFGSFF2RXgxR1h6OUdvblJlZFdxUFVneW1QaG95T1FtUk9pbTJ4Yi1iU0Z2N1o0d1d4LVlTVGQtekNtLU9mVzJZaGpDRENUWGZSMDJOR2dXV2tqbkxUNDNINUtDWkUxTXBxYzJ1UlNLa3hxUG1lN0FGalczVzlNdnhlNkI0QjdnV0FCcGt6SFFYdVlvcnBnRjZweEZoczZ0ZTVaZ3BEeUMyN1BXa3pERDRESVVMc01PWUtCT1ltdzM2RDRMenBiNHFSRUFQRU9wUVZsZGowVUNRbFJCdXBsSHRmWGVCMUdKNlpnbEdtZ0RYbFhYSHRoODR3THJKWElPUGZveVg5d08zTkJBM1cwb3FTOHBMOW0yRno0bExDOGZHOVVhSjM3Z1d5YzEweXM2b1RHb0ctcTdXXzkzcnVwYWFJLWxuSDA4X0c1QnE2LVlCLVp4bW5fWVl5VXg1MkRqbnFVQ2ZadjlqLVZpR3c3c0IyV1JITXlxbXBUT2xCU05tQWxTT2t4OEJqTktqd2Q2OHIxMnkwVUNnb0JpOHMyNkhiZWx3ODcxZGktOU1ZRUdIOVZkNWNLbFpLd3FYelVZMnNoRFhkX24yeVFTSC0xVWp3WDJFUFE1Q1V3dDRFajBjMS1ZS2dYc0hyRDNILTBWamtjWmdkUV9Id1B4Z0FhVUpIdHlxa1RjRWtTSlFEczZTY1E?oc=5",
-      "date": "Wed, 09 Dec 2026",
-      "impact": 8,
-      "enabled": true
-    },
-    {
       "id": "auto_國際_0",
-      "region": "國際",
-      "title": "AI狂歡掩蓋真實風險! 互聯網泡沫時代罕見背離再現，明年下半年市場迎接波動高峰? - 鉅亨號",
-      "source": "鉅亨號",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBEQXJXV3htYll0dzVFRjFBSWd4dEFSZGk3UzU4em5xYVlKTmRpTjAwZ0JYVWtTT2R2ZHlFYm5RTC1rSjNWY2toUw?oc=5",
-      "date": "Tue, 22 Dec 2026",
-      "impact": 8,
-      "enabled": true
-    },
-    {
-      "id": "auto_國際_1",
       "region": "國際",
       "title": "美股強漲帶動！日經盤中飆逾900點 韓股重返5200點 - TVBS新聞",
       "source": "TVBS新聞",
@@ -97,13 +87,23 @@
       "enabled": true
     },
     {
-      "id": "auto_國際_2",
+      "id": "auto_國際_1",
       "region": "國際",
       "title": "股票：人工智能樂觀情緒推動廣泛復甦——德意志銀行 - FXStreet",
       "source": "FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVGV5VW9UVjhNcUNaQmlCYTBTd0pmQV96YlgyR3pHRk1icUNTcW5KYzJrWjRQTExkVExBU0ZuVjZHOUV1cUJzQ2p4dVN3ZWhfaEtTbnQ3TFZfTzAzWWo3bE50bklCQnRpa1YwV3B3UXpqVi1xYUhrZWVPbE05ZUljandMV042SjhSTHVPcFd4TEV0cDgydHB2ZUxHZ29kQTlPREFpUklNTm9KaHlha2VEVF9JMnlRaVNSUkh2Wkg0aHdWTi1IcGc?oc=5",
       "date": "Mon, 21 Dec 2026",
       "impact": 0,
+      "enabled": true
+    },
+    {
+      "id": "auto_國際_2",
+      "region": "國際",
+      "title": "2026年全球央行貨幣政策回顧：美聯儲、歐洲央行、日央行為何集體重返升息? - EBC Financial Group",
+      "source": "EBC Financial Group",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5QRzR3bUZWNE93aFl0RncwdjBURGtOS3JqVEstNXk0VENhNEhfUDVTX1NUS1g3SU5pSFg3WW5xT09fMDZGUWpLNUJWVjlYTVNyVTlLeQ?oc=5",
+      "date": "Wed, 23 Dec 2026",
+      "impact": -8,
       "enabled": true
     }
   ]
