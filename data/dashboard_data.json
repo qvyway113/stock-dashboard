@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-26 06:28:56",
+  "updated_at": "2026-12-27 06:22:06",
   "macro": {},
   "foreign_investor": {
     "latest_day_billion": 253.0,
-    "latest_update": "2026-12-26 06:28:56"
+    "latest_update": "2026-12-27 06:22:06"
   },
   "news": [
     {
@@ -59,21 +59,21 @@
     {
       "id": "auto_台灣_1",
       "region": "台灣",
-      "title": "台股遇反壓急殺逾970點！台積電、AI高價股又成提款機「內行揭主力真實劇本」資金急逃向2大避風港- 上市櫃 - 旺得富理財網",
-      "source": "旺得富理財網",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QUGZkMHRGZE9nY0VybjVCY25mYTViYXJCYWo2MnVtUUxOekpoR29zZEFiOGYxUDl1RTdxRktqVmNJaHJBeEFyM25DWVhWVGFZOHBiYklVZmFrZTROaUpzVlJPcklxNDhEOHc?oc=5",
-      "date": "Tue, 22 Dec 2026",
-      "impact": 8,
-      "enabled": true
-    },
-    {
-      "id": "auto_台灣_2",
-      "region": "台灣",
       "title": "台股終場重挫1396點，外資逆勢買超103億元！-財經焦點情報站 - CMoney投資網誌",
       "source": "CMoney投資網誌",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWk93YWpsWmYzT0l1d2pCU1RwUE1qejNwbjgtWEJha1d2WE1wNFVXRE9hN1JWVE8wNTF3anExS3JEdHBrWVFHUlhxVUpMS3JfX3IyZnZQVkotcmdDbmE2cTBIU2czQURKQ0tGcFJZODFpUG1CWm04ajItb0lsTkRxSFp3?oc=5",
       "date": "Wed, 23 Dec 2026",
       "impact": 0,
+      "enabled": true
+    },
+    {
+      "id": "auto_台灣_2",
+      "region": "台灣",
+      "title": "台股遇反壓急殺逾970點！台積電、AI高價股又成提款機「內行揭主力真實劇本」資金急逃向2大避風港- 上市櫃 - 旺得富理財網",
+      "source": "旺得富理財網",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QUGZkMHRGZE9nY0VybjVCY25mYTViYXJCYWo2MnVtUUxOekpoR29zZEFiOGYxUDl1RTdxRktqVmNJaHJBeEFyM25DWVhWVGFZOHBiYklVZmFrZTROaUpzVlJPcklxNDhEOHc?oc=5",
+      "date": "Tue, 22 Dec 2026",
+      "impact": 8,
       "enabled": true
     },
     {
@@ -89,11 +89,11 @@
     {
       "id": "auto_國際_1",
       "region": "國際",
-      "title": "年終盤點之匯市：降息預期大反轉！美元強勢逆襲，“美國例外論” 捲土重來？｜長橋證券 - Longbridge",
-      "source": "Longbridge",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KVUtfbXBzbUNkY1FyckhtZUE1bGhRWjZ6LXh6UU9BU0haN2hIUzBSeVRpNXk0TjREc3R0TERfaG9XbEcxZmJ4V0FyMi1LeGlmNkxseVZn?oc=5",
-      "date": "Fri, 25 Dec 2026",
-      "impact": 8,
+      "title": "【2027總經迷霧】經濟沒衰退，為何全球央行還在集體升息？看懂三大關鍵轉折點｜chinghung168 - 方格子 - vocus.cc",
+      "source": "vocus.cc",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Hc1BEWEh6eGhkZTl3cE1iWXJWU29CVzFxZjQxcE1JVjhSTFN0aHYyWFBPb3NqLWtoM3RINzAwczVzVmMxV205UnFvZGxNdzQydklRVE84Z1BrbzdHa3fSAWNBVV95cUxPWUNIdWhHYUpUVkNrN3RsMmM3SUs4R09NMGFNbVVfTFVZUXRZZk8xT0FNYzFwX0dzYjA5V1otaFFHYUJ2R210eE5LckstdldJQzZYZS1MeDFIWW1aMVFyWllFQzg?oc=5",
+      "date": "Thu, 17 Dec 2026",
+      "impact": -16,
       "enabled": true
     },
     {
