@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 06:24:29",
+  "updated_at": "2026-12-29 06:28:47",
   "macro": {},
   "foreign_investor": {
     "latest_day_billion": 253.0,
@@ -59,6 +59,16 @@
     {
       "id": "auto_台灣_1",
       "region": "台灣",
+      "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
+      "source": "永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQNnhNQS1LMktBUlRqdkFxSDFGSFF2RXgxR1h6OUdvblJlZFdxUFVneW1QaG95T1FtUk9pbTJ4Yi1iU0Z2N1o0d1d4LVlTVGQtekNtLU9mVzJZaGpDRENUWGZSMDJOR2dXV2tqbkxUNDNINUtDWkUxTXBxYzJ1UlNLa3hxUG1lN0FGalczVzlNdnhlNkI0QjdnV0FCcGt6SFFYdVlvcnBnRjZweEZoczZ0ZTVaZ3BEeUMyN1BXa3pERDRESVVMc01PWUtCT1ltdzM2RDRMenBiNHFSRUFQRU9wUVZsZGowVUNRbFJCdXBsSHRmWGVCMUdKNlpnbEdtZ0RYbFhYSHRoODR3THJKWElPUGZveVg5d08zTkJBM1cwb3FTOHBMOW0yRno0bExDOGZHOVVhSjM3Z1d5YzEweXM2b1RHb0ctcTdXXzkzcnVwYWFJLWxuSDA4X0c1QnE2LVlCLVp4bW5fWVl5VXg1MkRqbnFVQ2ZadjlqLVZpR3c3c0IyV1JITXlxbXBUT2xCU05tQWxTT2t4OEJqTktqd2Q2OHIxMnkwVUNnb0JpOHMyNkhiZWx3ODcxZGktOU1ZRUdIOVZkNWNLbFpLd3FYelVZMnNoRFhkX24yeVFTSC0xVWp3WDJFUFE1Q1V3dDRFajBjMS1ZS2dYc0hyRDNILTBWamtjWmdkUV9Id1B4Z0FhVUpIdHlxa1RjRWtTSlFEczZTY1E?oc=5",
+      "date": "Wed, 09 Dec 2026",
+      "impact": 8,
+      "enabled": true
+    },
+    {
+      "id": "auto_台灣_2",
+      "region": "台灣",
       "title": "台股遇反壓急殺逾970點！台積電、AI高價股又成提款機「內行揭主力真實劇本」資金急逃向2大避風港- 上市櫃 - 旺得富理財網",
       "source": "旺得富理財網",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QUGZkMHRGZE9nY0VybjVCY25mYTViYXJCYWo2MnVtUUxOekpoR29zZEFiOGYxUDl1RTdxRktqVmNJaHJBeEFyM25DWVhWVGFZOHBiYklVZmFrZTROaUpzVlJPcklxNDhEOHc?oc=5",
@@ -67,17 +77,17 @@
       "enabled": true
     },
     {
-      "id": "auto_台灣_2",
-      "region": "台灣",
-      "title": "台股再失守3萬9關卡！台積電淪外資提款機失血142億 聯電成賣超王遭暴砍2.5萬張 - FTNN 新聞網",
-      "source": "FTNN 新聞網",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBzWEFvb1Zha1ZJRFVBVV9Ud0VLejM3QXhMYlBOeV9qTGRxLWE1S0txVC1WSno1MnJ1b18wN3k1TDdaa2phNnRWRjZsaw?oc=5",
-      "date": "Tue, 22 Dec 2026",
-      "impact": -8,
+      "id": "auto_國際_0",
+      "region": "國際",
+      "title": "全球經濟指標 - 鉅亨網",
+      "source": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
+      "date": "Mon, 28 Dec 2026",
+      "impact": 0,
       "enabled": true
     },
     {
-      "id": "auto_國際_0",
+      "id": "auto_國際_1",
       "region": "國際",
       "title": "一口氣了解2026全球經濟｜小Lin说 - BigGo 財經",
       "source": "BigGo 財經",
@@ -87,23 +97,13 @@
       "enabled": true
     },
     {
-      "id": "auto_國際_1",
-      "region": "國際",
-      "title": "美股強漲帶動！日經盤中飆逾900點 韓股重返5200點 - TVBS新聞",
-      "source": "TVBS新聞",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81Ny0yNUZuWGpPYnBVUjA0UThLMUpHUTBqall1TFMwQTlnT0VMNUpXZjltTXpaUF9ZTWd0NW1mRjFaT0E2ajhTMDc1ZzNwUTg?oc=5",
-      "date": "Mon, 21 Dec 2026",
-      "impact": 0,
-      "enabled": true
-    },
-    {
       "id": "auto_國際_2",
       "region": "國際",
-      "title": "【2027總經迷霧】經濟沒衰退，為何全球央行還在集體升息？看懂三大關鍵轉折點｜chinghung168 - 方格子 - vocus.cc",
-      "source": "vocus.cc",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Hc1BEWEh6eGhkZTl3cE1iWXJWU29CVzFxZjQxcE1JVjhSTFN0aHYyWFBPb3NqLWtoM3RINzAwczVzVmMxV205UnFvZGxNdzQydklRVE84Z1BrbzdHa3fSAWNBVV95cUxPWUNIdWhHYUpUVkNrN3RsMmM3SUs4R09NMGFNbVVfTFVZUXRZZk8xT0FNYzFwX0dzYjA5V1otaFFHYUJ2R210eE5LckstdldJQzZYZS1MeDFIWW1aMVFyWllFQzg?oc=5",
-      "date": "Thu, 17 Dec 2026",
-      "impact": -16,
+      "title": "2026亞洲年中展望| 摩根大通私人銀行亞洲 - J.P. Morgan Private Bank",
+      "source": "J.P. Morgan Private Bank",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZlRDZWhrR1BBWDZJUnZKM3pmSGlRdTNUcUpoWm1NMVotZENUY3gybDRTcFRfZFFkUGxiNkJuSUJWRDdUSF9oRnFaUlpLc0xTVlpvWnBEVVVPaTJ5T3QySDFkLUtYakpRclV5Ql9hbEFCMU5fb1FONUhhenJmajh2U1Bncm4yR1RhYjZjaWxKU0c4cGJOUEozU3dNRXY4b3NHN2xUeQ?oc=5",
+      "date": "Thu, 24 Dec 2026",
+      "impact": 0,
       "enabled": true
     }
   ]
