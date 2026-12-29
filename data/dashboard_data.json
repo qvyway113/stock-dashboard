@@ -1,13 +1,33 @@
 {
-  "updated_at": "2026-12-29 06:28:47",
+  "updated_at": "2026-12-30 06:25:12",
   "macro": {},
   "foreign_investor": {
-    "latest_day_billion": 253.0,
-    "latest_update": "2026-12-28 06:24:29"
+    "latest_day_billion": 224.44,
+    "latest_update": "2026-12-30 06:25:12"
   },
   "news": [
     {
       "id": "auto_美國_0",
+      "region": "美國",
+      "title": "美國 11 月非農減少 6,000 個職位，為何市場仍預期 Fed 升息？ - 口袋證券",
+      "source": "口袋證券",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaWDdYSDloRXR5bXlyZDBHRllEZmdac3R3TUZfWFRRdkh1RFNXVVZibDhNaUdGdGxfejR3XzFnMmxjYUlBVXBhRUwzUG1VR2wySDM5YUxCc0NKZWNGSWN5bWRMc0szZw?oc=5",
+      "date": "Mon, 07 Dec 2026",
+      "impact": -8,
+      "enabled": true
+    },
+    {
+      "id": "auto_美國_1",
+      "region": "美國",
+      "title": "Fed決策不是重頭戲？今晚CPI恐改寫明年升息路徑 - 鉅亨網",
+      "source": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtMENYMDd1N0EtRnFFdWtJNktXZWFEMEo4b1hDSUk4OGdjSWtDNkxuLS1VVkJXVUd3SzhIX0NscXB3eFduYUV0SXNVZzlhc2s?oc=5",
+      "date": "Thu, 10 Dec 2026",
+      "impact": -8,
+      "enabled": true
+    },
+    {
+      "id": "auto_美國_2",
       "region": "美國",
       "title": "美國CPI將公布！半導體大行情來臨？非農就業數據只是第一關？費半逆勢強彈！｜美股即時通2026.09.07 - 永豐金證券",
       "source": "永豐金證券",
@@ -17,17 +37,7 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_1",
-      "region": "美國",
-      "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
-      "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUHVNc1RLTU05cm50UTRGVnNIQzJGSFRJZ3dwZ3htc2FCeWNkV0tJTjJGTEJwZXRPR2ZQTW5GYllmUFV6d0FmdDBRNmpXRnM?oc=5",
-      "date": "Sat, 03 Oct 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
-      "id": "auto_美國_2",
+      "id": "auto_美國_3",
       "region": "美國",
       "title": "9月Fed可能升息！非農數據意外超強 花旗改押「明年6月降息」下周CPI成關鍵 - Yahoo股市",
       "source": "Yahoo股市",
@@ -37,27 +47,7 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_3",
-      "region": "美國",
-      "title": "美9月非農大幅降溫 聯準會10月暫停升息預期急升 - 自由財經",
-      "source": "自由財經",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA4RnJjajlZbmhNbm0wak01eXRtWmR4TE1IREJmeFRJcHdlU0NLNGRXY3pPSjJPWmRTNUU5dnZfaE9rU3I1Z1J0NHlPZlUtZnQ3emZOUlZ0cDZjZWZsMk1z0gFkQVVfeXFMTkJqYUhGMktJZzFpMDlBaXB5cnppUGpqUy1heDJpZDU0eVJBTFpmazVNbktiRDBPLTNZWHg2RmpQRGQ1ckNCZjJDcTBGdjF2c2gzMjctYVRLYno3UGhGOEhqYTRDbA?oc=5",
-      "date": "Sun, 11 Oct 2026",
-      "impact": -8,
-      "enabled": true
-    },
-    {
       "id": "auto_台灣_0",
-      "region": "台灣",
-      "title": "台股終場重挫1396點，外資逆勢買超103億元！-財經焦點情報站 - CMoney投資網誌",
-      "source": "CMoney投資網誌",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWk93YWpsWmYzT0l1d2pCU1RwUE1qejNwbjgtWEJha1d2WE1wNFVXRE9hN1JWVE8wNTF3anExS3JEdHBrWVFHUlhxVUpMS3JfX3IyZnZQVkotcmdDbmE2cTBIU2czQURKQ0tGcFJZODFpUG1CWm04ajItb0lsTkRxSFp3?oc=5",
-      "date": "Wed, 23 Dec 2026",
-      "impact": 0,
-      "enabled": true
-    },
-    {
-      "id": "auto_台灣_1",
       "region": "台灣",
       "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
       "source": "永豐金證券",
@@ -67,13 +57,23 @@
       "enabled": true
     },
     {
+      "id": "auto_台灣_1",
+      "region": "台灣",
+      "title": "台股終場重挫1396點，外資逆勢買超103億元！-財經焦點情報站 - CMoney投資網誌",
+      "source": "CMoney投資網誌",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOWk93YWpsWmYzT0l1d2pCU1RwUE1qejNwbjgtWEJha1d2WE1wNFVXRE9hN1JWVE8wNTF3anExS3JEdHBrWVFHUlhxVUpMS3JfX3IyZnZQVkotcmdDbmE2cTBIU2czQURKQ0tGcFJZODFpUG1CWm04ajItb0lsTkRxSFp3?oc=5",
+      "date": "Wed, 23 Dec 2026",
+      "impact": 0,
+      "enabled": true
+    },
+    {
       "id": "auto_台灣_2",
       "region": "台灣",
-      "title": "台股遇反壓急殺逾970點！台積電、AI高價股又成提款機「內行揭主力真實劇本」資金急逃向2大避風港- 上市櫃 - 旺得富理財網",
+      "title": "張忠謀大實話代價高？專訪一席話成外資倒貨導火線「意外引爆台股140檔跌停潮」4類股受創最深- 上市櫃 - 旺得富理財網",
       "source": "旺得富理財網",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QUGZkMHRGZE9nY0VybjVCY25mYTViYXJCYWo2MnVtUUxOekpoR29zZEFiOGYxUDl1RTdxRktqVmNJaHJBeEFyM25DWVhWVGFZOHBiYklVZmFrZTROaUpzVlJPcklxNDhEOHc?oc=5",
-      "date": "Tue, 22 Dec 2026",
-      "impact": 8,
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pc293c2VxNFdhT2ZVMVhRZVU4cVEtNFVxckRPRkdYSC1Nb215ZTNqZTNrU0RhcG1tR1RXcFc4aVR4VzU5LXhKTmN4OFhtekF6MXJHY3dKTnJQelZFWVd4c0xrYnBacTdJUkE?oc=5",
+      "date": "Sun, 13 Dec 2026",
+      "impact": 0,
       "enabled": true
     },
     {
@@ -82,27 +82,27 @@
       "title": "全球經濟指標 - 鉅亨網",
       "source": "鉅亨網",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
-      "date": "Mon, 28 Dec 2026",
+      "date": "Tue, 29 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_國際_1",
       "region": "國際",
-      "title": "一口氣了解2026全球經濟｜小Lin说 - BigGo 財經",
-      "source": "BigGo 財經",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBXNG1PV2R3QVpZZGJ5M3pFVW1qX0ZiZUF4ZHRlUENteWpzdmE4T1BtV2xfX1JIa1FQSGlSZGdWU2xhUk1iTTZSeDR4MVNWX2EwZS1NbG1HdVJfdUczbC1jQUlfZw?oc=5",
-      "date": "Sun, 27 Dec 2026",
-      "impact": 0,
+      "title": "一週熱榜精選：俄烏迎來首次聖誕停火！前沿AI模型不再人人有份 - 群益期貨",
+      "source": "群益期貨",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTURyN0Z4M1RrUkZuZUl3TXc4VEZnZlRsUm5BWWozRlhUMDQ4NlNQLXAtRVd5SWZvRG5Bcl8ydEhpbFMydUNLN1Jpc3VyQU90MU5WOGNKSVQzVDNlXzBVdDFzSUdYRzJoQjkwbGN3aWNIVXBIR1RNdVVENzNxVWxDVzYxN2ZUVXg3S3dkTnB2bw?oc=5",
+      "date": "Fri, 25 Dec 2026",
+      "impact": 8,
       "enabled": true
     },
     {
       "id": "auto_國際_2",
       "region": "國際",
-      "title": "2026亞洲年中展望| 摩根大通私人銀行亞洲 - J.P. Morgan Private Bank",
-      "source": "J.P. Morgan Private Bank",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZlRDZWhrR1BBWDZJUnZKM3pmSGlRdTNUcUpoWm1NMVotZENUY3gybDRTcFRfZFFkUGxiNkJuSUJWRDdUSF9oRnFaUlpLc0xTVlpvWnBEVVVPaTJ5T3QySDFkLUtYakpRclV5Ql9hbEFCMU5fb1FONUhhenJmajh2U1Bncm4yR1RhYjZjaWxKU0c4cGJOUEozU3dNRXY4b3NHN2xUeQ?oc=5",
-      "date": "Thu, 24 Dec 2026",
+      "title": "一口氣了解2026全球經濟｜小Lin说 - BigGo 財經",
+      "source": "BigGo 財經",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBXNG1PV2R3QVpZZGJ5M3pFVW1qX0ZiZUF4ZHRlUENteWpzdmE4T1BtV2xfX1JIa1FQSGlSZGdWU2xhUk1iTTZSeDR4MVNWX2EwZS1NbG1HdVJfdUczbC1jQUlfZw?oc=5",
+      "date": "Sun, 27 Dec 2026",
       "impact": 0,
       "enabled": true
     }
