@@ -1,13 +1,23 @@
 {
-  "updated_at": "2026-12-31 06:29:08",
+  "updated_at": "2027-01-01 06:27:37",
   "macro": {},
   "foreign_investor": {
-    "latest_day_billion": -164.41,
-    "latest_update": "2026-12-31 06:29:08"
+    "latest_day_billion": -214.71,
+    "latest_update": "2027-01-01 06:27:37"
   },
   "news": [
     {
       "id": "auto_美國_0",
+      "region": "美國",
+      "title": "美股前瞻／新年首周迎非農就業數據 市場緊盯1月升息 - 優分析 UAnalyze",
+      "source": "優分析 UAnalyze",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5sRm5oN09kOTJLOXZQTy1vUDAtdFlZQ1hPdVJmcG5ob0tmbmF0Q1c5dGc0ekxRSzd5c2FHeGhaVnV2VTZlVWlpejFqd2d5WGhvTXlBY3Bn?oc=5",
+      "date": "Thu, 31 Dec 2026",
+      "impact": -8,
+      "enabled": true
+    },
+    {
+      "id": "auto_美國_1",
       "region": "美國",
       "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
       "source": "鉅亨網",
@@ -17,7 +27,7 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_1",
+      "id": "auto_美國_2",
       "region": "美國",
       "title": "美國 11 月非農減少 6,000 個職位，為何市場仍預期 Fed 升息？ - 口袋證券",
       "source": "口袋證券",
@@ -27,7 +37,7 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_2",
+      "id": "auto_美國_3",
       "region": "美國",
       "title": "美國CPI將公布！半導體大行情來臨？非農就業數據只是第一關？費半逆勢強彈！｜美股即時通2026.09.07 - 永豐金證券",
       "source": "永豐金證券",
@@ -37,53 +47,43 @@
       "enabled": true
     },
     {
-      "id": "auto_美國_3",
-      "region": "美國",
-      "title": "9月Fed可能升息！非農數據意外超強 花旗改押「明年6月降息」下周CPI成關鍵 - Yahoo股市",
-      "source": "Yahoo股市",
-      "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxPVEtIMXU5eG5IbEk1WEJxRGlUdWxIenhEOUtmNk5fNHV1QjJ2dUJmWmF1VlIwcDJWMmdEWUg4QWg5Zkk0bENXN2EzcUV0MGxHYUw0cGFoV3kwa1VOckpENWdzR3VpSFd1cVhrb1FNRkRBd2pGU1lTbGZJeTNlUmluT2NseV9EeFdhOUVFZkFwbWFUZVIxaVdxa2JnaGw5RWRGOGFOay03ZWtVLWR2bkNaZ091SHQwNHNuZ1hyMTBfUUlkUnlhSGZ3N2JTblRoMTlVN2J5UjdWR3drZHRFWmtJRlRPUEZRNkRtLU1lX2JBZlBTRzdSZlpsUC1QaE9Xa1FpX1NiTktIYVVUNV9xRF9vaHlKVWlKR0hWSEU5MEl1OUd3RFdoMFNEU1dOdGduczk2Qjg1dzVHYzYyNDdNYmpuNHViUExBSHU1bUt5TnZSYlVyUkFqTmRnMDJNZEdVY0RkWHFyNkQtLWdTLWR2SUtwNXJtMWRJQjgtWDNvSFI0MW4xT3pKR2gzOU1SOUUyZ2NyZk93VlNIdzZmZjZSd2E0QjlrazM3YjR3NU9PcTdrbw?oc=5",
-      "date": "Fri, 04 Sep 2026",
-      "impact": 0,
-      "enabled": true
-    },
-    {
       "id": "auto_台灣_0",
       "region": "台灣",
-      "title": "大摩：全球 AI 半導體需求成長快速 看好台積電、聯發科等23檔台股 - 經濟日報",
-      "source": "經濟日報",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TQ3QzRFQ2VWR1OFE3V1EyNXdKUlZYT1RkY2ZobmdLX01uMmlabG9GSzZYYTdQMC1IanhoZWw3aVNoMDVtUy12Z1E0ZGkzRHA3WTFQZmdKcDFHUdIBX0FVX3lxTFBhY1pmTC1Ib2hrYWRaWjJvcTBYcHFoM1lYdTEwbVlUX29JYkt6TFNXT2FWZmgzLTdPU3doSUJlSGk0U1ktdjdyRjdyQ2lRX19RLWtRY0FIMzVjTEo4X0pj?oc=5",
-      "date": "Tue, 29 Dec 2026",
-      "impact": 16,
+      "title": "台股2026亮麗封關！全年飆漲9871點 創史上新高 - 自由財經",
+      "source": "自由財經",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5qN3hRN3h1cWtXWkpXdzg0SllFd29rSms3RXd3UjN5UWdhM1BCampDVmVTMm1BNldCV2JMc1B1UU1Rbmp0UERSNEZleUd0VUJpeVU5R2J4elIwanQyZndz0gFkQVVfeXFMUFZxajlBZlVLYnBwYS1PdzNpbkRqN0M2NElQNXkxTWdjb1U1NTJJXy1TQmR4Z0lySkpGLS1BUjFMZmtTZnk5cXFvNkZ6NFI3MUxmaVpRUWVoRWRBUHNvUFhRYzFxXw?oc=5",
+      "date": "Thu, 31 Dec 2026",
+      "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_台灣_1",
       "region": "台灣",
-      "title": "外資大摩MS看2330台積電2026年第四季財報與2027年財測前瞻；重申「優於大盤」（OW）評等 - vocus.cc",
-      "source": "vocus.cc",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE13ZFp3WlN6eWJ5RWpQeDVDZUx0el9pMHlDTVQwVWNFQ3lMMjNBeEM3azlQOE1VbVdGMDJBdm1VZFpLTDBrWGktaG1CYUN5djBDeWFJaEV2bWI3MVd6WkHSAWNBVV95cUxOb3FqWDdvYzBQTUVkSTlVRlBiWGRiTW91LUVFc1FiQ010azE3VERNLTdKLUZUZ0YzNWgxRGUzdnpJMmhvdXA2T0pMVjZMb1NOVG5OSE9JNHVNY1daNjV2SzFMOUE?oc=5",
-      "date": "Wed, 30 Dec 2026",
+      "title": "台積電「神山」穩台股！美系外資喊3088元　1／14法說市場期待 - ETtoday財經雲",
+      "source": "ETtoday財經雲",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE92R3dhNnhNWG5xSU5EVmpSUnRUbGtVT1lXWTcteFhjSWtaWEx6RkU1Ykk5aEw5T2hpUzlVYjN6dDFVdkRMeTZhaHBUZ0FYdXlIQ3fSAVBBVV95cUxPeHdRWjNMV0Q1YXZZeHlFZGNwQTNGZkZUVTdPd2ZSRDZ0dElqOW5hay1hNGtaM2pKbmczY3hCQ3VjN3ZEb3BFeG94TGN2YTA4WQ?oc=5",
+      "date": "Thu, 31 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_台灣_2",
       "region": "台灣",
-      "title": "台積電「沒理由不看好」！2027 本益比不到 30 倍，分析師陳慧明點 PCB、光通訊 AI 供應鏈【2027投資趨勢】 - 永豐金證券",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMiogRBVV95cUxQNnhNQS1LMktBUlRqdkFxSDFGSFF2RXgxR1h6OUdvblJlZFdxUFVneW1QaG95T1FtUk9pbTJ4Yi1iU0Z2N1o0d1d4LVlTVGQtekNtLU9mVzJZaGpDRENUWGZSMDJOR2dXV2tqbkxUNDNINUtDWkUxTXBxYzJ1UlNLa3hxUG1lN0FGalczVzlNdnhlNkI0QjdnV0FCcGt6SFFYdVlvcnBnRjZweEZoczZ0ZTVaZ3BEeUMyN1BXa3pERDRESVVMc01PWUtCT1ltdzM2RDRMenBiNHFSRUFQRU9wUVZsZGowVUNRbFJCdXBsSHRmWGVCMUdKNlpnbEdtZ0RYbFhYSHRoODR3THJKWElPUGZveVg5d08zTkJBM1cwb3FTOHBMOW0yRno0bExDOGZHOVVhSjM3Z1d5YzEweXM2b1RHb0ctcTdXXzkzcnVwYWFJLWxuSDA4X0c1QnE2LVlCLVp4bW5fWVl5VXg1MkRqbnFVQ2ZadjlqLVZpR3c3c0IyV1JITXlxbXBUT2xCU05tQWxTT2t4OEJqTktqd2Q2OHIxMnkwVUNnb0JpOHMyNkhiZWx3ODcxZGktOU1ZRUdIOVZkNWNLbFpLd3FYelVZMnNoRFhkX24yeVFTSC0xVWp3WDJFUFE1Q1V3dDRFajBjMS1ZS2dYc0hyRDNILTBWamtjWmdkUV9Id1B4Z0FhVUpIdHlxa1RjRWtTSlFEczZTY1E?oc=5",
-      "date": "Wed, 09 Dec 2026",
-      "impact": 8,
+      "title": "大摩：全球 AI 半導體需求成長快速 看好台積電、聯發科等23檔台股 - 經濟日報",
+      "source": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TQ3QzRFQ2VWR1OFE3V1EyNXdKUlZYT1RkY2ZobmdLX01uMmlabG9GSzZYYTdQMC1IanhoZWw3aVNoMDVtUy12Z1E0ZGkzRHA3WTFQZmdKcDFHUdIBX0FVX3lxTFBhY1pmTC1Ib2hrYWRaWjJvcTBYcHFoM1lYdTEwbVlUX29JYkt6TFNXT2FWZmgzLTdPU3doSUJlSGk0U1ktdjdyRjdyQ2lRX19RLWtRY0FIMzVjTEo4X0pj?oc=5",
+      "date": "Wed, 30 Dec 2026",
+      "impact": 16,
       "enabled": true
     },
     {
       "id": "auto_國際_0",
       "region": "國際",
-      "title": "一週熱榜精選：俄烏迎來首次聖誕停火！前沿AI模型不再人人有份 - 群益期貨",
-      "source": "群益期貨",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTURyN0Z4M1RrUkZuZUl3TXc4VEZnZlRsUm5BWWozRlhUMDQ4NlNQLXAtRVd5SWZvRG5Bcl8ydEhpbFMydUNLN1Jpc3VyQU90MU5WOGNKSVQzVDNlXzBVdDFzSUdYRzJoQjkwbGN3aWNIVXBIR1RNdVVENzNxVWxDVzYxN2ZUVXg3S3dkTnB2bw?oc=5",
-      "date": "Fri, 25 Dec 2026",
-      "impact": 8,
+      "title": "全球經濟指標 - 鉅亨網",
+      "source": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
+      "date": "Tue, 29 Dec 2026",
+      "impact": 0,
       "enabled": true
     },
     {
@@ -99,10 +99,10 @@
     {
       "id": "auto_國際_2",
       "region": "國際",
-      "title": "2026亞洲年中展望| 摩根大通私人銀行亞洲 - J.P. Morgan Private Bank",
-      "source": "J.P. Morgan Private Bank",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZlRDZWhrR1BBWDZJUnZKM3pmSGlRdTNUcUpoWm1NMVotZENUY3gybDRTcFRfZFFkUGxiNkJuSUJWRDdUSF9oRnFaUlpLc0xTVlpvWnBEVVVPaTJ5T3QySDFkLUtYakpRclV5Ql9hbEFCMU5fb1FONUhhenJmajh2U1Bncm4yR1RhYjZjaWxKU0c4cGJOUEozU3dNRXY4b3NHN2xUeQ?oc=5",
-      "date": "Thu, 24 Dec 2026",
+      "title": "美股強漲帶動！日經盤中飆逾900點 韓股重返5200點 - TVBS新聞",
+      "source": "TVBS新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE81Ny0yNUZuWGpPYnBVUjA0UThLMUpHUTBqall1TFMwQTlnT0VMNUpXZjltTXpaUF9ZTWd0NW1mRjFaT0E2ajhTMDc1ZzNwUTg?oc=5",
+      "date": "Mon, 21 Dec 2026",
       "impact": 0,
       "enabled": true
     }
