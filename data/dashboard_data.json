@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-01 06:27:37",
+  "updated_at": "2027-01-02 06:25:37",
   "macro": {},
   "foreign_investor": {
     "latest_day_billion": -214.71,
-    "latest_update": "2027-01-01 06:27:37"
+    "latest_update": "2027-01-02 06:25:37"
   },
   "news": [
     {
@@ -19,11 +19,11 @@
     {
       "id": "auto_美國_1",
       "region": "美國",
-      "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
-      "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUHVNc1RLTU05cm50UTRGVnNIQzJGSFRJZ3dwZ3htc2FCeWNkV0tJTjJGTEJwZXRPR2ZQTW5GYllmUFV6d0FmdDBRNmpXRnM?oc=5",
-      "date": "Sat, 03 Oct 2026",
-      "impact": -8,
+      "title": "美國CPI將公布！半導體大行情來臨？非農就業數據只是第一關？費半逆勢強彈！｜美股即時通2026.09.07 - 永豐金證券",
+      "source": "永豐金證券",
+      "url": "https://news.google.com/rss/articles/CBMiwARBVV95cUxNOS1xcXQwNThlUC1zU2ZBYkQ3Uy1TQlA3ODAxVWlxZXpRRjBZTnJMdVNkQlQzVUZuSTNGYThDR0VQTXRSallVeG40RFFSWVJDS3h5NXpjOXdiTWlrNXYxc3pNSkV5V2VmaXAwQ3VQQzdaN1I4eEFZMGhucTRSZWNEUmxhYlEwZl9oZ2dHWW8tNWpaS000NTUxUnV1SEgzQTlwbDkyRnBldFJwT3c3NTJMcGE4WkFtWU9TaHJkcmQ0WFpqR0x4N09kcldaMHlsbUJfVVlscjFQbGlnaDlDYndWQWw3TzdrZlV2b0M1XzY4NDN1N19qT2RUYnQ0QTNUTjJPVUpxNkg2alVjSkJqQ09rUXg0N015MVZQSWJhR2FvSXZlSDJ4VGppMXdwT1JVN2UzUWNuVDhfMHlsbjZPVDJjRHA5LUNjTGc1SmxGdE1HNDI2MnBRUWxuZ3M3TDIzWjFUQ2hhaGxib21pX3RCQjBrbkxjQllHdlNndnpYYmhVb1BNcUZlUjFaSUNiUlhoYlpidlcwMS1obFdrSTVuNkdseFFVZFdUSzZzS3EyTTRyT0lzdWtRRDdXaGNLWm8xc2t1QlpabXAzM2kwRk9nU1pOMjZ6cURkSlloQWYyZEpZTGl0bElfQnVRNklfaUtWRldPem5ScXVFUF95OVB6c1FMQUhNWlBhb1Z3bS1icmZ0VjdDTnlqZGxLdzJJMWRlY2p5ZFhJLVg5dU5pQzg1TzZqYXkwUFZuMGFRTTRUX0RaT0M?oc=5",
+      "date": "Mon, 07 Sep 2026",
+      "impact": 0,
       "enabled": true
     },
     {
@@ -39,21 +39,21 @@
     {
       "id": "auto_美國_3",
       "region": "美國",
-      "title": "美國CPI將公布！半導體大行情來臨？非農就業數據只是第一關？費半逆勢強彈！｜美股即時通2026.09.07 - 永豐金證券",
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMiwARBVV95cUxNOS1xcXQwNThlUC1zU2ZBYkQ3Uy1TQlA3ODAxVWlxZXpRRjBZTnJMdVNkQlQzVUZuSTNGYThDR0VQTXRSallVeG40RFFSWVJDS3h5NXpjOXdiTWlrNXYxc3pNSkV5V2VmaXAwQ3VQQzdaN1I4eEFZMGhucTRSZWNEUmxhYlEwZl9oZ2dHWW8tNWpaS000NTUxUnV1SEgzQTlwbDkyRnBldFJwT3c3NTJMcGE4WkFtWU9TaHJkcmQ0WFpqR0x4N09kcldaMHlsbUJfVVlscjFQbGlnaDlDYndWQWw3TzdrZlV2b0M1XzY4NDN1N19qT2RUYnQ0QTNUTjJPVUpxNkg2alVjSkJqQ09rUXg0N015MVZQSWJhR2FvSXZlSDJ4VGppMXdwT1JVN2UzUWNuVDhfMHlsbjZPVDJjRHA5LUNjTGc1SmxGdE1HNDI2MnBRUWxuZ3M3TDIzWjFUQ2hhaGxib21pX3RCQjBrbkxjQllHdlNndnpYYmhVb1BNcUZlUjFaSUNiUlhoYlpidlcwMS1obFdrSTVuNkdseFFVZFdUSzZzS3EyTTRyT0lzdWtRRDdXaGNLWm8xc2t1QlpabXAzM2kwRk9nU1pOMjZ6cURkSlloQWYyZEpZTGl0bElfQnVRNklfaUtWRldPem5ScXVFUF95OVB6c1FMQUhNWlBhb1Z3bS1icmZ0VjdDTnlqZGxLdzJJMWRlY2p5ZFhJLVg5dU5pQzg1TzZqYXkwUFZuMGFRTTRUX0RaT0M?oc=5",
-      "date": "Mon, 07 Sep 2026",
-      "impact": 0,
+      "title": "9月非農報告終結10月升息預期？Fed傳聲筒：政策立場未變、9月CPI才是關鍵 - 鉅亨網",
+      "source": "鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUHVNc1RLTU05cm50UTRGVnNIQzJGSFRJZ3dwZ3htc2FCeWNkV0tJTjJGTEJwZXRPR2ZQTW5GYllmUFV6d0FmdDBRNmpXRnM?oc=5",
+      "date": "Sat, 03 Oct 2026",
+      "impact": -8,
       "enabled": true
     },
     {
       "id": "auto_台灣_0",
       "region": "台灣",
-      "title": "台股2026亮麗封關！全年飆漲9871點 創史上新高 - 自由財經",
-      "source": "自由財經",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5qN3hRN3h1cWtXWkpXdzg0SllFd29rSms3RXd3UjN5UWdhM1BCampDVmVTMm1BNldCV2JMc1B1UU1Rbmp0UERSNEZleUd0VUJpeVU5R2J4elIwanQyZndz0gFkQVVfeXFMUFZxajlBZlVLYnBwYS1PdzNpbkRqN0M2NElQNXkxTWdjb1U1NTJJXy1TQmR4Z0lySkpGLS1BUjFMZmtTZnk5cXFvNkZ6NFI3MUxmaVpRUWVoRWRBUHNvUFhRYzFxXw?oc=5",
-      "date": "Thu, 31 Dec 2026",
-      "impact": 0,
+      "title": "大摩：全球 AI 半導體需求成長快速 看好台積電、聯發科等23檔台股 - 經濟日報",
+      "source": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TQ3QzRFQ2VWR1OFE3V1EyNXdKUlZYT1RkY2ZobmdLX01uMmlabG9GSzZYYTdQMC1IanhoZWw3aVNoMDVtUy12Z1E0ZGkzRHA3WTFQZmdKcDFHUdIBX0FVX3lxTFBhY1pmTC1Ib2hrYWRaWjJvcTBYcHFoM1lYdTEwbVlUX29JYkt6TFNXT2FWZmgzLTdPU3doSUJlSGk0U1ktdjdyRjdyQ2lRX19RLWtRY0FIMzVjTEo4X0pj?oc=5",
+      "date": "Wed, 30 Dec 2026",
+      "impact": 16,
       "enabled": true
     },
     {
@@ -69,30 +69,30 @@
     {
       "id": "auto_台灣_2",
       "region": "台灣",
-      "title": "大摩：全球 AI 半導體需求成長快速 看好台積電、聯發科等23檔台股 - 經濟日報",
-      "source": "經濟日報",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TQ3QzRFQ2VWR1OFE3V1EyNXdKUlZYT1RkY2ZobmdLX01uMmlabG9GSzZYYTdQMC1IanhoZWw3aVNoMDVtUy12Z1E0ZGkzRHA3WTFQZmdKcDFHUdIBX0FVX3lxTFBhY1pmTC1Ib2hrYWRaWjJvcTBYcHFoM1lYdTEwbVlUX29JYkt6TFNXT2FWZmgzLTdPU3doSUJlSGk0U1ktdjdyRjdyQ2lRX19RLWtRY0FIMzVjTEo4X0pj?oc=5",
+      "title": "台股重返39,000點背後的雙面現實 台積電獨撐九成漲點、外資空單破10.4萬口 - PChome Online 新聞",
+      "source": "PChome Online 新聞",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZlpRMVRZOEFqaE9GSEU0SHc4ZmZ1VlktbVJDOXZLQnFFSVdnRFlfYlpVUktBdEJma0d4N0F6Y0t2dktnZGhUY3diM3M3czFkei0zNTlrWTNLOGlacFFST2REQ2VmRy1HaXFCbmtoenRBUG5CT3FhM045MWl1WG9vclZVMnNBajBxMUwxQWtabDQ?oc=5",
       "date": "Wed, 30 Dec 2026",
-      "impact": 16,
+      "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_國際_0",
       "region": "國際",
-      "title": "全球經濟指標 - 鉅亨網",
-      "source": "鉅亨網",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5MWDczb0VIbE5YVlR6aDRlcDBqNlhFWUNZVndjczlpX2xNUmt3WTVsQXhEbmFEUGVGVUR4YjNLUTdlUUl4a3ZmTnNRWk1hSjFf?oc=5",
-      "date": "Tue, 29 Dec 2026",
+      "title": "一口氣了解2026全球經濟｜小Lin说 - BigGo 財經",
+      "source": "BigGo 財經",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBXNG1PV2R3QVpZZGJ5M3pFVW1qX0ZiZUF4ZHRlUENteWpzdmE4T1BtV2xfX1JIa1FQSGlSZGdWU2xhUk1iTTZSeDR4MVNWX2EwZS1NbG1HdVJfdUczbC1jQUlfZw?oc=5",
+      "date": "Sun, 27 Dec 2026",
       "impact": 0,
       "enabled": true
     },
     {
       "id": "auto_國際_1",
       "region": "國際",
-      "title": "一口氣了解2026全球經濟｜小Lin说 - BigGo 財經",
-      "source": "BigGo 財經",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBXNG1PV2R3QVpZZGJ5M3pFVW1qX0ZiZUF4ZHRlUENteWpzdmE4T1BtV2xfX1JIa1FQSGlSZGdWU2xhUk1iTTZSeDR4MVNWX2EwZS1NbG1HdVJfdUczbC1jQUlfZw?oc=5",
-      "date": "Sun, 27 Dec 2026",
+      "title": "2026亞洲年中展望| 摩根大通私人銀行亞洲 - J.P. Morgan Private Bank",
+      "source": "J.P. Morgan Private Bank",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZlRDZWhrR1BBWDZJUnZKM3pmSGlRdTNUcUpoWm1NMVotZENUY3gybDRTcFRfZFFkUGxiNkJuSUJWRDdUSF9oRnFaUlpLc0xTVlpvWnBEVVVPaTJ5T3QySDFkLUtYakpRclV5Ql9hbEFCMU5fb1FONUhhenJmajh2U1Bncm4yR1RhYjZjaWxKU0c4cGJOUEozU3dNRXY4b3NHN2xUeQ?oc=5",
+      "date": "Thu, 24 Dec 2026",
       "impact": 0,
       "enabled": true
     },
